@@ -29,21 +29,21 @@
         </div>
       </div>
 
-<div class="topbar-actions">
-<span id="env-badge" class="env-badge" title="Ambiente y modo visual activos">Doom</span>
-          
-          <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
-            <span>⚡</span>
-          </button>
+      <div class="topbar-actions">
+        <span id="env-badge" class="env-badge" title="Ambiente visual activo">Doom</span>
 
-          <!-- Botón de login / perfil de agente -->
-          <button id="login-btn" class="btn-auth" type="button">
-            <span>🔐</span>
-            <span class="btn-auth-label">Agente AVT</span>
-          </button>
+        <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
+          <span>⚡</span>
+        </button>
+
+        <!-- Botón de login / perfil de agente -->
+        <button id="login-btn" class="btn-auth" type="button">
+          <span>🔐</span>
+          <span class="btn-auth-label">Agente AVT</span>
+        </button>
 
         <div id="user-pill" class="user-pill hidden">
-          <button id="variant-icon-btn" class="variant-avatar" title="Cambiar ícono de Variante">🛡️</button>
+          <button id="variant-icon-btn" class="variant-avatar" title="Ver perfil y bóveda secreta">🛡️</button>
           <div class="user-meta">
             <span id="user-name-label" class="user-name">Agente</span>
             <span class="sync-status">● En vivo</span>
@@ -54,7 +54,7 @@
     </div>
   </header>
 
-  <!-- Navegación principal (5 pestañas) -->
+  <!-- Navegación principal (6 pestañas) -->
   <nav class="main-nav" aria-label="Secciones principales">
     <div class="nav-inner">
       <button class="nav-tab active" data-tab="inicio">
@@ -128,42 +128,47 @@
         <p id="countdown-status" class="countdown-note">Estreno en Chile: 16 de diciembre · Nuestra salida oficial: 19 de diciembre</p>
       </div>
 
-      <!-- Pase de Misión AVT -->
-      <article class="mission-pass">
+      <!-- Pase de Misión AVT (Desplegable) -->
+      <article id="mission-pass-card" class="mission-pass">
         <div class="pass-header">
           <div>
             <span class="pass-kicker">PASE DE SALTO TEMPORAL · AVT</span>
             <h3>AVENGERS: DOOMSDAY</h3>
           </div>
-          <!-- Easter Egg #2: toque en el sello Nivel 6.9 -->
-          <button id="omega-seal-btn" class="omega-seal" title="Sello de clasificación AVT">
-            <span class="seal-top">NIVEL</span>
-            <span class="seal-num">6.9</span>
-          </button>
-        </div>
-
-        <div class="pass-grid">
-          <div class="pass-item">
-            <span class="pass-label">AGENTES</span>
-            <strong>Andrés &amp; Marty</strong>
-          </div>
-          <div class="pass-item">
-            <span class="pass-label">RUTA DE DESPLIEGUE</span>
-            <strong>Casablanca → Turbus → Metro Stgo</strong>
-          </div>
-          <div class="pass-item">
-            <span class="pass-label">DESTINO</span>
-            <strong>Cinépolis Plaza Egaña</strong>
-          </div>
-          <div class="pass-item">
-            <span class="pass-label">COORDENADAS</span>
-            <strong>Sala 4 · Asientos D-7 y D-8</strong>
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <button id="toggle-pass-btn" class="btn-mini" type="button" aria-expanded="true">Ocultar ▲</button>
+            <!-- Easter Egg #2: toque en el sello Nivel 6.9 -->
+            <button id="omega-seal-btn" class="omega-seal" title="Sello de clasificación AVT">
+              <span class="seal-top">NIVEL</span>
+              <span class="seal-num">6.9</span>
+            </button>
           </div>
         </div>
 
-        <div class="pass-footer">
-          <span class="barcode" aria-hidden="true">|| ||| | |||| || | ||| |||| | ||</span>
-          <span class="pass-date">SÁB 19 DIC · 13:40 HRS</span>
+        <div id="mission-pass-body">
+          <div class="pass-grid">
+            <div class="pass-item">
+              <span class="pass-label">AGENTES</span>
+              <strong>Andrés &amp; Marty</strong>
+            </div>
+            <div class="pass-item">
+              <span class="pass-label">RUTA DE DESPLIEGUE</span>
+              <strong>Casablanca → Turbus → Metro Stgo</strong>
+            </div>
+            <div class="pass-item">
+              <span class="pass-label">DESTINO</span>
+              <strong>Cinépolis Plaza Egaña</strong>
+            </div>
+            <div class="pass-item">
+              <span class="pass-label">COORDENADAS</span>
+              <strong>Sala 4 · Asientos D-7 y D-8</strong>
+            </div>
+          </div>
+
+          <div class="pass-footer">
+            <span class="barcode" aria-hidden="true">|| ||| | |||| || | ||| |||| | ||</span>
+            <span class="pass-date">SÁB 19 DIC · 13:40 HRS</span>
+          </div>
         </div>
       </article>
 
@@ -420,34 +425,34 @@
       </div>
     </section>
 
-<!-- ================= PESTAÑA 6: CAÍDOS Y VILLANOS DERROTADOS ================= -->
-      <section id="tab-caidos" class="tab-panel">
-        <div class="section-header">
-          <div>
-            <h2>Archivo Histórico: Caídos y Villanos Derrotados</h2>
-            <p>Registro oficial de bajas, sacrificios del UCM y amenazas neutralizadas antes de la incursión de Doom.</p>
-          </div>
-          <div class="caidos-search-box">
-            <input
-              type="search"
-              id="caidos-search"
-              class="input-field"
-              placeholder="Buscar personaje, película o causa..."
-              aria-label="Buscar en Caídos y Villanos"
-            />
-          </div>
+    <!-- ================= PESTAÑA 6: CAÍDOS Y VILLANOS DERROTADOS ================= -->
+    <section id="tab-caidos" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Archivo Histórico: Caídos y Villanos Derrotados</h2>
+          <p>Registro oficial de bajas, sacrificios del UCM y amenazas neutralizadas antes de la incursión de Doom.</p>
         </div>
-
-        <div id="caidos-pills" class="pill-bar">
-          <button class="pill active" data-caido="todos">Todos los registros</button>
-          <button class="pill" data-caido="heroe">🕯️ Héroes Caídos</button>
-          <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
-          <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
+        <div class="caidos-search-box">
+          <input
+            type="search"
+            id="caidos-search"
+            class="input-field"
+            placeholder="Buscar personaje, película o causa..."
+            aria-label="Buscar en Caídos y Villanos"
+          />
         </div>
+      </div>
 
-        <div id="caidos-stats" class="caidos-stats-bar"></div>
-        <div id="caidos-grid" class="caidos-grid"></div>
-      </section>
+      <div id="caidos-pills" class="pill-bar">
+        <button class="pill active" data-caido="todos">Todos los registros</button>
+        <button class="pill" data-caido="heroe">🕯️ Héroes Caídos</button>
+        <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
+        <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
+      </div>
+
+      <div id="caidos-stats" class="caidos-stats-bar"></div>
+      <div id="caidos-grid" class="caidos-grid"></div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -455,7 +460,7 @@
     <p>Expediente Doomsday · AVT — Preparación oficial de Andrés &amp; Marty rumbo a Sala 4 (D-7 y D-8).</p>
   </footer>
 
-  <!-- Modal genérico (Easter Eggs y Selector de Variante) -->
+  <!-- Modal genérico (Easter Eggs, Fotos, Videos y Bóveda) -->
   <div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button id="modal-close-btn" class="modal-close" aria-label="Cerrar">✕</button>

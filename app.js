@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   Bloques A, B, C y D integrados
+   Bloques A, B, C, D + Videos Popup, Perfil Ampliado y Pase Plegable
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -36,8 +36,18 @@ const firebaseConfig = {
 
 // Identificadores de los agentes (en minúsculas)
 const AGENT_MAP = {
-  "andresanchez1@gmail.com": { key: "andres", name: "Andrés", defaultIcon: "🛡️" },
-  "martinaisha2008@gmail.com": { key: "marty", name: "Marty", defaultIcon: "✨" }
+  "andresanchez1@gmail.com": {
+    key: "andres",
+    name: "Andrés",
+    role: "Variante · Coordinador de Rama Temporal (Asiento D-7)",
+    defaultIcon: "🛡️"
+  },
+  "martinaisha2008@gmail.com": {
+    key: "marty",
+    name: "Marty",
+    role: "Variante Nivel Omega 6.9 · Especialista Multiversal (Asiento D-8)",
+    defaultIcon: "✨"
+  }
 };
 
 const AMBIENTES = [
@@ -47,22 +57,11 @@ const AMBIENTES = [
   { id: "theme-multiverso", label: "Ambiente Multiverso (Yggdrasil)" }
 ];
 
-const VARIANT_ICONS = [
-  { ico: "🛡️", label: "Escudo" },
-  { ico: "⚡", label: "Rayo/Odin" },
-  { ico: "⏳", label: "AVT" },
-  { ico: "👑", label: "Latveria" },
-  { ico: "🕷️", label: "Arácnido" },
-  { ico: "🔥", label: "Antorcha" },
-  { ico: "✨", label: "Caos/Loki" },
-  { ico: "🌌", label: "Multiverso" }
-];
-
 const CHECKLIST_ITEMS = [
   { id: "loki_t1_t2", title: "Repasar Expedientes de Loki (T1 y T2)", note: "Entender el rol de Yggdrasil y la AVT" },
   { id: "ucm_line", title: "Revisar Línea Esencial del UCM (2019–2026)", note: "Endgame, incursiones, Tierra-828 y fases previas" },
-  { id: "post_credits", title: "Leer Escenas Post-Créditos clave", note: "Thunderbolts*, 4 Fantásticos, The Marvels y VisionQuest" },
-  { id: "trailers_check", title: "Analizar pistas de los tráilers", note: "Steve Rogers, Odinforce de Thor y choque Vengadores vs. X-Men" },
+  { id: "post_credits", title: "Ver Escenas Post-Créditos clave", note: "Thunderbolts*, 4 Fantásticos, The Marvels, VisionQuest y Capitán América" },
+  { id: "trailers_check", title: "Analizar pistas de los tráilers y avances", note: "Steve Rogers, Odinforce de Thor y choque Vengadores vs. X-Men" },
   { id: "teams_glossary", title: "Ubicar los 7 equipos y el glosario", note: "Tener claro quién es quién antes de entrar a Sala 4" },
   { id: "bus_metro_plan", title: "Coordinar salida Casablanca → Turbus → Metro", note: "Llegar con calma a Cinépolis Plaza Egaña antes de las 13:40 hrs" },
   { id: "anti_spoilers", title: "Escudo anti-spoilers activado", note: "Cero spoilers antes de sentarnos en D-7 y D-8" }
@@ -111,7 +110,7 @@ const state = {
   }
 };
 
-// Helpers DOM y Retratos
+// Helpers DOM, Retratos y YouTube
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -133,6 +132,12 @@ function getPortraitInitials(rawName) {
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
 function showToast(msg) {
   const container = $("#toast-container");
   if (!container) return;
@@ -143,16 +148,57 @@ function showToast(msg) {
   setTimeout(() => el.remove(), 3200);
 }
 
-function openModal(html) {
-  $("#modal-body").innerHTML = html;
-  $("#app-modal").classList.remove("hidden");
+function openModal(html, { isVideo = false } = {}) {
+  const modal = $("#app-modal");
+  const box = modal?.querySelector(".modal-box");
+  const body = $("#modal-body");
+  if (!modal || !box || !body) return;
+
+  box.classList.toggle("is-video", isVideo);
+  body.innerHTML = html;
+  modal.classList.remove("hidden");
 }
 
 function closeModal() {
-  $("#app-modal").classList.add("hidden");
+  const modal = $("#app-modal");
+  const box = modal?.querySelector(".modal-box");
+  const body = $("#modal-body");
+  if (modal) modal.classList.add("hidden");
+  if (box) box.classList.remove("is-video");
+  if (body) body.innerHTML = "";
 }
 
-// ==================== NAVEGACIÓN Y 4 AMBIENTES ====================
+window.openVideoPopup = function (url, title = "Archivo Audiovisual · AVT") {
+  const videoId = extractYouTubeId(url);
+  if (!videoId) {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  openModal(
+    `
+    <div class="video-modal-wrap">
+      <span class="modal-easter-tag">REPRODUCTOR AVT · ARCHIVO MULTIVERSAL</span>
+      <h3>${title}</h3>
+      <div class="video-embed-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+          title="${title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-modal-footer">
+        <span class="muted">Reproduciendo dentro del Expediente AVT</span>
+        <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-secondary">↗ Ver directo en YouTube</a>
+      </div>
+    </div>
+  `,
+    { isVideo: true }
+  );
+};
+
+// ==================== NAVEGACIÓN, PASE PLEGABLE Y 4 AMBIENTES ====================
 function applyAppearance() {
   localStorage.removeItem("doomsday_light_mode");
   document.body.classList.remove("light-mode");
@@ -227,6 +273,28 @@ function initNavigation() {
     });
   });
 
+  // Pase de Salto Temporal desplegable
+  const passCard = $("#mission-pass-card");
+  const passBody = $("#mission-pass-body");
+  const togglePassBtn = $("#toggle-pass-btn");
+
+  if (passCard && passBody && togglePassBtn) {
+    const isCollapsed = localStorage.getItem("doomsday_pass_collapsed") === "true";
+    passCard.classList.toggle("is-collapsed", isCollapsed);
+    passBody.classList.toggle("hidden", isCollapsed);
+    togglePassBtn.textContent = isCollapsed ? "Ver pase ▼" : "Ocultar ▲";
+    togglePassBtn.setAttribute("aria-expanded", String(!isCollapsed));
+
+    togglePassBtn.addEventListener("click", () => {
+      const nextCollapsed = !passCard.classList.contains("is-collapsed");
+      passCard.classList.toggle("is-collapsed", nextCollapsed);
+      passBody.classList.toggle("hidden", nextCollapsed);
+      togglePassBtn.textContent = nextCollapsed ? "Ver pase ▼" : "Ocultar ▲";
+      togglePassBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+      localStorage.setItem("doomsday_pass_collapsed", String(nextCollapsed));
+    });
+  }
+
   $("#modal-close-btn")?.addEventListener("click", closeModal);
   $("#app-modal")?.addEventListener("click", (e) => {
     if (e.target.id === "app-modal") closeModal();
@@ -295,22 +363,52 @@ function initEasterEggs() {
   });
 }
 
-// ==================== EXPEDIENTES Y MODO LECTURA (EPUB) ====================
+// ==================== EXPEDIENTES, VIDEOS Y MODO LECTURA (EPUB) ====================
 function renderExpediente() {
   const data = window.DATA_EXPEDIENTES?.[state.activeExpediente];
   const container = $("#expediente-content");
   if (!data || !container) return;
 
   const blocksHtml = data.blocks
-    .map(
-      (b) => `
-      <article class="exp-block">
-        <h4>${b.heading}</h4>
-        ${b.paragraphs.map((p) => `<p>${p}</p>`).join("")}
-        ${b.tag ? `<span class="exp-tag">${b.tag}</span>` : ""}
-      </article>
-    `
-    )
+    .map((b) => {
+      let videoButtonsHtml = "";
+      if (b.videoUrl || b.extraVideoUrl) {
+        const primaryTitle = (b.videoTitle || b.heading).replace(/"/g, "&quot;");
+        const primaryBtns = b.videoUrl
+          ? `
+            <button type="button" class="btn-video-popup" data-video-url="${b.videoUrl}" data-video-title="${primaryTitle}">
+              ▶️ Ver video aquí
+            </button>
+            <a href="${b.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn-video-ext">
+              ↗ Abrir en YouTube
+            </a>
+          `
+          : "";
+
+        const extraTitle = (b.extraVideoTitle || "Especial Oficial").replace(/"/g, "&quot;");
+        const extraBtns = b.extraVideoUrl
+          ? `
+            <button type="button" class="btn-video-popup" data-video-url="${b.extraVideoUrl}" data-video-title="${extraTitle}">
+              ▶️ ${b.extraVideoTitle || "Ver especial aquí"}
+            </button>
+            <a href="${b.extraVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-video-ext">
+              ↗ YouTube
+            </a>
+          `
+          : "";
+
+        videoButtonsHtml = `<div class="exp-video-actions">${primaryBtns}${extraBtns}</div>`;
+      }
+
+      return `
+        <article class="exp-block">
+          <h4>${b.heading}</h4>
+          ${b.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+          ${b.tag ? `<span class="exp-tag">${b.tag}</span>` : ""}
+          ${videoButtonsHtml}
+        </article>
+      `;
+    })
     .join("");
 
   container.innerHTML = `
@@ -328,6 +426,12 @@ function initExpedientes() {
     pill.classList.add("active");
     state.activeExpediente = pill.dataset.exp;
     renderExpediente();
+  });
+
+  $("#expediente-content")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-video-popup[data-video-url]");
+    if (!btn) return;
+    window.openVideoPopup(btn.dataset.videoUrl, btn.dataset.videoTitle);
   });
 
   const readBtn = $("#reading-mode-btn");
@@ -793,7 +897,7 @@ function initCapsule() {
   });
 }
 
-// ==================== AUTH, VARIANTE Y FOTOS DE PERFIL ====================
+// ==================== AUTH, PERFIL AMPLIADO Y FOTOS ====================
 function applyAgentPhotoIfAvailable() {
   const avatarBtn = $("#variant-icon-btn");
   if (!avatarBtn || !state.agent) return;
@@ -859,36 +963,28 @@ function initAuthAndSync() {
     showToast("Sesión cerrada");
   });
 
+  // Al tocar la foto de perfil: muestra el retrato ampliado + acceso a la Bóveda
   $("#variant-icon-btn")?.addEventListener("click", () => {
     if (!state.agent) return;
-    const unlockedCount = getAgentSecrets(state.agent.key).length;
+    const key = state.agent.key;
+    const unlockedCount = getAgentSecrets(key).length;
+    const pts = state.shared.scores?.[key] || 0;
+
     openModal(`
-      <span class="modal-easter-tag">IDENTIDAD DE VARIANTE</span>
-      <h3 style="margin-bottom:0.4rem;">Elige tu ícono, ${state.agent.name}</h3>
-      <p class="muted">Se actualiza en vivo en el marcador y en tu perfil.</p>
-      <div class="variant-grid">
-        ${VARIANT_ICONS.map(
-          (v) => `<button class="variant-opt" data-ico="${v.ico}"><span>${v.ico}</span><small>${v.label}</small></button>`
-        ).join("")}
-      </div>
-      <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
-        <span class="muted">Archivos clasificados: <strong>${unlockedCount} / 6</strong></span>
-        <button type="button" class="btn-secondary" onclick="openMySecretsVault()">Abrir mi bóveda</button>
+      <div class="portrait-lightbox">
+        <span class="modal-easter-tag">CREDENCIAL OFICIAL · AGENTE AVT</span>
+        <img src="assets/${key}.jpg" alt="${state.agent.name}" onerror="this.style.display='none'">
+        <h3>${state.agent.name}</h3>
+        <p style="margin-bottom: 0.9rem;">${state.agent.role}</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-bottom:1rem;">
+          <span class="caidos-stat-pill">🎯 Trivia: <strong>${pts} pts</strong></span>
+          <span class="caidos-stat-pill">🔍 Secretos: <strong>${unlockedCount} / 6</strong></span>
+        </div>
+        <button type="button" class="btn-primary" onclick="openMySecretsVault()">
+          🔐 Abrir mi bóveda (${unlockedCount}/6)
+        </button>
       </div>
     `);
-
-    $$(".variant-opt").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const chosenIco = btn.dataset.ico;
-        await setDoc(
-          doc(db, "doomsday_app", "state"),
-          { icons: { [state.agent.key]: chosenIco } },
-          { merge: true }
-        );
-        closeModal();
-        showToast(`Ícono cambiado a ${chosenIco}`);
-      });
-    });
   });
 
   onAuthStateChanged(auth, (user) => {
@@ -968,7 +1064,7 @@ const REGISTRO_CAIDOS = [
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Infinity War (2018)",
     causa: "Destruido por Wanda Maximoff y reconstruido por Thanos para arrancarle la Gema de la Mente.",
-    legado: "Su conciencia fue restaurada en White Vision, cuyo paradero sigue siendo clave."
+    legado: "Su conciencia fue restaurada en White Vision, cuyo arco continúa en VisionQuest (2026)."
   },
   {
     nombre: "Loki Laufeyson",
@@ -976,7 +1072,7 @@ const REGISTRO_CAIDOS = [
     img: "assets/loki.jpg",
     initials: "LK",
     categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
+    categoriaLabel: "Villano redimido",
     evento: "Avengers: Infinity War (2018)",
     causa: "Estrangulado por Thanos tras intentar proteger a Thor y al Teseracto.",
     legado: "Su variante de 2012 terminó convirtiéndose en el Dios de las Historias que sostiene el Multiverso."
@@ -990,7 +1086,7 @@ const REGISTRO_CAIDOS = [
     categoriaLabel: "Héroe Caído",
     evento: "Doctor Strange in the Multiverse of Madness (2022)",
     causa: "Derrumbó el Monte Wundagore sobre sí misma para destruir el Darkhold en todas las realidades.",
-    legado: "El ser más poderoso del nexo; su destino final sigue rodeado de misterio."
+    legado: "El ser más poderoso del nexo; las pistas de VisionQuest la vinculan con la órbita de Doom."
   },
   {
     nombre: "T'Challa",
@@ -1070,10 +1166,10 @@ const REGISTRO_CAIDOS = [
     legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
   },
   {
-    nombre: "El Que Permanece",
+    nombre: "Aquel que permanece",
     alias: "He Who Remains · Ciudadela al Final del Tiempo",
     img: "assets/el-que-permanece.jpg",
-    initials: "HR",
+    initials: "AP",
     categoria: "avt",
     categoriaLabel: "Podado / AVT",
     evento: "Loki Temporada 1 (2021)",
@@ -1283,15 +1379,13 @@ async function saveAgentSecret(agentKey, secretId) {
 
 async function openVaultDossier(secretId) {
   const item = SECRET_DOSSIERS[secretId];
-  const modal = $("#app-modal");
-  const body = $("#modal-body");
-  if (!item || !modal || !body) return;
+  if (!item) return;
 
   const agentKey = getCurrentAgentKey();
   const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Agente Invitado";
   const unlocked = await saveAgentSecret(agentKey, secretId);
 
-  body.innerHTML = `
+  openModal(`
     <div class="vault-dossier">
       <span class="vault-tag">${item.tag}</span>
       <h3>${item.title}</h3>
@@ -1303,15 +1397,10 @@ async function openVaultDossier(secretId) {
         <button type="button" class="btn-mini" onclick="openMySecretsVault()">Ver mi bóveda (${unlocked.length}/6)</button>
       </div>
     </div>
-  `;
-  modal.classList.remove("hidden");
+  `);
 }
 
 window.openMySecretsVault = function () {
-  const modal = $("#app-modal");
-  const body = $("#modal-body");
-  if (!modal || !body) return;
-
   const agentKey = getCurrentAgentKey();
   const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Agente Invitado";
   const unlocked = getAgentSecrets(agentKey);
@@ -1338,15 +1427,14 @@ window.openMySecretsVault = function () {
     })
     .join("");
 
-  body.innerHTML = `
+  openModal(`
     <div class="vault-dossier">
       <span class="vault-tag">BÓVEDA PERSONAL DE VARIANTE</span>
       <h3>Expedientes Secretos de ${agentName}</h3>
       <div class="vault-sub">Progreso personal: ${unlocked.length} de 6 archivos desbloqueados</div>
       <div class="vault-list">${listHtml}</div>
     </div>
-  `;
-  modal.classList.remove("hidden");
+  `);
 };
 
 function initSecretProtocols() {

@@ -519,7 +519,7 @@ body {
   color: var(--text-muted);
 }
 
-/* ==================== PASE DE MISIÓN AVT ==================== */
+/* ==================== PASE DE MISIÓN AVT (DESPLEGABLE) ==================== */
 .mission-pass {
   background: linear-gradient(135deg, #131c23 0%, #0e1715 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
@@ -538,6 +538,12 @@ body {
   border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
   padding-bottom: 0.9rem;
   margin-bottom: 1rem;
+}
+
+.mission-pass.is-collapsed .pass-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .pass-kicker {
@@ -693,6 +699,10 @@ body {
   font-weight: 600;
   font-size: 0.84rem;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   transition: border-color 0.2s;
 }
 
@@ -711,6 +721,16 @@ body {
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-mini:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .pill-bar,
@@ -758,7 +778,7 @@ body {
   color: var(--accent-secondary);
 }
 
-/* ==================== EXPEDIENTES & MODO LECTURA (EPUB) ==================== */
+/* ==================== EXPEDIENTES, VIDEOS Y MODO LECTURA (EPUB) ==================== */
 .reader-toolbar {
   display: flex;
   align-items: center;
@@ -818,6 +838,57 @@ body {
   padding: 0.18rem 0.55rem;
   border-radius: 6px;
   margin-top: 0.25rem;
+}
+
+.exp-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.btn-video-popup {
+  background: var(--accent-soft);
+  color: var(--text-main);
+  border: 1px solid var(--accent);
+  padding: 0.42rem 0.85rem;
+  border-radius: 9px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-video-popup:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-video-ext {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 0.42rem 0.8rem;
+  border-radius: 9px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-video-ext:hover {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
 }
 
 /* Estilo Modo Lectura tipo EPUB */
@@ -1248,7 +1319,7 @@ body.reading-mode .exp-block p {
   margin-top: 1.5rem;
 }
 
-/* ==================== MODAL & TOAST ==================== */
+/* ==================== MODAL, REPRODUCTOR VIDEO & TOAST ==================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1270,8 +1341,13 @@ body.reading-mode .exp-block p {
   padding: 1.6rem 1.4rem;
   position: relative;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  max-height: 88vh;
+  max-height: 90vh;
   overflow-y: auto;
+  transition: max-width 0.2s ease;
+}
+
+.modal-box.is-video {
+  max-width: 780px;
 }
 
 .modal-close {
@@ -1304,35 +1380,39 @@ body.reading-mode .exp-block p {
   color: var(--text-main);
 }
 
-.variant-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
-
-.variant-opt {
-  background: var(--bg-surface-2);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 0.7rem 0.4rem;
-  text-align: center;
-  cursor: pointer;
+.video-modal-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
   color: var(--text-main);
+  margin-bottom: 0.75rem;
+  padding-right: 1.5rem;
 }
 
-.variant-opt:hover {
-  border-color: var(--accent-primary);
+.video-embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background: #000;
+  margin-bottom: 0.9rem;
 }
 
-.variant-opt span {
-  display: block;
-  font-size: 1.5rem;
+.video-embed-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.variant-opt small {
-  font-size: 0.7rem;
-  color: var(--text-muted);
+.video-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
 }
 
 .toast-container {
@@ -1669,7 +1749,7 @@ body.reading-mode .exp-block p {
   display: block;
 }
 
-/* Vista ampliada en el Popup */
+/* Vista ampliada en el Popup (Fotos y Perfil) */
 .portrait-lightbox {
   text-align: center;
 }

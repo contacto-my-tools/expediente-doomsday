@@ -1,6 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA (PASO 4)
-   Contenido para "Equipos y Glosario" y "Trivia AVT"
+   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA
+   Actualizado con incorporaciones clave y ausentes Secret Wars
    ========================================================= */
 
 window.DATA_EQUIPOS = {
@@ -59,6 +59,13 @@ window.DATA_EQUIPOS = {
       lastSeen: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
       role: "Porta los Diez Anillos —cuyo origen misterioso sigue resonando en el multiverso— y protagoniza duelos cuerpo a cuerpo en los avances (como frente a Gambito)."
     },
+    {
+      name: "White Vision",
+      faction: "vengadores",
+      factionLabel: "Los Vengadores",
+      lastSeen: "VisionQuest (2026)",
+      role: "Sintezoide con los recuerdos restaurados de Visión; su arco en VisionQuest conecta directamente con la crisis mística de Wanda Maximoff y Doom."
+    },
 
     // 2. Nuevos Vengadores (Thunderbolts*)
     {
@@ -101,7 +108,7 @@ window.DATA_EQUIPOS = {
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
       lastSeen: "Thunderbolts* (2025)",
-      role: "Un poder casi divino equilibrado en un hilo frágil; clave si la batalla escala a nivel cósmico."
+      role: "Un poder casi divino equilibrado en un hilo frágil; clave si la batalla escala a nivel cósmico o si Doom intenta despertar al Vacío."
     },
 
     // 3. Los Cuatro Fantásticos (Tierra-828)
@@ -170,6 +177,13 @@ window.DATA_EQUIPOS = {
       lastSeen: "The Marvels (2023) / Universo mutante · Tráiler",
       role: "Núcleo operativo mutante: Bestia en el frente científico/médico, Rondador en teletransporte, Gambito en duelo con Shang-Chi y Mística enfrentando a Yelena."
     },
+    {
+      name: "Deadpool y Wolverine",
+      faction: "xmen",
+      factionLabel: "X-Men y Hermandad",
+      lastSeen: "Deadpool & Wolverine (2024)",
+      role: "Dúo de Tierra-10005 que sobrevivió al Destripador Temporal y al Vacío; piezas clave del cruce multiversal rumbo a Secret Wars."
+    },
 
     // 5. Wakanda y Talokan
     {
@@ -194,6 +208,13 @@ window.DATA_EQUIPOS = {
       factionLabel: "AVT y Jóvenes",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Sostiene con vida las líneas temporales como Yggdrasil; su trono es el centro gravitacional de toda amenaza a la estructura del multiverso."
+    },
+    {
+      name: "Sylvie (Variante de Loki)",
+      faction: "avt_jovenes",
+      factionLabel: "AVT y Jóvenes",
+      lastSeen: "Loki Temporada 2 (2023)",
+      role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; aliada clave para defender el árbol temporal de Loki."
     },
     {
       name: "Mobius y Ouroboros (AVT)",
@@ -266,7 +287,37 @@ window.DATA_EQUIPOS = {
     {
       name: "Spider-Man (Peter Parker)",
       status: "Sin confirmar en la primera oleada",
-      note: "Uno de los héroes más queridos de Tierra-616; su eventual aparición —o reserva para más adelante— es tema obligado en las apuestas."
+      note: "Uno de los héroes más queridos de Tierra-616; su eventual aparición —o reserva para Secret Wars— es tema obligado en las apuestas."
+    },
+    {
+      name: "Tobey Maguire y Andrew Garfield (Spider-Man)",
+      status: "Rumoreados / Reserva Secret Wars",
+      note: "Fuera de la lista oficial igual que ocurrió con Steve Rogers antes del tráiler; son los cameos arácnidos más esperados del multiverso."
+    },
+    {
+      name: "Capitana Marvel y Monica Rambeau",
+      status: "Frente cósmico separado",
+      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; su reencuentro es clave para unir ambos mundos."
+    },
+    {
+      name: "Jean Grey (Fénix)",
+      status: "Gran ausente mutante",
+      note: "No figura en la alineación clásica de X-Men anunciada para Doomsday, lo que la convierte en una carta guardada de altísimo poder para Secret Wars."
+    },
+    {
+      name: "Clint Barton y America Chavez",
+      status: "Fuera del anuncio inicial",
+      note: "Hawkeye confirmó su ausencia en esta entrega, mientras el poder de America Chavez para abrir portales multiversales apunta directo a Secret Wars."
+    },
+    {
+      name: "Ms. Marvel y Wiccan",
+      status: "Nueva generación / Nexo mágico",
+      note: "Los brazaletes de Kamala resonaron con los Diez Anillos y los hijos de Wanda reaparecen en el arco mágico de 2026 rumbo a la guerra multiversal."
+    },
+    {
+      name: "Daredevil y Moon Knight",
+      status: "Defensores urbanos en reserva",
+      note: "Ausentes de la primera oleada oficial, con posibilidades de defender Tierra-616 del ataque de los Doombots o sumarse en Secret Wars."
     },
     {
       name: "Guardianes de la Galaxia y Hulk / She-Hulk",
@@ -329,7 +380,7 @@ window.DATA_EQUIPOS = {
       options: [
         "Destruye el Telar y toma las ramas temporales para sostenerlas como un árbol cósmico (Yggdrasil)",
         "Borra los recuerdos de Mobius y sella la AVT para siempre",
-        "Entrega el trono a Aquel Que Permanece"
+        "Entrega el trono a Aquel que permanece"
       ],
       answer: 0,
       explain: "Loki asume el rol del Dios de las Historias y da vida a las ramas temporales formando Yggdrasil."

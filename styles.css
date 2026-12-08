@@ -1460,3 +1460,44 @@ textarea {
 .pred-partner {
   color: var(--text-muted);
 }
+
+/* =========================================================
+   AJUSTE DE ETIQUETA DE AMBIENTE Y MODO CLARO EN MISIÓN 19D
+   ========================================================= */
+
+.env-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+/* Asegura contraste claro y legible en la vista principal en Modo Claro */
+body.light-mode .countdown-card,
+body.light-mode .hero-card,
+body.light-mode .jump-pass,
+body.light-mode .pass-card {
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.light-mode .countdown-card *,
+body.light-mode .hero-card *,
+body.light-mode .jump-pass *,
+body.light-mode .pass-card * {
+  color: var(--text-main);
+}
+
+body.light-mode .countdown-card .muted,
+body.light-mode .hero-card .muted,
+body.light-mode .jump-pass .muted,
+body.light-mode .pass-card .muted {
+  color: var(--text-muted) !important;
+}

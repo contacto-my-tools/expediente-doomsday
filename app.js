@@ -140,9 +140,22 @@ function applyAppearance() {
 
   document.body.classList.toggle("light-mode", savedMode);
   AMBIENTES.forEach((a) => document.body.classList.remove(a.id));
-  document.body.classList.add(
-    AMBIENTES.some((a) => a.id === savedEnv) ? savedEnv : "theme-doom"
-  );
+  const activeEnvObj = AMBIENTES.find((a) => a.id === savedEnv) || AMBIENTES[0];
+  document.body.classList.add(activeEnvObj.id);
+
+  const envShortMap = {
+    "theme-doom": "Doom",
+    "theme-avt": "AVT",
+    "theme-odinforce": "Odinforce",
+    "theme-multiverso": "Multiverso"
+  };
+  const envShort = envShortMap[activeEnvObj.id] || "Doom";
+  const modeLabel = savedMode ? "Claro" : "Oscuro";
+
+  const badge = $("#env-badge");
+  if (badge) {
+    badge.textContent = `${envShort} · ${modeLabel}`;
+  }
 
   const lightBtn = $("#light-mode-btn");
   if (lightBtn) {

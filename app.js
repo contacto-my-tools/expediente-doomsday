@@ -135,10 +135,10 @@ function closeModal() {
 
 // ==================== NAVEGACIÓN, MODO CLARO/OSCURO Y 4 AMBIENTES ====================
 function applyAppearance() {
-  const savedMode = localStorage.getItem("doomsday_light_mode") === "true";
-  const savedEnv = localStorage.getItem("doomsday_ambiente") || "theme-doom";
+  localStorage.removeItem("doomsday_light_mode");
+  document.body.classList.remove("light-mode");
 
-  document.body.classList.toggle("light-mode", savedMode);
+  const savedEnv = localStorage.getItem("doomsday_ambiente") || "theme-doom";
   AMBIENTES.forEach((a) => document.body.classList.remove(a.id));
   const activeEnvObj = AMBIENTES.find((a) => a.id === savedEnv) || AMBIENTES[0];
   document.body.classList.add(activeEnvObj.id);
@@ -149,29 +149,15 @@ function applyAppearance() {
     "theme-odinforce": "Odinforce",
     "theme-multiverso": "Multiverso"
   };
-  const envShort = envShortMap[activeEnvObj.id] || "Doom";
-  const modeLabel = savedMode ? "Claro" : "Oscuro";
 
   const badge = $("#env-badge");
   if (badge) {
-    badge.textContent = `${envShort} · ${modeLabel}`;
-  }
-
-  const lightBtn = $("#light-mode-btn");
-  if (lightBtn) {
-    lightBtn.textContent = savedMode ? "🌙" : "☀️";
-    lightBtn.title = savedMode ? "Cambiar a Modo Oscuro" : "Cambiar a Modo Claro";
+    badge.textContent = envShortMap[activeEnvObj.id] || "Doom";
   }
 }
 
 function initAppearance() {
   applyAppearance();
-
-  $("#light-mode-btn")?.addEventListener("click", () => {
-    const isLight = document.body.classList.toggle("light-mode");
-    localStorage.setItem("doomsday_light_mode", String(isLight));
-    applyAppearance();
-  });
 
   $("#theme-toggle-btn")?.addEventListener("click", () => {
     const current =

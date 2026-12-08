@@ -1422,6 +1422,34 @@ function initSecretProtocols() {
   });
 }
 
+// ==================== POPUP DE RETRATOS (LIGHTBOX) ====================
+function initPortraitLightbox() {
+  document.addEventListener("click", (e) => {
+    const frame = e.target.closest(".portrait-frame");
+    if (!frame || frame.classList.contains("is-fallback")) return;
+
+    const img = frame.querySelector("img");
+    if (!img || !img.src) return;
+
+    const card = frame.closest(".caido-card, .info-card");
+    const title = card?.querySelector("h3, h4")?.textContent?.trim() || img.alt || "Archivo Visual AVT";
+    const sub = card?.querySelector(".caido-alias, .card-badge")?.textContent?.trim() || "Registro Multiversal";
+
+    openModal(`
+      <div class="portrait-lightbox">
+        <span class="modal-easter-tag">ARCHIVO VISUAL · AVT</span>
+        <img src="${img.src}" alt="${title}">
+        <h3>${title}</h3>
+        <p>${sub}</p>
+      </div>
+    `);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+}
+
 // ==================== ARRANQUE ====================
 document.addEventListener("DOMContentLoaded", () => {
   initAppearance();
@@ -1430,6 +1458,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateCountdownAndShield, 1000);
   initEasterEggs();
   initSecretProtocols();
+  initPortraitLightbox();
   initExpedientes();
   initEquiposYGlosario();
   initCaidos();

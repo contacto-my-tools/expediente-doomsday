@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   Bloque A: Modo Claro / Oscuro + 4 Ambientes
+   Bloques A, B, C y D integrados
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -100,7 +100,8 @@ const state = {
     predictions: { andres: {}, marty: {} },
     scores: { andres: 0, marty: 0 },
     icons: { andres: "🛡️", marty: "✨" },
-    capsules: { andres: null, marty: null }
+    capsules: { andres: null, marty: null },
+    secrets: { andres: [], marty: [] }
   },
   trivia: {
     questions: [],
@@ -110,9 +111,27 @@ const state = {
   }
 };
 
-// Helpers DOM
+// Helpers DOM y Retratos
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function slugifyPortraitName(rawName) {
+  return (rawName || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function getPortraitInitials(rawName) {
+  const clean = (rawName || "").replace(/\([^)]*\)/g, "").trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "AVT";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
 
 function showToast(msg) {
   const container = $("#toast-container");
@@ -133,7 +152,7 @@ function closeModal() {
   $("#app-modal").classList.add("hidden");
 }
 
-// ==================== NAVEGACIÓN, MODO CLARO/OSCURO Y 4 AMBIENTES ====================
+// ==================== NAVEGACIÓN Y 4 AMBIENTES ====================
 function applyAppearance() {
   localStorage.removeItem("doomsday_light_mode");
   document.body.classList.remove("light-mode");
@@ -214,7 +233,7 @@ function initNavigation() {
   });
 }
 
-// ==================== CUENTA REGRESIVA Y EASTER EGGS ====================
+// ==================== CUENTA REGRESIVA Y EASTER EGGS INICIALES ====================
 function updateCountdownAndShield() {
   const target = new Date("2026-12-19T13:40:00-03:00").getTime();
   const now = Date.now();
@@ -339,7 +358,7 @@ function initExpedientes() {
   renderExpediente();
 }
 
-// ==================== EQUIPOS, TENSIONES, AUSENTES Y GLOSARIO ====================
+// ==================== EQUIPOS, TENSIONES, AUSENTES Y GLOSARIO (CON RETRATOS) ====================
 function renderFactionFilters() {
   const eq = window.DATA_EQUIPOS;
   const bar = $("#faction-filters");
@@ -372,16 +391,26 @@ function renderCharacters() {
       : eq.characters.filter((c) => c.faction === state.activeFaction);
 
   grid.innerHTML = list
-    .map(
-      (c) => `
-      <article class="info-card">
-        <span class="card-badge">${c.factionLabel}</span>
-        <h4>${c.name}</h4>
-        <p>${c.role}</p>
-        <div class="card-foot"><strong>Última aparición:</strong> ${c.lastSeen}</div>
-      </article>
-    `
-    )
+    .map((c) => {
+      const file = `${slugifyPortraitName(c.name)}.jpg`;
+      const initials = getPortraitInitials(c.name);
+      return `
+        <article class="info-card">
+          <div class="caido-identity" style="margin-bottom: 0.65rem;">
+            <div class="portrait-frame">
+              <img src="assets/${file}" alt="${c.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+              <span class="portrait-fallback">${initials}</span>
+            </div>
+            <div>
+              <span class="card-badge" style="margin-bottom: 0.25rem;">${c.factionLabel}</span>
+              <h4 style="margin: 0;">${c.name}</h4>
+            </div>
+          </div>
+          <p>${c.role}</p>
+          <div class="card-foot"><strong>Última aparición:</strong> ${c.lastSeen}</div>
+        </article>
+      `;
+    })
     .join("");
 }
 
@@ -389,28 +418,44 @@ function renderTensionsAndMissing() {
   const eq = window.DATA_EQUIPOS;
   if (!eq) return;
 
-  $("#tensions-list").innerHTML = eq.tensions
-    .map(
-      (t) => `
-      <article class="info-card">
-        <h4>${t.title}</h4>
-        <p>${t.desc}</p>
-      </article>
-    `
-    )
-    .join("");
+  const tensionsEl = $("#tensions-list");
+  if (tensionsEl) {
+    tensionsEl.innerHTML = eq.tensions
+      .map(
+        (t) => `
+        <article class="info-card">
+          <h4>${t.title}</h4>
+          <p>${t.desc}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
 
-  $("#missing-list").innerHTML = eq.missing
-    .map(
-      (m) => `
-      <article class="info-card">
-        <span class="card-badge">${m.status}</span>
-        <h4>${m.name}</h4>
-        <p>${m.note}</p>
-      </article>
-    `
-    )
-    .join("");
+  const missingEl = $("#missing-list");
+  if (missingEl) {
+    missingEl.innerHTML = eq.missing
+      .map((m) => {
+        const file = `${slugifyPortraitName(m.name)}.jpg`;
+        const initials = getPortraitInitials(m.name);
+        return `
+          <article class="info-card">
+            <div class="caido-identity" style="margin-bottom: 0.65rem;">
+              <div class="portrait-frame">
+                <img src="assets/${file}" alt="${m.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                <span class="portrait-fallback">${initials}</span>
+              </div>
+              <div>
+                <span class="card-badge" style="margin-bottom: 0.25rem;">${m.status}</span>
+                <h4 style="margin: 0;">${m.name}</h4>
+              </div>
+            </div>
+            <p>${m.note}</p>
+          </article>
+        `;
+      })
+      .join("");
+  }
 }
 
 function renderGlossary(filterText = "") {
@@ -748,7 +793,26 @@ function initCapsule() {
   });
 }
 
-// ==================== AUTH, VARIANTE Y SINCRONIZACIÓN ====================
+// ==================== AUTH, VARIANTE Y FOTOS DE PERFIL ====================
+function applyAgentPhotoIfAvailable() {
+  const avatarBtn = $("#variant-icon-btn");
+  if (!avatarBtn || !state.agent) return;
+
+  const key = state.agent.key;
+  const fallbackIcon = state.shared.icons?.[key] || state.agent.defaultIcon;
+
+  const testImg = new Image();
+  testImg.onload = () => {
+    avatarBtn.classList.add("has-photo");
+    avatarBtn.innerHTML = `<img src="assets/${key}.jpg" alt="${state.agent.name}">`;
+  };
+  testImg.onerror = () => {
+    avatarBtn.classList.remove("has-photo");
+    avatarBtn.textContent = fallbackIcon;
+  };
+  testImg.src = `assets/${key}.jpg`;
+}
+
 function updateScoreboardUI() {
   $("#score-andres-val").textContent = `${state.shared.scores?.andres || 0} pts`;
   $("#score-marty-val").textContent = `${state.shared.scores?.marty || 0} pts`;
@@ -767,6 +831,7 @@ function updateAuthUI() {
     authNotice?.classList.add("hidden");
     $("#user-name-label").textContent = state.agent.name;
     $("#variant-icon-btn").textContent = state.shared.icons?.[state.agent.key] || state.agent.defaultIcon;
+    applyAgentPhotoIfAvailable();
   } else {
     loginBtn?.classList.remove("hidden");
     userPill?.classList.add("hidden");
@@ -796,6 +861,7 @@ function initAuthAndSync() {
 
   $("#variant-icon-btn")?.addEventListener("click", () => {
     if (!state.agent) return;
+    const unlockedCount = getAgentSecrets(state.agent.key).length;
     openModal(`
       <span class="modal-easter-tag">IDENTIDAD DE VARIANTE</span>
       <h3 style="margin-bottom:0.4rem;">Elige tu ícono, ${state.agent.name}</h3>
@@ -804,6 +870,10 @@ function initAuthAndSync() {
         ${VARIANT_ICONS.map(
           (v) => `<button class="variant-opt" data-ico="${v.ico}"><span>${v.ico}</span><small>${v.label}</small></button>`
         ).join("")}
+      </div>
+      <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <span class="muted">Archivos clasificados: <strong>${unlockedCount} / 6</strong></span>
+        <button type="button" class="btn-secondary" onclick="openMySecretsVault()">Abrir mi bóveda</button>
       </div>
     `);
 
@@ -852,6 +922,10 @@ function initAuthAndSync() {
         capsules: {
           andres: data.capsules?.andres || null,
           marty: data.capsules?.marty || null
+        },
+        secrets: {
+          andres: data.secrets?.andres || [],
+          marty: data.secrets?.marty || []
         }
       };
       updateScoreboardUI();
@@ -860,11 +934,14 @@ function initAuthAndSync() {
     }
   });
 }
-// ==================== BLOQUE B: CAÍDOS Y VILLANOS DERROTADOS ====================
+
+// ==================== BLOQUE B + C: CAÍDOS, VILLANOS Y RETRATOS ====================
 const REGISTRO_CAIDOS = [
   {
     nombre: "Tony Stark",
     alias: "Iron Man · Tierra-616",
+    img: "assets/tony-stark.jpg",
+    initials: "TS",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Endgame (2019)",
@@ -874,6 +951,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Natasha Romanoff",
     alias: "Black Widow · Tierra-616",
+    img: "assets/natasha-romanoff.jpg",
+    initials: "NR",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Endgame (2019)",
@@ -883,6 +962,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Vision",
     alias: "Sintezoide · Tierra-616",
+    img: "assets/vision.jpg",
+    initials: "VS",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Infinity War (2018)",
@@ -892,6 +973,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Loki Laufeyson",
     alias: "Príncipe de Asgard · Tierra-616",
+    img: "assets/loki.jpg",
+    initials: "LK",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Infinity War (2018)",
@@ -901,6 +984,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Wanda Maximoff",
     alias: "Scarlet Witch · Tierra-616",
+    img: "assets/wanda-maximoff.jpg",
+    initials: "WM",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Doctor Strange in the Multiverse of Madness (2022)",
@@ -910,6 +995,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "T'Challa",
     alias: "Black Panther · Tierra-616",
+    img: "assets/tchalla.jpg",
+    initials: "TC",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Black Panther: Wakanda Forever (2022)",
@@ -919,6 +1006,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Tía May Parker",
     alias: "Maybelle Parker · Tierra-616",
+    img: "assets/tia-may.jpg",
+    initials: "MP",
     categoria: "heroe",
     categoriaLabel: "Héroe Caído",
     evento: "Spider-Man: No Way Home (2021)",
@@ -928,6 +1017,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Thanos",
     alias: "El Titán Loco · Tierra-616 y 2014",
+    img: "assets/thanos.jpg",
+    initials: "TH",
     categoria: "villano",
     categoriaLabel: "Villano Derrotado",
     evento: "Avengers: Endgame (2019)",
@@ -937,6 +1028,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Ultrón",
     alias: "IA Rebelde · Tierra-616",
+    img: "assets/ultron.jpg",
+    initials: "UL",
     categoria: "villano",
     categoriaLabel: "Villano Derrotado",
     evento: "Avengers: Age of Ultron (2015)",
@@ -946,6 +1039,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Erik Killmonger",
     alias: "N'Jadaka · Tierra-616",
+    img: "assets/killmonger.jpg",
+    initials: "EK",
     categoria: "villano",
     categoriaLabel: "Villano Derrotado",
     evento: "Black Panther (2018)",
@@ -955,6 +1050,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Mysterio",
     alias: "Quentin Beck · Tierra-616",
+    img: "assets/mysterio.jpg",
+    initials: "QB",
     categoria: "villano",
     categoriaLabel: "Villano Derrotado",
     evento: "Spider-Man: Far From Home (2019)",
@@ -964,6 +1061,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "El Alto Evolucionador",
     alias: "Creador de Contra-Tierra",
+    img: "assets/alto-evolucionador.jpg",
+    initials: "AE",
     categoria: "villano",
     categoriaLabel: "Villano Derrotado",
     evento: "Guardians of the Galaxy Vol. 3 (2023)",
@@ -973,6 +1072,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "El Que Permanece",
     alias: "He Who Remains · Ciudadela al Final del Tiempo",
+    img: "assets/el-que-permanece.jpg",
+    initials: "HR",
     categoria: "avt",
     categoriaLabel: "Podado / AVT",
     evento: "Loki Temporada 1 (2021)",
@@ -982,6 +1083,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Cassandra Nova",
     alias: "Telépata Omega · El Vacío",
+    img: "assets/cassandra-nova.jpg",
+    initials: "CN",
     categoria: "avt",
     categoriaLabel: "Podado / AVT",
     evento: "Deadpool & Wolverine (2024)",
@@ -991,6 +1094,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Kang el Conquistador",
     alias: "Variante Exiliada · Reino Cuántico",
+    img: "assets/kang.jpg",
+    initials: "KC",
     categoria: "avt",
     categoriaLabel: "Podado / AVT",
     evento: "Ant-Man and the Wasp: Quantumania (2023)",
@@ -1000,6 +1105,8 @@ const REGISTRO_CAIDOS = [
   {
     nombre: "Illuminati de Tierra-838",
     alias: "Reed Richards, Charles Xavier, Black Bolt, Carter y Rambeau",
+    img: "assets/illuminati.jpg",
+    initials: "838",
     categoria: "avt",
     categoriaLabel: "Podado / AVT",
     evento: "Doctor Strange in the Multiverse of Madness (2022)",
@@ -1053,9 +1160,15 @@ function initCaidos() {
         (item) => `
         <article class="caido-card">
           <div class="caido-card-top">
-            <div>
-              <h3>${item.nombre}</h3>
-              <div class="caido-alias">${item.alias}</div>
+            <div class="caido-identity">
+              <div class="portrait-frame">
+                <img src="${item.img}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                <span class="portrait-fallback">${item.initials}</span>
+              </div>
+              <div>
+                <h3>${item.nombre}</h3>
+                <div class="caido-alias">${item.alias}</div>
+              </div>
             </div>
             <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
           </div>
@@ -1084,6 +1197,231 @@ function initCaidos() {
 
   renderCaidos();
 }
+
+// ==================== BLOQUE D: PROTOCOLOS CLASIFICADOS POR PERFIL ====================
+const SECRET_DOSSIERS = {
+  p1: {
+    tag: "ARCHIVO OMEGA-01 · NIVEL ROJO",
+    title: "La Máscara de Latveria",
+    subtitle: "Registro interceptado antes de la incursión",
+    message: "«Quienes creyeron que el rostro de un salvador garantizaba piedad cometieron el primer error. En mi mundo, la armadura no se forjó para proteger a los débiles, sino para imponer orden absoluto sobre un multiverso roto.»",
+    footer: "Transmisión originada en Tierra-828 · Sello: V. von Doom"
+  },
+  p2: {
+    tag: "MEMORIA NÚCLEO-02 · FRECUENCIA ETERNA",
+    title: "«Te quiero 3000»",
+    subtitle: "Grabación holográfica · Archivo Stark / Variantes Andrés & Marty",
+    message: "Hay líneas temporales que cambian, héroes que caen y villanos que regresan con otros rostros, pero hay vínculos entre padre e hija que ninguna poda de la AVT puede borrar jamás.",
+    footer: "Registro protegido fuera del tiempo · Sala 4 · D-7 y D-8"
+  },
+  p3: {
+    tag: "PASE DORADO-03 · AUTORIZACIÓN MOBIUS",
+    title: "Credencial Oficial de Campo: D-7 y D-8",
+    subtitle: "Ruta Casablanca → Turbus → Metro Stgo → Cinépolis Plaza Egaña",
+    message: "Agentes Andrés & Marty: sus coordenadas del sábado 19 de diciembre de 2026 a las 13:40 hrs han sido blindadas contra eventos Nexus. Prohibido olvidar las cabritas antes del salto temporal.",
+    footer: "Firmado: Mobius M. Mobius · División de Operaciones Temporales"
+  },
+  p4: {
+    tag: "ALERTA NEXUS-04 · VARIANTE DETECTADA",
+    title: "Anomalía Temporal en el Sector Casablanca",
+    subtitle: "Índice de ramificación: 6.9 · Estabilidad crítica",
+    message: "Atención, variantes: se ha detectado una señal de alta energía multiversal convergiendo en la Región Metropolitana para el 19 de diciembre. Mantengan sus dispositivos cargados y sus teorías listas.",
+    footer: "Monitoreo en vivo · Miss Minutes AI"
+  },
+  p5: {
+    tag: "TRANSMISIÓN-05 · EL TRONO DEL FIN DEL TIEMPO",
+    title: "Susurro desde el Árbol de las Historias",
+    subtitle: "Origen: Ciudadela al Final del Tiempo · Dios Loki",
+    message: "«Sostengo cada rama con mis propias manos para que ustedes puedan elegir su historia. Disfruten la función juntos: incluso en el caos del multiverso, el mejor propósito siempre es compartido.»",
+    footer: "Frecuencia Yggdrasil · Canal privado para Andrés & Marty"
+  },
+  p6: {
+    tag: "EMERGENCIA-06 · TALLER DE REPARACIÓN AVT",
+    title: "¡Sobrecarga en el Telar Temporal!",
+    subtitle: "Aviso urgente de Ouroboros (O.B.)",
+    message: "«¡Ey, ey, ey! Si siguen cambiando de ambiente tan rápido van a fundir los multiplicadores de rendimiento otra vez. Respiren, elijan su favorito y guarden energía para enfrentar a Doom.»",
+    footer: "Manual Técnico AVT · Sección 4B (No tocar sin guantes)"
+  }
+};
+
+function getCurrentAgentKey() {
+  if (state.agent?.key) return state.agent.key;
+  return "invitado";
+}
+
+function getAgentSecrets(agentKey) {
+  const cloudList = state.shared?.secrets?.[agentKey] || [];
+  let localList = [];
+  try {
+    localList = JSON.parse(localStorage.getItem(`doomsday_secrets_${agentKey}`) || "[]");
+  } catch {
+    localList = [];
+  }
+  return Array.from(new Set([...cloudList, ...localList]));
+}
+
+async function saveAgentSecret(agentKey, secretId) {
+  const current = getAgentSecrets(agentKey);
+  if (!current.includes(secretId)) {
+    current.push(secretId);
+    localStorage.setItem(`doomsday_secrets_${agentKey}`, JSON.stringify(current));
+    if (agentKey === "andres" || agentKey === "marty") {
+      state.shared.secrets[agentKey] = current;
+      try {
+        await setDoc(
+          doc(db, "doomsday_app", "state"),
+          { secrets: { [agentKey]: current } },
+          { merge: true }
+        );
+      } catch {
+        // Respaldo local ya guardado
+      }
+    }
+  }
+  return current;
+}
+
+async function openVaultDossier(secretId) {
+  const item = SECRET_DOSSIERS[secretId];
+  const modal = $("#app-modal");
+  const body = $("#modal-body");
+  if (!item || !modal || !body) return;
+
+  const agentKey = getCurrentAgentKey();
+  const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Agente Invitado";
+  const unlocked = await saveAgentSecret(agentKey, secretId);
+
+  body.innerHTML = `
+    <div class="vault-dossier">
+      <span class="vault-tag">${item.tag}</span>
+      <h3>${item.title}</h3>
+      <div class="vault-sub">${item.subtitle}</div>
+      <div class="vault-body">${item.message}</div>
+      <div class="vault-footer">${item.footer}</div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-top:0.8rem;">
+        <span class="vault-progress-pill">🔍 Perfil ${agentName}: ${unlocked.length} / 6 descubiertos</span>
+        <button type="button" class="btn-mini" onclick="openMySecretsVault()">Ver mi bóveda (${unlocked.length}/6)</button>
+      </div>
+    </div>
+  `;
+  modal.classList.remove("hidden");
+}
+
+window.openMySecretsVault = function () {
+  const modal = $("#app-modal");
+  const body = $("#modal-body");
+  if (!modal || !body) return;
+
+  const agentKey = getCurrentAgentKey();
+  const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Agente Invitado";
+  const unlocked = getAgentSecrets(agentKey);
+  const allKeys = Object.keys(SECRET_DOSSIERS);
+
+  const listHtml = allKeys
+    .map((key, idx) => {
+      const found = unlocked.includes(key);
+      const d = SECRET_DOSSIERS[key];
+      if (found) {
+        return `
+          <div class="vault-list-item">
+            <h4>✅ Archivo #0${idx + 1}: ${d.title}</h4>
+            <p>${d.message}</p>
+          </div>
+        `;
+      }
+      return `
+        <div class="vault-list-item locked">
+          <h4>🔒 Archivo Clasificado #0${idx + 1}</h4>
+          <p>Aún no descubierto por ${agentName}. Sigue explorando el expediente.</p>
+        </div>
+      `;
+    })
+    .join("");
+
+  body.innerHTML = `
+    <div class="vault-dossier">
+      <span class="vault-tag">BÓVEDA PERSONAL DE VARIANTE</span>
+      <h3>Expedientes Secretos de ${agentName}</h3>
+      <div class="vault-sub">Progreso personal: ${unlocked.length} de 6 archivos desbloqueados</div>
+      <div class="vault-list">${listHtml}</div>
+    </div>
+  `;
+  modal.classList.remove("hidden");
+};
+
+function initSecretProtocols() {
+  // PROTOCOLO 01
+  let p1Count = 0;
+  let p1Timer = null;
+  $("#env-badge")?.addEventListener("click", () => {
+    p1Count++;
+    clearTimeout(p1Timer);
+    p1Timer = setTimeout(() => { p1Count = 0; }, 2200);
+    if (p1Count >= 7) {
+      p1Count = 0;
+      openVaultDossier("p1");
+    }
+  });
+
+  // PROTOCOLO 02
+  let p2Triggered = false;
+  $("#caidos-search")?.addEventListener("input", (e) => {
+    const val = (e.target.value || "").trim().toLowerCase();
+    if (val === "3000" && !p2Triggered) {
+      p2Triggered = true;
+      setTimeout(() => { p2Triggered = false; }, 4000);
+      openVaultDossier("p2");
+    }
+  });
+
+  // PROTOCOLO 03
+  $(".site-footer p")?.addEventListener("dblclick", () => {
+    openVaultDossier("p3");
+  });
+
+  // PROTOCOLO 04
+  let keyBuffer = "";
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key && e.key.length === 1) {
+      keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-6);
+      if (keyBuffer.endsWith("avt")) {
+        keyBuffer = "";
+        openVaultDossier("p4");
+      }
+    }
+  });
+
+  // PROTOCOLO 05
+  let p5Count = 0;
+  let p5Timer = null;
+  const firstCard = $("#tab-inicio > div:first-child");
+  firstCard?.addEventListener("click", (e) => {
+    if (e.target.closest("button, a, input")) return;
+    p5Count++;
+    clearTimeout(p5Timer);
+    p5Timer = setTimeout(() => { p5Count = 0; }, 2000);
+    if (p5Count >= 5) {
+      p5Count = 0;
+      openVaultDossier("p5");
+    }
+  });
+
+  // PROTOCOLO 06
+  let p6Count = 0;
+  let p6Timer = null;
+  $("#theme-toggle-btn")?.addEventListener("click", () => {
+    p6Count++;
+    clearTimeout(p6Timer);
+    p6Timer = setTimeout(() => { p6Count = 0; }, 5000);
+    if (p6Count >= 8) {
+      p6Count = 0;
+      openVaultDossier("p6");
+    }
+  });
+}
+
 // ==================== ARRANQUE ====================
 document.addEventListener("DOMContentLoaded", () => {
   initAppearance();
@@ -1091,6 +1429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdownAndShield();
   setInterval(updateCountdownAndShield, 1000);
   initEasterEggs();
+  initSecretProtocols();
   initExpedientes();
   initEquiposYGlosario();
   initCaidos();

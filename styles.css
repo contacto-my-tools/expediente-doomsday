@@ -1503,25 +1503,18 @@ body.light-mode .pass-card .muted {
 }
 
 /* =========================================================
-   FIX PASE DE SALTO TEMPORAL EN MODO CLARO
+   FIX PASE DE SALTO TEMPORAL EN MODO CLARO (TEXTO LEGIBLE)
    ========================================================= */
 
-body.light-mode [class*="pass"],
-body.light-mode [class*="jump"],
-body.light-mode [class*="ticket"] {
-  background: var(--bg-surface) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-subtle) !important;
+/* Si el pase mantiene fondo oscuro en modo claro, fuerza texto claro legible */
+body.light-mode #tab-inicio > div:nth-of-type(2),
+body.light-mode #tab-inicio > div:nth-of-type(2) *,
+body.light-mode .jump-pass,
+body.light-mode .jump-pass * {
+  color: #f8fafc !important;
 }
 
-body.light-mode [class*="pass"] *,
-body.light-mode [class*="jump"] *,
-body.light-mode [class*="ticket"] * {
-  color: var(--text-main) !important;
-}
-
-body.light-mode [class*="pass"] .muted,
-body.light-mode [class*="jump"] .muted,
-body.light-mode [class*="ticket"] .muted {
-  color: var(--text-muted) !important;
+body.light-mode #tab-inicio > div:nth-of-type(2) .muted,
+body.light-mode .jump-pass .muted {
+  color: #cbd5e1 !important;
 }

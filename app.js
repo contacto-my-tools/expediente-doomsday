@@ -171,7 +171,6 @@ function initAppearance() {
     const isLight = document.body.classList.toggle("light-mode");
     localStorage.setItem("doomsday_light_mode", String(isLight));
     applyAppearance();
-    showToast(isLight ? "Modo Claro activado" : "Modo Oscuro activado");
   });
 
   $("#theme-toggle-btn")?.addEventListener("click", () => {
@@ -182,7 +181,6 @@ function initAppearance() {
 
     localStorage.setItem("doomsday_ambiente", nextEnv.id);
     applyAppearance();
-    showToast(`${nextEnv.label} activado`);
   });
 }
 

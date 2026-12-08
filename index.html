@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expediente Doomsday · AVT</title>
+  <meta name="description" content="Archivo clasificado rumbo a Avengers: Doomsday — Variantes Andrés & Marty" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo ambiental sutil -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- Easter Egg #1: 3 toques en el emblema AVT -->
+        <button id="avt-emblem-btn" class="avt-emblem" title="Emblema AVT" aria-label="Emblema de la AVT">
+          <span>AVT</span>
+        </button>
+        <div class="brand-text">
+          <h1>Expediente Doomsday <span class="accent-dot">·</span> AVT</h1>
+          <p class="subtitle">Archivo clasificado — Variantes Andrés &amp; Marty</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle-btn" class="btn-icon" title="Cambiar ambiente (AVT / Doom)" aria-label="Cambiar ambiente visual">
+          ⚡
+        </button>
+
+        <!-- Botón de login / perfil de agente -->
+        <button id="login-btn" class="btn-auth">
+          <span>🔐</span>
+          <span class="btn-auth-label">Agente AVT</span>
+        </button>
+
+        <div id="user-pill" class="user-pill hidden">
+          <button id="variant-icon-btn" class="variant-avatar" title="Cambiar ícono de Variante">🛡️</button>
+          <div class="user-meta">
+            <span id="user-name-label" class="user-name">Agente</span>
+            <span class="sync-status">● En vivo</span>
+          </div>
+          <button id="logout-btn" class="btn-logout" title="Cerrar sesión">Salir</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación principal (5 pestañas) -->
+  <nav class="main-nav" aria-label="Secciones principales">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-tab="inicio">
+        <span class="tab-ico">⏱️</span>
+        <span>Misión 19D</span>
+      </button>
+      <button class="nav-tab" data-tab="expedientes">
+        <span class="tab-ico">📖</span>
+        <span>Expedientes UCM</span>
+      </button>
+      <button class="nav-tab" data-tab="equipos">
+        <span class="tab-ico">🛡️</span>
+        <span>Equipos y Glosario</span>
+      </button>
+      <button class="nav-tab" data-tab="trivia">
+        <span class="tab-ico">🎯</span>
+        <span>Trivia AVT</span>
+      </button>
+      <button class="nav-tab" data-tab="sala4">
+        <span class="tab-ico">🍿</span>
+        <span>Sala 4</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="container">
+
+    <!-- ==================== PESTAÑA 1: INICIO / MISIÓN 19D ==================== -->
+    <section id="tab-inicio" class="tab-panel active">
+      <!-- Banner automático anti-spoilers (16 al 19 de diciembre) -->
+      <div id="spoiler-shield-banner" class="spoiler-banner hidden">
+        <div class="spoiler-icon">🛡️</div>
+        <div>
+          <strong>ALERTA AVT · Protocolo Escudo Anti-Spoilers Activo</strong>
+          <p>La película ya se estrenó en Chile (16 dic). Eviten TikTok, Reels y comentarios hasta sentarse en la Sala 4 el sábado 19.</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Cuenta Regresiva -->
+      <div class="hero-card">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>RAMA TEMPORAL: CHILE (UTC-3)</span>
+        </div>
+        <h2 class="hero-title">Cuenta regresiva a nuestra función</h2>
+        <p class="hero-desc">Sábado 19 de diciembre de 2026 · 13:40 hrs · Cinépolis Plaza Egaña</p>
+
+        <div id="countdown-grid" class="countdown-grid">
+          <div class="cd-box">
+            <span id="cd-days" class="cd-num">--</span>
+            <span class="cd-label">Días</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-hours" class="cd-num">--</span>
+            <span class="cd-label">Horas</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-mins" class="cd-num">--</span>
+            <span class="cd-label">Min</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-secs" class="cd-num">--</span>
+            <span class="cd-label">Seg</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-note">Estreno en Chile: 16 de diciembre · Nuestra salida oficial: 19 de diciembre</p>
+      </div>
+
+      <!-- Pase de Misión AVT -->
+      <article class="mission-pass">
+        <div class="pass-header">
+          <div>
+            <span class="pass-kicker">PASE DE SALTO TEMPORAL · AVT</span>
+            <h3>AVENGERS: DOOMSDAY</h3>
+          </div>
+          <!-- Easter Egg #2: toque en el sello Nivel 6.9 -->
+          <button id="omega-seal-btn" class="omega-seal" title="Sello de clasificación AVT">
+            <span class="seal-top">NIVEL</span>
+            <span class="seal-num">6.9</span>
+          </button>
+        </div>
+
+        <div class="pass-grid">
+          <div class="pass-item">
+            <span class="pass-label">AGENTES</span>
+            <strong>Andrés &amp; Marty</strong>
+          </div>
+          <div class="pass-item">
+            <span class="pass-label">RUTA DE DESPLIEGUE</span>
+            <strong>Casablanca → Turbus → Metro Stgo</strong>
+          </div>
+          <div class="pass-item">
+            <span class="pass-label">DESTINO</span>
+            <strong>Cinépolis Plaza Egaña</strong>
+          </div>
+          <div class="pass-item">
+            <span class="pass-label">COORDENADAS</span>
+            <strong>Sala 4 · Asientos D-7 y D-8</strong>
+          </div>
+        </div>
+
+        <div class="pass-footer">
+          <span class="barcode" aria-hidden="true">|| ||| | |||| || | ||| |||| | ||</span>
+          <span class="pass-date">SÁB 19 DIC · 13:40 HRS</span>
+        </div>
+      </article>
+
+      <!-- Accesos rápidos -->
+      <div class="quick-grid">
+        <button class="quick-card" data-goto="expedientes">
+          <span class="qc-icon">📖</span>
+          <h4>Expedientes y Loki</h4>
+          <p>Resúmenes T1 y T2, línea del UCM, escenas post-créditos y patrones en Modo Lectura.</p>
+        </button>
+        <button class="quick-card" data-goto="equipos">
+          <span class="qc-icon">🛡️</span>
+          <h4>7 Equipos + Glosario</h4>
+          <p>Todos los personajes confirmados, tensiones, ausentes y diccionario anti-spoilers.</p>
+        </button>
+        <button class="quick-card" data-goto="trivia">
+          <span class="qc-icon">🎯</span>
+          <h4>Prueba de Variante</h4>
+          <p>Trivia aleatoria del multiverso con marcador sincronizado Andrés vs. Marty.</p>
+        </button>
+        <button class="quick-card" data-goto="sala4">
+          <span class="qc-icon">🍿</span>
+          <h4>Sala 4 (Compartido)</h4>
+          <p>Checklist paralelo, teorías en vivo, predicciones secretas y Cápsula Post-Cine.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: EXPEDIENTES UCM ==================== -->
+    <section id="tab-expedientes" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Expedientes del Multiverso</h2>
+          <p>Guía completa rumbo a <em>Avengers: Doomsday</em>. Activa el Modo Lectura para leer como en EPUB.</p>
+        </div>
+        <div class="reader-toolbar">
+          <button id="reading-mode-btn" class="btn-secondary">📖 Modo Lectura (EPUB)</button>
+          <div id="font-controls" class="font-controls hidden">
+            <button id="font-dec-btn" class="btn-mini" title="Achicar letra">A-</button>
+            <button id="font-inc-btn" class="btn-mini" title="Agrandar letra">A+</button>
+            <button id="paper-tone-btn" class="btn-mini" title="Cambiar tono de papel">☀️/🌙</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros de expedientes -->
+      <div id="expediente-pills" class="pill-bar">
+        <button class="pill active" data-exp="loki1">Loki T1</button>
+        <button class="pill" data-exp="loki2">Loki T2</button>
+        <button class="pill" data-exp="ucm">Línea UCM</button>
+        <button class="pill" data-exp="postcreditos">Post-Créditos</button>
+        <button class="pill" data-exp="trailers">Tráilers</button>
+        <button class="pill" data-exp="patrones">Patrones y Claves</button>
+      </div>
+
+      <!-- Contenedor donde se renderiza el expediente seleccionado -->
+      <div id="expediente-content" class="expediente-reader">
+        <!-- Se llena desde data-expedientes.js y app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 3: EQUIPOS Y GLOSARIO ==================== -->
+    <section id="tab-equipos" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Equipos, Tensiones y Glosario</h2>
+          <p>Explora las 7 facciones confirmadas, los 5 choques clave, los grandes ausentes y el glosario de bolsillo.</p>
+        </div>
+      </div>
+
+      <!-- Sub-navegación interna -->
+      <div class="subtab-bar">
+        <button class="subtab active" data-sub="facciones">🛡️ Los 7 Equipos</button>
+        <button class="subtab" data-sub="tensiones">⚔️ Tensiones y Ausentes</button>
+        <button class="subtab" data-sub="glosario">📚 Glosario Anti-Spoilers</button>
+      </div>
+
+      <!-- Subvista: Facciones -->
+      <div id="sub-facciones" class="sub-panel active">
+        <div id="faction-filters" class="pill-bar">
+          <!-- Botones de filtro por equipo generados dinámicamente -->
+        </div>
+        <div id="characters-grid" class="cards-grid">
+          <!-- Fichas de personajes generadas dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Subvista: Tensiones y Ausentes -->
+      <div id="sub-tensiones" class="sub-panel">
+        <h3 class="sub-heading">⚔️ Los 5 choques que hay que mirar en el cine</h3>
+        <div id="tensions-list" class="stack-list"></div>
+
+        <h3 class="sub-heading" style="margin-top: 2rem;">👻 Mapa de los grandes ausentes</h3>
+        <div id="missing-list" class="cards-grid"></div>
+      </div>
+
+      <!-- Subvista: Glosario -->
+      <div id="sub-glosario" class="sub-panel">
+        <div class="search-box">
+          <input type="search" id="glossary-search" placeholder="Buscar concepto (ej. Incursión, Odinforce, Talokan, Battleworld)..." autocomplete="off" />
+        </div>
+        <div id="glossary-list" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 4: TRIVIA AVT ==================== -->
+    <section id="tab-trivia" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Prueba de Variante · AVT</h2>
+          <p>5 preguntas aleatorias del multiverso por ronda. Inicia sesión para guardar tu récord en el marcador compartido.</p>
+        </div>
+      </div>
+
+      <!-- Marcador compartido -->
+      <div class="scoreboard-card">
+        <div class="score-player">
+          <span id="score-andres-icon" class="score-avatar">🛡️</span>
+          <div>
+            <span class="score-name">Andrés</span>
+            <strong id="score-andres-val" class="score-val">0 pts</strong>
+          </div>
+        </div>
+        <div class="score-vs">VS</div>
+        <div class="score-player">
+          <span id="score-marty-icon" class="score-avatar">✨</span>
+          <div>
+            <span class="score-name">Marty</span>
+            <strong id="score-marty-val" class="score-val">0 pts</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área de juego de Trivia -->
+      <div id="trivia-stage" class="card-surface">
+        <div id="trivia-start-view" class="trivia-center">
+          <h3>¿Listos para calibrar la línea temporal?</h3>
+          <p>Cada partida selecciona 5 preguntas al azar entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
+          <button id="start-trivia-btn" class="btn-primary">Iniciar Prueba de Variante</button>
+        </div>
+
+        <div id="trivia-question-view" class="hidden">
+          <div class="trivia-meta">
+            <span id="trivia-progress">Pregunta 1 de 5</span>
+            <span id="trivia-round-score">Aciertos: 0</span>
+          </div>
+          <h3 id="trivia-question-text" class="trivia-q"></h3>
+          <div id="trivia-options" class="trivia-options"></div>
+          <div id="trivia-feedback" class="trivia-feedback hidden"></div>
+          <button id="next-question-btn" class="btn-primary hidden" style="margin-top: 1rem;">Siguiente pregunta →</button>
+        </div>
+
+        <div id="trivia-result-view" class="trivia-center hidden">
+          <h3 id="trivia-result-title">¡Prueba completada!</h3>
+          <p id="trivia-result-summary"></p>
+          <button id="restart-trivia-btn" class="btn-primary">Jugar otra ronda aleatoria</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 5: SALA 4 (COMPARTIDO) ==================== -->
+    <section id="tab-sala4" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Sala 4 · Espacio Compartido</h2>
+          <p>Progreso paralelo, teorías en vivo, predicciones secretas y nuestra Cápsula Post-Cine.</p>
+        </div>
+      </div>
+
+      <!-- Aviso si no ha iniciado sesión -->
+      <div id="auth-notice" class="auth-notice">
+        <span>🔐</span>
+        <div>
+          <strong>Inicia sesión como Agente AVT</strong>
+          <p>Puedes explorar todas las guías libremente, pero necesitas entrar con tu correo de Google para sincronizar el checklist, notas y predicciones entre Andrés y Marty.</p>
+        </div>
+        <button id="notice-login-btn" class="btn-primary">Iniciar sesión</button>
+      </div>
+
+      <!-- Sub-navegación de Sala 4 -->
+      <div class="subtab-bar">
+        <button class="subtab active" data-s4="checklist">✅ Checklist Previa</button>
+        <button class="subtab" data-s4="predicciones">🎲 Predicciones y Bingo</button>
+        <button class="subtab" data-s4="notas">💬 Teorías en Vivo</button>
+        <button class="subtab" data-s4="capsula">🎬 Cápsula Post-Cine</button>
+      </div>
+
+      <!-- 5A. Checklist paralelo -->
+      <div id="s4-checklist" class="s4-panel active">
+        <div class="card-surface">
+          <div class="checklist-header">
+            <h3>Repaso esencial rumbo al 19 de diciembre</h3>
+            <div class="legend">
+              <span class="badge-andres">Andrés</span>
+              <span class="badge-marty">Marty</span>
+            </div>
+          </div>
+          <div id="checklist-items" class="checklist-list"></div>
+        </div>
+      </div>
+
+      <!-- 5B. Predicciones / Bingo con modo anti-spoiler -->
+      <div id="s4-predicciones" class="s4-panel">
+        <div class="card-surface">
+          <div class="pred-header">
+            <div>
+              <h3>Apuestas para Avengers: Doomsday</h3>
+              <p class="muted">Cada uno guarda sus respuestas. Las del otro permanecen ocultas hasta que presionen revelar al salir de la Sala 4.</p>
+            </div>
+            <button id="toggle-reveal-btn" class="btn-secondary">🙈 Revelar apuestas al salir del cine</button>
+          </div>
+          <div id="predictions-list" class="stack-list"></div>
+        </div>
+      </div>
+
+      <!-- 5C. Teorías y notas en vivo -->
+      <div id="s4-notas" class="s4-panel">
+        <div class="card-surface">
+          <h3>Muro de Teorías (en tiempo real)</h3>
+          <form id="note-form" class="note-form">
+            <textarea id="note-input" rows="3" placeholder="Escribe una teoría, detalle que notaste o sospecha sobre Doomsday..." required></textarea>
+            <button type="submit" class="btn-primary">Publicar en el archivo</button>
+          </form>
+          <div id="notes-feed" class="notes-feed"></div>
+        </div>
+      </div>
+
+      <!-- 5D. Cápsula Post-Cine -->
+      <div id="s4-capsula" class="s4-panel">
+        <div class="card-surface">
+          <h3>Cápsula Post-Cine · Sábado 19 de diciembre</h3>
+          <p class="muted">Para completar saliendo de Cinépolis Plaza Egaña y reabrir juntos antes de <em>Avengers: Secret Wars</em> (2027).</p>
+          <form id="capsule-form" class="capsule-form">
+            <label>
+              Tu puntaje (1 al 10)
+              <input type="number" id="cap-score" min="1" max="10" step="0.5" placeholder="Ej: 9.5" />
+            </label>
+            <label>
+              Escena favorita
+              <input type="text" id="cap-scene" placeholder="¿Qué momento te dejó sin aliento?" />
+            </label>
+            <label>
+              Mayor sorpresa o giro
+              <input type="text" id="cap-twist" placeholder="Lo que menos esperabas..." />
+            </label>
+            <label>
+              Recuerdo del día (Casablanca → Plaza Egaña)
+              <textarea id="cap-memory" rows="3" placeholder="Algo que quieras recordar dentro de un año..."></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Guardar mi cápsula</button>
+          </form>
+          <div id="capsule-display" class="capsule-display"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Expediente Doomsday · AVT — Preparación oficial de Andrés &amp; Marty rumbo a Sala 4 (D-7 y D-8).</p>
+  </footer>
+
+  <!-- Modal genérico (Easter Eggs y Selector de Variante) -->
+  <div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="modal-close-btn" class="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts de datos y lógica -->
+  <script src="data-expedientes.js"></script>
+  <script src="data-equipos.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

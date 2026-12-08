@@ -30,10 +30,8 @@
       </div>
 
 <div class="topbar-actions">
-<span id="env-badge" class="env-badge" title="Ambiente y modo visual activos">Doom · Oscuro</span>
-          <button id="light-mode-btn" class="btn-icon" type="button" title="Cambiar a Modo Claro" aria-label="Alternar Modo Claro / Oscuro">
-            <span>☀️</span>
-          </button>
+<span id="env-badge" class="env-badge" title="Ambiente y modo visual activos">Doom</span>
+          
           <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
             <span>⚡</span>
           </button>
@@ -78,6 +76,10 @@
       <button class="nav-tab" data-tab="sala4">
         <span class="tab-ico">🍿</span>
         <span>Sala 4</span>
+      </button>
+      <button class="nav-tab" data-tab="caidos">
+        <span class="tab-ico">🕯️</span>
+        <span>Caídos y Villanos</span>
       </button>
     </div>
   </nav>
@@ -417,6 +419,35 @@
         </div>
       </div>
     </section>
+
+<!-- ================= PESTAÑA 6: CAÍDOS Y VILLANOS DERROTADOS ================= -->
+      <section id="tab-caidos" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Archivo Histórico: Caídos y Villanos Derrotados</h2>
+            <p>Registro oficial de bajas, sacrificios del UCM y amenazas neutralizadas antes de la incursión de Doom.</p>
+          </div>
+          <div class="caidos-search-box">
+            <input
+              type="search"
+              id="caidos-search"
+              class="input-field"
+              placeholder="Buscar personaje, película o causa..."
+              aria-label="Buscar en Caídos y Villanos"
+            />
+          </div>
+        </div>
+
+        <div id="caidos-pills" class="pill-bar">
+          <button class="pill active" data-caido="todos">Todos los registros</button>
+          <button class="pill" data-caido="heroe">🕯️ Héroes Caídos</button>
+          <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
+          <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
+        </div>
+
+        <div id="caidos-stats" class="caidos-stats-bar"></div>
+        <div id="caidos-grid" class="caidos-grid"></div>
+      </section>
   </main>
 
   <!-- Footer -->

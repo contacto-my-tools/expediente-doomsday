@@ -860,7 +860,230 @@ function initAuthAndSync() {
     }
   });
 }
+// ==================== BLOQUE B: CAÍDOS Y VILLANOS DERROTADOS ====================
+const REGISTRO_CAIDOS = [
+  {
+    nombre: "Tony Stark",
+    alias: "Iron Man · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Chasquido con las Gemas del Infinito para eliminar a Thanos y su ejército.",
+    legado: "Sacrificio supremo que salvó al universo; ahora Doctor Doom comparte su rostro en otra realidad."
+  },
+  {
+    nombre: "Natasha Romanoff",
+    alias: "Black Widow · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Sacrificio voluntario en Vormir para obtener la Gema del Alma.",
+    legado: "Permitió revertir el Blip; su hermana Yelena Belova continúa su legado en los Thunderbolts*."
+  },
+  {
+    nombre: "Vision",
+    alias: "Sintezoide · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Infinity War (2018)",
+    causa: "Destruido por Wanda Maximoff y reconstruido por Thanos para arrancarle la Gema de la Mente.",
+    legado: "Su conciencia fue restaurada en White Vision, cuyo paradero sigue siendo clave."
+  },
+  {
+    nombre: "Loki Laufeyson",
+    alias: "Príncipe de Asgard · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Infinity War (2018)",
+    causa: "Estrangulado por Thanos tras intentar proteger a Thor y al Teseracto.",
+    legado: "Su variante de 2012 terminó convirtiéndose en el Dios de las Historias que sostiene el Multiverso."
+  },
+  {
+    nombre: "Wanda Maximoff",
+    alias: "Scarlet Witch · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Doctor Strange in the Multiverse of Madness (2022)",
+    causa: "Derrumbó el Monte Wundagore sobre sí misma para destruir el Darkhold en todas las realidades.",
+    legado: "El ser más poderoso del nexo; su destino final sigue rodeado de misterio."
+  },
+  {
+    nombre: "T'Challa",
+    alias: "Black Panther · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Black Panther: Wakanda Forever (2022)",
+    causa: "Falleció a causa de una enfermedad silenciosa en Wakanda.",
+    legado: "Shuri asumió el manto de Black Panther para proteger Wakanda de amenazas globales."
+  },
+  {
+    nombre: "Tía May Parker",
+    alias: "Maybelle Parker · Tierra-616",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Spider-Man: No Way Home (2021)",
+    causa: "Herida mortalmente por el Duende Verde durante la crisis multiversal.",
+    legado: "Dejó a Peter Parker la lección definitiva: «Un gran poder conlleva una gran responsabilidad»."
+  },
+  {
+    nombre: "Thanos",
+    alias: "El Titán Loco · Tierra-616 y 2014",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Decapitado por Thor en el Jardín (2018) y desintegrado por Iron Man en la Batalla de la Tierra.",
+    legado: "Su chasquido dejó cicatrices irreversibles en la estabilidad del universo."
+  },
+  {
+    nombre: "Ultrón",
+    alias: "IA Rebelde · Tierra-616",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Avengers: Age of Ultron (2015)",
+    causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
+    legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
+  },
+  {
+    nombre: "Erik Killmonger",
+    alias: "N'Jadaka · Tierra-616",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Black Panther (2018)",
+    causa: "Herido mortalmente en combate por T'Challa en las minas de vibranio.",
+    legado: "Obligó a Wakanda a abrirse al mundo y compartir su tecnología."
+  },
+  {
+    nombre: "Mysterio",
+    alias: "Quentin Beck · Tierra-616",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Spider-Man: Far From Home (2019)",
+    causa: "Alcanzado por un disparo de sus propios drones de combate en Londres.",
+    legado: "Antes de morir filtró la identidad de Spider-Man, desencadenando la fractura del multiverso."
+  },
+  {
+    nombre: "El Alto Evolucionador",
+    alias: "Creador de Contra-Tierra",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy Vol. 3 (2023)",
+    causa: "Derrotado por Rocket y los Guardianes tras la destrucción de su nave-laboratorio.",
+    legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
+  },
+  {
+    nombre: "El Que Permanece",
+    alias: "He Who Remains · Ciudadela al Final del Tiempo",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Loki Temporada 1 (2021)",
+    causa: "Apuñalado por Sylvie tras negarse a seguir controlando la Sagrada Línea Temporal.",
+    legado: "Su muerte desató la ramificación infinita del Multiverso y abrió la puerta a Victor von Doom."
+  },
+  {
+    nombre: "Cassandra Nova",
+    alias: "Telépata Omega · El Vacío",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Deadpool & Wolverine (2024)",
+    causa: "Desintegrada al sobrecargar el Destripador Temporal en la Tierra-10005.",
+    legado: "Su caída evitó el borrado de la línea temporal de los X-Men y dejó libre a Wolverine y Deadpool."
+  },
+  {
+    nombre: "Kang el Conquistador",
+    alias: "Variante Exiliada · Reino Cuántico",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Ant-Man and the Wasp: Quantumania (2023)",
+    causa: "Absorbido por el núcleo multiversal de su propia silla del tiempo.",
+    legado: "Su desaparición dejó un vacío de poder multiversal que Doctor Doom está listo para reclamar."
+  },
+  {
+    nombre: "Illuminati de Tierra-838",
+    alias: "Reed Richards, Charles Xavier, Black Bolt, Carter y Rambeau",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Doctor Strange in the Multiverse of Madness (2022)",
+    causa: "Ejecutados por la Scarlet Witch durante su incursión en Tierra-838.",
+    legado: "Su muerte dejó a Tierra-838 sin defensores y demostró el riesgo mortal de las incursiones."
+  }
+];
 
+function initCaidos() {
+  const grid = $("#caidos-grid");
+  const stats = $("#caidos-stats");
+  const searchInput = $("#caidos-search");
+  const pillsContainer = $("#caidos-pills");
+  if (!grid || !stats) return;
+
+  let activeFilter = "todos";
+  let searchQuery = "";
+
+  function renderCaidos() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = REGISTRO_CAIDOS.filter((item) => {
+      const matchCat = activeFilter === "todos" || item.categoria === activeFilter;
+      const matchText =
+        !q ||
+        item.nombre.toLowerCase().includes(q) ||
+        item.alias.toLowerCase().includes(q) ||
+        item.evento.toLowerCase().includes(q) ||
+        item.causa.toLowerCase().includes(q) ||
+        item.legado.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    const totalHeroes = REGISTRO_CAIDOS.filter((i) => i.categoria === "heroe").length;
+    const totalVillanos = REGISTRO_CAIDOS.filter((i) => i.categoria === "villano").length;
+    const totalAvt = REGISTRO_CAIDOS.filter((i) => i.categoria === "avt").length;
+
+    stats.innerHTML = `
+      <span class="caidos-stat-pill">Mostrando <strong>${filtered.length}</strong> de ${REGISTRO_CAIDOS.length}</span>
+      <span class="caidos-stat-pill">🕯️ Héroes: <strong>${totalHeroes}</strong></span>
+      <span class="caidos-stat-pill">💀 Villanos: <strong>${totalVillanos}</strong></span>
+      <span class="caidos-stat-pill">⏳ Multiverso/AVT: <strong>${totalAvt}</strong></span>
+    `;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No se encontraron registros para "${searchQuery}".</p>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map(
+        (item) => `
+        <article class="caido-card">
+          <div class="caido-card-top">
+            <div>
+              <h3>${item.nombre}</h3>
+              <div class="caido-alias">${item.alias}</div>
+            </div>
+            <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
+          </div>
+          <div class="caido-meta">🎬 ${item.evento}</div>
+          <p class="caido-desc"><strong>Causa / Destino:</strong> ${item.causa}</p>
+          <div class="caido-legado"><strong>Impacto rumbo a Doomsday:</strong> ${item.legado}</div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  pillsContainer?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    $$("#caidos-pills .pill").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.caido || "todos";
+    renderCaidos();
+  });
+
+  searchInput?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    renderCaidos();
+  });
+
+  renderCaidos();
+}
 // ==================== ARRANQUE ====================
 document.addEventListener("DOMContentLoaded", () => {
   initAppearance();
@@ -870,6 +1093,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initEasterEggs();
   initExpedientes();
   initEquiposYGlosario();
+  initCaidos();
   initTrivia();
   initPredictionsToggle();
   initNotesFeed();

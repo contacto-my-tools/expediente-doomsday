@@ -1,5 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE (PASO 5)
+   EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
+   Bloque A: Modo Claro / Oscuro + 4 Ambientes
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -14,7 +15,6 @@ import {
   getFirestore,
   doc,
   setDoc,
-  updateDoc,
   onSnapshot,
   collection,
   addDoc,
@@ -39,6 +39,13 @@ const AGENT_MAP = {
   "andresanchez1@gmail.com": { key: "andres", name: "Andrés", defaultIcon: "🛡️" },
   "martinaisha2008@gmail.com": { key: "marty", name: "Marty", defaultIcon: "✨" }
 };
+
+const AMBIENTES = [
+  { id: "theme-doom", label: "Ambiente Doom (Esmeralda)" },
+  { id: "theme-avt", label: "Ambiente AVT (Ámbar)" },
+  { id: "theme-odinforce", label: "Ambiente Odinforce (Celeste/Oro)" },
+  { id: "theme-multiverso", label: "Ambiente Multiverso (Yggdrasil)" }
+];
 
 const VARIANT_ICONS = [
   { ico: "🛡️", label: "Escudo" },
@@ -78,7 +85,7 @@ const provider = new GoogleAuthProvider();
 // Estado local
 const state = {
   user: null,
-  agent: null, // { key, name, defaultIcon } o null
+  agent: null,
   activeTab: "inicio",
   activeExpediente: "loki1",
   activeFaction: "todos",
@@ -126,7 +133,46 @@ function closeModal() {
   $("#app-modal").classList.add("hidden");
 }
 
-// ==================== NAVEGACIÓN Y TEMA ====================
+// ==================== NAVEGACIÓN, MODO CLARO/OSCURO Y 4 AMBIENTES ====================
+function applyAppearance() {
+  const savedMode = localStorage.getItem("doomsday_light_mode") === "true";
+  const savedEnv = localStorage.getItem("doomsday_ambiente") || "theme-doom";
+
+  document.body.classList.toggle("light-mode", savedMode);
+  AMBIENTES.forEach((a) => document.body.classList.remove(a.id));
+  document.body.classList.add(
+    AMBIENTES.some((a) => a.id === savedEnv) ? savedEnv : "theme-doom"
+  );
+
+  const lightBtn = $("#light-mode-btn");
+  if (lightBtn) {
+    lightBtn.textContent = savedMode ? "🌙" : "☀️";
+    lightBtn.title = savedMode ? "Cambiar a Modo Oscuro" : "Cambiar a Modo Claro";
+  }
+}
+
+function initAppearance() {
+  applyAppearance();
+
+  $("#light-mode-btn")?.addEventListener("click", () => {
+    const isLight = document.body.classList.toggle("light-mode");
+    localStorage.setItem("doomsday_light_mode", String(isLight));
+    applyAppearance();
+    showToast(isLight ? "Modo Claro activado" : "Modo Oscuro activado");
+  });
+
+  $("#theme-toggle-btn")?.addEventListener("click", () => {
+    const current =
+      AMBIENTES.find((a) => document.body.classList.contains(a.id))?.id || "theme-doom";
+    const nextIdx = (AMBIENTES.findIndex((a) => a.id === current) + 1) % AMBIENTES.length;
+    const nextEnv = AMBIENTES[nextIdx];
+
+    localStorage.setItem("doomsday_ambiente", nextEnv.id);
+    applyAppearance();
+    showToast(`${nextEnv.label} activado`);
+  });
+}
+
 function switchTab(tabName) {
   state.activeTab = tabName;
   $$(".nav-tab").forEach((btn) => {
@@ -165,29 +211,18 @@ function initNavigation() {
     });
   });
 
-  $("#theme-toggle-btn").addEventListener("click", () => {
-    document.body.classList.toggle("theme-avt");
-    showToast(
-      document.body.classList.contains("theme-avt")
-        ? "Ambiente AVT Ámbar activado"
-        : "Ambiente Doom Esmeralda activado"
-    );
-  });
-
-  $("#modal-close-btn").addEventListener("click", closeModal);
-  $("#app-modal").addEventListener("click", (e) => {
+  $("#modal-close-btn")?.addEventListener("click", closeModal);
+  $("#app-modal")?.addEventListener("click", (e) => {
     if (e.target.id === "app-modal") closeModal();
   });
 }
 
 // ==================== CUENTA REGRESIVA Y EASTER EGGS ====================
 function updateCountdownAndShield() {
-  // Sábado 19 de diciembre de 2026 a las 13:40 hrs en Chile (UTC-3)
   const target = new Date("2026-12-19T13:40:00-03:00").getTime();
   const now = Date.now();
   const diff = target - now;
 
-  // Ventana anti-spoilers: desde 16 de diciembre 2026 00:00 hasta el 19 de diciembre 13:40 (-03:00)
   const shieldStart = new Date("2026-12-16T00:00:00-03:00").getTime();
   const shieldBanner = $("#spoiler-shield-banner");
   if (shieldBanner) {
@@ -216,8 +251,7 @@ function updateCountdownAndShield() {
 }
 
 function initEasterEggs() {
-  // Easter Egg #1: 3 toques en el emblema AVT
-  $("#avt-emblem-btn").addEventListener("click", () => {
+  $("#avt-emblem-btn")?.addEventListener("click", () => {
     state.emblemClicks += 1;
     clearTimeout(state.emblemTimer);
     state.emblemTimer = setTimeout(() => {
@@ -235,8 +269,7 @@ function initEasterEggs() {
     }
   });
 
-  // Easter Egg #2: Sello Nivel 6.9 en el Pase de Misión
-  $("#omega-seal-btn").addEventListener("click", () => {
+  $("#omega-seal-btn")?.addEventListener("click", () => {
     openModal(`
       <span class="modal-easter-tag">REGISTRO AVT · VARIANTE MARTY</span>
       <p class="modal-easter-msg">
@@ -272,7 +305,7 @@ function renderExpediente() {
 }
 
 function initExpedientes() {
-  $("#expediente-pills").addEventListener("click", (e) => {
+  $("#expediente-pills")?.addEventListener("click", (e) => {
     const pill = e.target.closest(".pill[data-exp]");
     if (!pill) return;
     $$("#expediente-pills .pill").forEach((p) => p.classList.remove("active"));
@@ -284,24 +317,24 @@ function initExpedientes() {
   const readBtn = $("#reading-mode-btn");
   const fontControls = $("#font-controls");
 
-  readBtn.addEventListener("click", () => {
+  readBtn?.addEventListener("click", () => {
     state.readingMode = !state.readingMode;
     document.body.classList.toggle("reading-mode", state.readingMode);
     readBtn.classList.toggle("active", state.readingMode);
-    fontControls.classList.toggle("hidden", !state.readingMode);
+    fontControls?.classList.toggle("hidden", !state.readingMode);
   });
 
-  $("#font-inc-btn").addEventListener("click", () => {
+  $("#font-inc-btn")?.addEventListener("click", () => {
     state.fontSizeRem = Math.min(1.45, +(state.fontSizeRem + 0.08).toFixed(2));
     document.documentElement.style.setProperty("--reader-font-size", `${state.fontSizeRem}rem`);
   });
 
-  $("#font-dec-btn").addEventListener("click", () => {
+  $("#font-dec-btn")?.addEventListener("click", () => {
     state.fontSizeRem = Math.max(0.92, +(state.fontSizeRem - 0.08).toFixed(2));
     document.documentElement.style.setProperty("--reader-font-size", `${state.fontSizeRem}rem`);
   });
 
-  $("#paper-tone-btn").addEventListener("click", () => {
+  $("#paper-tone-btn")?.addEventListener("click", () => {
     state.paperLight = !state.paperLight;
     document.body.classList.toggle("paper-light", state.paperLight);
   });
@@ -412,7 +445,7 @@ function initEquiposYGlosario() {
   renderTensionsAndMissing();
   renderGlossary();
 
-  $("#glossary-search").addEventListener("input", (e) => {
+  $("#glossary-search")?.addEventListener("input", (e) => {
     renderGlossary(e.target.value);
   });
 }
@@ -504,10 +537,10 @@ function initTrivia() {
     renderTriviaQuestion();
   };
 
-  $("#start-trivia-btn").addEventListener("click", startRound);
-  $("#restart-trivia-btn").addEventListener("click", startRound);
+  $("#start-trivia-btn")?.addEventListener("click", startRound);
+  $("#restart-trivia-btn")?.addEventListener("click", startRound);
 
-  $("#next-question-btn").addEventListener("click", () => {
+  $("#next-question-btn")?.addEventListener("click", () => {
     if (state.trivia.index + 1 < state.trivia.questions.length) {
       state.trivia.index += 1;
       renderTriviaQuestion();
@@ -609,7 +642,7 @@ function renderPredictions() {
 }
 
 function initPredictionsToggle() {
-  $("#toggle-reveal-btn").addEventListener("click", () => {
+  $("#toggle-reveal-btn")?.addEventListener("click", () => {
     state.revealPartnerPredictions = !state.revealPartnerPredictions;
     $("#toggle-reveal-btn").textContent = state.revealPartnerPredictions
       ? "🙉 Ocultar apuestas del otro"
@@ -619,7 +652,7 @@ function initPredictionsToggle() {
 }
 
 function initNotesFeed() {
-  $("#note-form").addEventListener("submit", async (e) => {
+  $("#note-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!state.agent) {
       showToast("Inicia sesión con Google para publicar teorías.");
@@ -695,7 +728,7 @@ function renderCapsules() {
 }
 
 function initCapsule() {
-  $("#capsule-form").addEventListener("submit", async (e) => {
+  $("#capsule-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!state.agent) {
       showToast("Inicia sesión con Google para guardar tu cápsula.");
@@ -732,15 +765,15 @@ function updateAuthUI() {
   const authNotice = $("#auth-notice");
 
   if (state.user && state.agent) {
-    loginBtn.classList.add("hidden");
-    userPill.classList.remove("hidden");
-    authNotice.classList.add("hidden");
+    loginBtn?.classList.add("hidden");
+    userPill?.classList.remove("hidden");
+    authNotice?.classList.add("hidden");
     $("#user-name-label").textContent = state.agent.name;
     $("#variant-icon-btn").textContent = state.shared.icons?.[state.agent.key] || state.agent.defaultIcon;
   } else {
-    loginBtn.classList.remove("hidden");
-    userPill.classList.add("hidden");
-    authNotice.classList.remove("hidden");
+    loginBtn?.classList.remove("hidden");
+    userPill?.classList.add("hidden");
+    authNotice?.classList.remove("hidden");
   }
 
   renderChecklist();
@@ -756,15 +789,15 @@ function initAuthAndSync() {
     }
   };
 
-  $("#login-btn").addEventListener("click", triggerLogin);
-  $("#notice-login-btn").addEventListener("click", triggerLogin);
+  $("#login-btn")?.addEventListener("click", triggerLogin);
+  $("#notice-login-btn")?.addEventListener("click", triggerLogin);
 
-  $("#logout-btn").addEventListener("click", async () => {
+  $("#logout-btn")?.addEventListener("click", async () => {
     await signOut(auth);
     showToast("Sesión cerrada");
   });
 
-  $("#variant-icon-btn").addEventListener("click", () => {
+  $("#variant-icon-btn")?.addEventListener("click", () => {
     if (!state.agent) return;
     openModal(`
       <span class="modal-easter-tag">IDENTIDAD DE VARIANTE</span>
@@ -802,7 +835,6 @@ function initAuthAndSync() {
     updateAuthUI();
   });
 
-  // Escucha en tiempo real del documento compartido
   onSnapshot(doc(db, "doomsday_app", "state"), (snap) => {
     if (snap.exists()) {
       const data = snap.data();
@@ -834,6 +866,7 @@ function initAuthAndSync() {
 
 // ==================== ARRANQUE ====================
 document.addEventListener("DOMContentLoaded", () => {
+  initAppearance();
   initNavigation();
   updateCountdownAndShield();
   setInterval(updateCountdownAndShield, 1000);

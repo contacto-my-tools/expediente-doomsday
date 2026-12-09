@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA
-   Actualizado con incorporaciones clave y ausentes Secret Wars
+   Actualizado: Facciones corregidas + Equipo de Doom ampliado
    ========================================================= */
 
 window.DATA_EQUIPOS = {
@@ -11,25 +11,18 @@ window.DATA_EQUIPOS = {
     { id: "cuatro_fantasticos", label: "4 Fantásticos (828)" },
     { id: "xmen", label: "X-Men y Hermandad" },
     { id: "wakanda_talokan", label: "Wakanda y Talokan" },
-    { id: "avt_jovenes", label: "AVT y Jóvenes" },
+    { id: "avt_aliados", label: "AVT y Aliados" },
     { id: "doom", label: "Fuerza de Doom" }
   ],
 
   characters: [
-    // 1. Los Vengadores
+    // 1. Los Vengadores (Equipo de Sam Wilson)
     {
       name: "Sam Wilson (Capitán América)",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
       lastSeen: "Capitán América: Un Nuevo Mundo (2025)",
-      role: "Lidera la reconstrucción de los Vengadores en Tierra-616, choca con los Nuevos Vengadores por el nombre y se reencuentra con Steve Rogers."
-    },
-    {
-      name: "Steve Rogers (Regreso / Nomad)",
-      faction: "vengadores",
-      factionLabel: "Los Vengadores",
-      lastSeen: "Endgame (2019) · Visto en tráiler de Doomsday",
-      role: "Vuelve desde su vida alterna junto a Peggy y su hijo cuando Los Cuatro Fantásticos lo buscan; su presencia sacude a los veteranos y a la línea temporal."
+      role: "Lidera la reconstrucción oficial de los Vengadores en Tierra-616, disputa el nombre con los Nuevos Vengadores y choca inicialmente con Cíclope."
     },
     {
       name: "Thor",
@@ -43,7 +36,7 @@ window.DATA_EQUIPOS = {
       faction: "vengadores",
       factionLabel: "Los Vengadores",
       lastSeen: "Capitán América: Un Nuevo Mundo (2025)",
-      role: "Compañero directo de Sam Wilson en el ala operativa de los Vengadores."
+      role: "Compañero directo de Sam Wilson en el ala aérea y operativa de los Vengadores."
     },
     {
       name: "Scott Lang (Ant-Man)",
@@ -57,14 +50,7 @@ window.DATA_EQUIPOS = {
       faction: "vengadores",
       factionLabel: "Los Vengadores",
       lastSeen: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
-      role: "Porta los Diez Anillos —cuyo origen misterioso sigue resonando en el multiverso— y protagoniza duelos cuerpo a cuerpo en los avances (como frente a Gambito)."
-    },
-    {
-      name: "White Vision",
-      faction: "vengadores",
-      factionLabel: "Los Vengadores",
-      lastSeen: "VisionQuest (2026)",
-      role: "Sintezoide con los recuerdos restaurados de Visión; su arco en VisionQuest conecta directamente con la crisis mística de Wanda Maximoff y Doom."
+      role: "Porta los Diez Anillos —cuyo origen misterioso sigue resonando en el multiverso— y protagoniza duelos cuerpo a cuerpo (como frente a Gambito)."
     },
 
     // 2. Nuevos Vengadores (Thunderbolts*)
@@ -73,7 +59,7 @@ window.DATA_EQUIPOS = {
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
       lastSeen: "Thunderbolts* (2025)",
-      role: "Pilar emocional y táctica del equipo tras la crisis del Vacío; defiende la legitimidad del grupo frente a Sam Wilson y choca con Mística."
+      role: "Pilar emocional y táctica del equipo tras contener al Vacío; defiende la legitimidad del grupo frente a Sam Wilson y choca con Mística."
     },
     {
       name: "Bucky Barnes",
@@ -101,7 +87,7 @@ window.DATA_EQUIPOS = {
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
       lastSeen: "Thunderbolts* (2025)",
-      role: "Especialista en intangibilidad y filtración en misiones de alto riesgo."
+      role: "Especialista en intangibilidad e infiltración en misiones de alto riesgo."
     },
     {
       name: "Bob Reynolds (Sentry)",
@@ -145,7 +131,7 @@ window.DATA_EQUIPOS = {
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
       lastSeen: "Post-créditos de 4 Fantásticos: Primeros Pasos (2025)",
-      role: "Hijo de Reed y Sue con potencial cósmico descomunal; ya llamó la atención directa de Doctor Doom."
+      role: "Hijo de Reed y Sue con potencial cósmico descomunal; ya recibió la visita directa de Doctor Doom en su habitación."
     },
 
     // 4. X-Men y Hermandad
@@ -201,57 +187,85 @@ window.DATA_EQUIPOS = {
       role: "Guerreros de Talokan con fuerza sobrehumana y rencores históricos sin resolver; pieza clave ante amenazas marítimas o de incursión."
     },
 
-    // 6. AVT y Jóvenes
+    // 6. AVT y Aliados Independientes (sin pertenecer al equipo de Sam Wilson)
+    {
+      name: "Steve Rogers (Regreso / Nomad)",
+      faction: "avt_aliados",
+      factionLabel: "Aliado Independiente · Nomad",
+      lastSeen: "Endgame (2019) · Visto en tráiler de Doomsday",
+      role: "No pertenece al equipo de Sam Wilson: regresa por cuenta propia desde su línea alterna junto a Peggy y su hijo cuando Los Cuatro Fantásticos van a buscarlo."
+    },
+    {
+      name: "White Vision",
+      faction: "avt_aliados",
+      factionLabel: "Aliado Independiente",
+      lastSeen: "VisionQuest (2026)",
+      role: "Opera fuera de los Vengadores oficiales tras VisionQuest; su búsqueda de identidad y memoria lo conecta directo con Wanda y la crisis de Doom."
+    },
     {
       name: "Loki (Dios de las Historias)",
-      faction: "avt_jovenes",
-      factionLabel: "AVT y Jóvenes",
+      faction: "avt_aliados",
+      factionLabel: "AVT y Aliados",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Sostiene con vida las líneas temporales como Yggdrasil; su trono es el centro gravitacional de toda amenaza a la estructura del multiverso."
     },
     {
       name: "Sylvie (Variante de Loki)",
-      faction: "avt_jovenes",
-      factionLabel: "AVT y Jóvenes",
+      faction: "avt_aliados",
+      factionLabel: "AVT y Aliados",
       lastSeen: "Loki Temporada 2 (2023)",
-      role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; aliada clave para defender el árbol temporal de Loki."
+      role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; aliada clave (y rumorada entre las figuras encapuchadas) en torno al árbol temporal."
     },
     {
       name: "Mobius y Ouroboros (AVT)",
-      faction: "avt_jovenes",
-      factionLabel: "AVT y Jóvenes",
+      faction: "avt_aliados",
+      factionLabel: "AVT y Aliados",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Operativos de la AVT encargados de rastrear anomalías temporales y contener desbordes multiversales."
     },
     {
       name: "Peggy Carter, Cassie Lang, Kate Bishop y Love",
-      faction: "avt_jovenes",
-      factionLabel: "AVT y Jóvenes",
+      faction: "avt_aliados",
+      factionLabel: "AVT y Aliados",
       lastSeen: "Endgame / Quantumania / Hawkeye / Amor y Trueno",
       role: "Vínculos afectivos y nueva generación: Peggy en el pasado alterno con Steve, Cassie cautiva, Kate observando dos mundos en el cielo y Love junto a Thor."
     },
 
-    // 7. Fuerza de Doom
+    // 7. Fuerza de Doom (Confirmados + Rumores clave de aliados/cautivos)
     {
       name: "Victor von Doom (Doctor Doom)",
       faction: "doom",
-      factionLabel: "Fuerza de Doom",
+      factionLabel: "Fuerza de Doom · Confirmado",
       lastSeen: "Post-créditos de 4 Fantásticos: Primeros Pasos (2025)",
-      role: "Gobernante de Latveria en Tierra-828, genio científico y hechicero. Mueve los hilos de la crisis multiversal con una agenda propia y letal."
+      role: "Gobernante de Latveria en Tierra-828, genio científico y hechicero. Ejecuta un plan quirúrgico para neutralizar a quienes pueden frenar las incursiones."
     },
     {
       name: "Brujas Latverianas, Centinelas y Doombots",
       faction: "doom",
-      factionLabel: "Fuerza de Doom",
-      lastSeen: "Avances de Doomsday",
-      role: "El aparato militar y místico de Doom: hechicería oscura, drones/señuelos y Centinelas gigantes desatados contra héroes y mutantes."
+      factionLabel: "Fuerza de Doom · Confirmado",
+      lastSeen: "Avances de Doomsday (2026)",
+      role: "El ejército tecnológico y místico de Doom: Doombots, hechiceras encapuchadas y Centinelas gigantes desplegados contra héroes y mutantes."
     },
     {
       name: "Wanda Maximoff (Bruja Escarlata)",
       faction: "doom",
-      factionLabel: "Fuerza de Doom",
+      factionLabel: "Fuerza de Doom · Rumor fuerte",
       lastSeen: "Pistas en VisionQuest (2026)",
-      role: "Posible pieza mística de alto impacto vinculada a la órbita de Doom; su magia del caos altera cualquier pronóstico."
+      role: "Señalada como la figura de túnica roja junto a Doom; su magia del caos sería clave para moldear la realidad tras el colapso multiversal."
+    },
+    {
+      name: "Clea",
+      faction: "doom",
+      factionLabel: "Fuerza de Doom · Rumor / Misterio",
+      lastSeen: "Multiverse of Madness (2022)",
+      role: "Los rumores la vinculan con la hechicera de túnica púrpura del círculo de Doom o con el pacto místico de Doctor Strange para contener las incursiones."
+    },
+    {
+      name: "Hulk (Controlado / Neutralizado)",
+      faction: "doom",
+      factionLabel: "Fuerza de Doom · Rumor de tráiler",
+      lastSeen: "Spider-Man: Brand New Day / Avances (2026)",
+      role: "Tras los eventos recientes de 2026, fuertes teorías apuntan a que Doom manipula o neutraliza el poder gamma de Banner para usarlo en su tablero."
     }
   ],
 
@@ -281,13 +295,13 @@ window.DATA_EQUIPOS = {
   missing: [
     {
       name: "Doctor Strange y Clea",
-      status: "Gran incógnita mística",
-      note: "Tras partir hacia la Dimensión Oscura para detener una incursión, su ausencia deja un vacío enorme en el frente mágico frente a Doom."
+      status: "Frente místico en suspenso",
+      note: "Tras partir hacia la Dimensión Oscura para detener una incursión, su paradero y posible negociación con Doom son una de las mayores incógnitas."
     },
     {
       name: "Spider-Man (Peter Parker)",
-      status: "Sin confirmar en la primera oleada",
-      note: "Uno de los héroes más queridos de Tierra-616; su eventual aparición —o reserva para Secret Wars— es tema obligado en las apuestas."
+      status: "Tras Brand New Day (2026)",
+      note: "Uno de los héroes centrales de Tierra-616; su cruce directo con la amenaza de Doom o su salto hacia Secret Wars es tema obligado en las apuestas."
     },
     {
       name: "Tobey Maguire y Andrew Garfield (Spider-Man)",
@@ -296,8 +310,8 @@ window.DATA_EQUIPOS = {
     },
     {
       name: "Capitana Marvel y Monica Rambeau",
-      status: "Frente cósmico separado",
-      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; su reencuentro es clave para unir ambos mundos."
+      status: "Frente cósmico / Objetivo de Doom",
+      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; los rumores indican que Doom buscó neutralizarla primero."
     },
     {
       name: "Jean Grey (Fénix)",
@@ -311,8 +325,8 @@ window.DATA_EQUIPOS = {
     },
     {
       name: "Ms. Marvel y Wiccan",
-      status: "Nueva generación / Nexo mágico",
-      note: "Los brazaletes de Kamala resonaron con los Diez Anillos y los hijos de Wanda reaparecen en el arco mágico de 2026 rumbo a la guerra multiversal."
+      status: "Nueva generación / Campeones",
+      note: "Los brazaletes de Kamala resonaron con los Diez Anillos y los hijos de Wanda reaparecen en el arco mágico rumbo a la guerra multiversal."
     },
     {
       name: "Daredevil y Moon Knight",
@@ -320,7 +334,7 @@ window.DATA_EQUIPOS = {
       note: "Ausentes de la primera oleada oficial, con posibilidades de defender Tierra-616 del ataque de los Doombots o sumarse en Secret Wars."
     },
     {
-      name: "Guardianes de la Galaxia y Hulk / She-Hulk",
+      name: "Guardianes de la Galaxia y She-Hulk",
       status: "Frentes cósmico y gamma por aclarar",
       note: "Con un conflicto que escala a lo multiversal y a la Odinforce, todos miran si habrá cameos o reservas para Secret Wars."
     }

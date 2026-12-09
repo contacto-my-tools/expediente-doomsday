@@ -1033,6 +1033,7 @@ function initAuthAndSync() {
 
 // ==================== BLOQUE B + C: CAÍDOS, VILLANOS Y RETRATOS ====================
 const REGISTRO_CAIDOS = [
+  // HÉROES CAÍDOS
   {
     nombre: "Tony Stark",
     alias: "Iron Man · Tierra-616",
@@ -1053,7 +1054,7 @@ const REGISTRO_CAIDOS = [
     categoriaLabel: "Héroe Caído",
     evento: "Avengers: Endgame (2019)",
     causa: "Sacrificio voluntario en Vormir para obtener la Gema del Alma.",
-    legado: "Permitió revertir el Blip; su hermana Yelena Belova continúa su legado en los Thunderbolts*."
+    legado: "Permitió revertir el Blip; su hermana Yelena Belova continúa su legado en los Nuevos Vengadores*."
   },
   {
     nombre: "Vision",
@@ -1110,9 +1111,11 @@ const REGISTRO_CAIDOS = [
     causa: "Herida mortalmente por el Duende Verde durante la crisis multiversal.",
     legado: "Dejó a Peter Parker la lección definitiva: «Un gran poder conlleva una gran responsabilidad»."
   },
+
+  // VILLANOS DERROTADOS (Avengers, 4 Fantásticos, Guardianes, Thunderbolts*, etc.)
   {
     nombre: "Thanos",
-    alias: "El Titán Loco · Tierra-616 y 2014",
+    alias: "El Titán Loco · Tierra-616 y 2014 (The Avengers)",
     img: "assets/thanos.jpg",
     initials: "TH",
     categoria: "villano",
@@ -1123,7 +1126,7 @@ const REGISTRO_CAIDOS = [
   },
   {
     nombre: "Ultrón",
-    alias: "IA Rebelde · Tierra-616",
+    alias: "IA Rebelde · Tierra-616 (The Avengers)",
     img: "assets/ultron.jpg",
     initials: "UL",
     categoria: "villano",
@@ -1131,6 +1134,61 @@ const REGISTRO_CAIDOS = [
     evento: "Avengers: Age of Ultron (2015)",
     causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
     legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
+  },
+  {
+    nombre: "Galactus",
+    alias: "Devorador de Mundos · Tierra-828 (4 Fantásticos)",
+    img: "assets/galactus.jpg",
+    initials: "GL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
+    causa: "Frenado y expulsado lejos de Tierra-828 por Reed, Sue, Johnny y Ben al intentar absorber el poder de Franklin Richards.",
+    legado: "Su ataque dejó a Tierra-828 en alerta cósmica y abrió el vacío de poder que aprovechó Doctor Doom."
+  },
+  {
+    nombre: "El Vacío (The Void)",
+    alias: "Sombra Oscura de Sentry · (Nuevos Vengadores*)",
+    img: "assets/el-vacio.jpg",
+    initials: "VD",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thunderbolts* (2025)",
+    causa: "Contenido desde el interior de la mente de Bob Reynolds gracias a la intervención de Yelena Belova y los Nuevos Vengadores.",
+    legado: "El mayor peligro latente dentro de los Nuevos Vengadores si Doom logra romper la estabilidad mental de Bob."
+  },
+  {
+    nombre: "Ronan el Acusador",
+    alias: "Fanático Kree · (Guardianes de la Galaxia)",
+    img: "assets/ronan.jpg",
+    initials: "RN",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy (2014)",
+    causa: "Desintegrado en Xandar cuando Star-Lord y los Guardianes canalizaron juntos el poder de la Gema del Poder.",
+    legado: "Unió por primera vez a los Guardianes de la Galaxia como defensores cósmicos."
+  },
+  {
+    nombre: "Ego el Planeta Viviente",
+    alias: "Celestial · (Guardianes de la Galaxia)",
+    img: "assets/ego.jpg",
+    initials: "EG",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy Vol. 2 (2017)",
+    causa: "Destruido desde su núcleo por la bomba colocada por Rocket y Baby Groot mientras Peter Quill retenía su poder.",
+    legado: "Frustró la Expansión que habría consumido miles de mundos en todo el cosmos."
+  },
+  {
+    nombre: "El Alto Evolucionador",
+    alias: "Creador de Contra-Tierra · (Guardianes de la Galaxia)",
+    img: "assets/alto-evolucionador.jpg",
+    initials: "AE",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy Vol. 3 (2023)",
+    causa: "Derrotado por Rocket y los Guardianes tras la destrucción de su nave-laboratorio.",
+    legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
   },
   {
     nombre: "Erik Killmonger",
@@ -1154,17 +1212,8 @@ const REGISTRO_CAIDOS = [
     causa: "Alcanzado por un disparo de sus propios drones de combate en Londres.",
     legado: "Antes de morir filtró la identidad de Spider-Man, desencadenando la fractura del multiverso."
   },
-  {
-    nombre: "El Alto Evolucionador",
-    alias: "Creador de Contra-Tierra",
-    img: "assets/alto-evolucionador.jpg",
-    initials: "AE",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Guardians of the Galaxy Vol. 3 (2023)",
-    causa: "Derrotado por Rocket y los Guardianes tras la destrucción de su nave-laboratorio.",
-    legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
-  },
+
+  // PODADOS / AVT / MULTIVERSO
   {
     nombre: "Aquel que permanece",
     alias: "He Who Remains · Ciudadela al Final del Tiempo",

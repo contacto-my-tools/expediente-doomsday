@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   Bloques A, B, C, D + Videos Popup, Perfil Ampliado y Pase Plegable
+   Bloques A, B, C, D + Pistas de Secretos + Trivia Anti-Repetición
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -100,7 +100,8 @@ const state = {
     scores: { andres: 0, marty: 0 },
     icons: { andres: "🛡️", marty: "✨" },
     capsules: { andres: null, marty: null },
-    secrets: { andres: [], marty: [] }
+    secrets: { andres: [], marty: [] },
+    solvedTrivia: { andres: [], marty: [] }
   },
   trivia: {
     questions: [],
@@ -596,23 +597,71 @@ function initEquiposYGlosario() {
   });
 }
 
-// ==================== TRIVIA AVT ====================
-function pickRandomQuestions(count = 5) {
-  const pool = [...(window.DATA_EQUIPOS?.trivia || [])];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
+// ==================== TRIVIA AVT (SIN REPETICIÓN NI PUNTOS DUPLICADOS) ====================
+function getSolvedTriviaList(agentKey) {
+  const cloudList = state.shared?.solvedTrivia?.[agentKey] || [];
+  let localList = [];
+  try {
+    localList = JSON.parse(localStorage.getItem(`doomsday_solved_trivia_${agentKey}`) || "[]");
+  } catch {
+    localList = [];
   }
-  return pool.slice(0, Math.min(count, pool.length));
+  return Array.from(new Set([...cloudList, ...localList]));
+}
+
+async function markTriviaQuestionSolved(agentKey, qId) {
+  const current = getSolvedTriviaList(agentKey);
+  if (!current.includes(qId)) {
+    current.push(qId);
+    localStorage.setItem(`doomsday_solved_trivia_${agentKey}`, JSON.stringify(current));
+    if (agentKey === "andres" || agentKey === "marty") {
+      state.shared.solvedTrivia[agentKey] = current;
+      try {
+        await setDoc(
+          doc(db, "doomsday_app", "state"),
+          { solvedTrivia: { [agentKey]: current } },
+          { merge: true }
+        );
+      } catch {
+        // Respaldo local ya guardado
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickSmartQuestions(count = 5) {
+  const allPool = window.DATA_EQUIPOS?.trivia || [];
+  const agentKey = getCurrentAgentKey();
+  const solved = getSolvedTriviaList(agentKey);
+
+  const unseen = shuffleArray(allPool.filter((q) => !solved.includes(q.id)));
+  const alreadySolved = shuffleArray(allPool.filter((q) => solved.includes(q.id)));
+
+  const combined = [...unseen, ...alreadySolved];
+  return combined.slice(0, Math.min(count, combined.length));
 }
 
 function renderTriviaQuestion() {
   const qItem = state.trivia.questions[state.trivia.index];
   if (!qItem) return;
 
+  const agentKey = getCurrentAgentKey();
+  const alreadyMastered = getSolvedTriviaList(agentKey).includes(qItem.id);
+
   state.trivia.answered = false;
-  $("#trivia-progress").textContent = `Pregunta ${state.trivia.index + 1} de ${state.trivia.questions.length}`;
-  $("#trivia-round-score").textContent = `Aciertos: ${state.trivia.score}`;
+  $("#trivia-progress").textContent = `Pregunta ${state.trivia.index + 1} de ${state.trivia.questions.length}${alreadyMastered ? " · (Repaso)" : " · (Nueva)"}`;
+  $("#trivia-round-score").textContent = `Puntos nuevos: +${state.trivia.score}`;
   $("#trivia-question-text").textContent = qItem.q;
   $("#trivia-feedback").classList.add("hidden");
   $("#next-question-btn").classList.add("hidden");
@@ -623,7 +672,7 @@ function renderTriviaQuestion() {
     .join("");
 
   $$(".trivia-opt").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (state.trivia.answered) return;
       state.trivia.answered = true;
       const chosen = Number(btn.dataset.idx);
@@ -635,12 +684,22 @@ function renderTriviaQuestion() {
         else if (i === chosen && !isCorrect) b.classList.add("wrong");
       });
 
-      if (isCorrect) state.trivia.score += 1;
-      $("#trivia-round-score").textContent = `Aciertos: ${state.trivia.score}`;
+      let statusHeader = "Anomalía temporal detectada.";
+      if (isCorrect) {
+        const isNewPoint = await markTriviaQuestionSolved(agentKey, qItem.id);
+        if (isNewPoint) {
+          state.trivia.score += 1;
+          statusHeader = "¡Correcto! +1 punto nuevo sumado a tu expediente.";
+        } else {
+          statusHeader = "✓ ¡Correcto! (Pregunta ya dominada anteriormente · +0 pts).";
+        }
+      }
+
+      $("#trivia-round-score").textContent = `Puntos nuevos: +${state.trivia.score}`;
 
       const fb = $("#trivia-feedback");
       fb.classList.remove("hidden");
-      fb.innerHTML = `<strong>${isCorrect ? "¡Correcto! Línea estabilizada." : "Anomalía temporal detectada."}</strong> ${qItem.explain}`;
+      fb.innerHTML = `<strong>${statusHeader}</strong> ${qItem.explain}`;
 
       const nextBtn = $("#next-question-btn");
       nextBtn.textContent =
@@ -655,24 +714,29 @@ async function finishTriviaRound() {
   $("#trivia-result-view").classList.remove("hidden");
 
   const pts = state.trivia.score;
-  $("#trivia-result-title").textContent = `Ronda terminada: ${pts} de ${state.trivia.questions.length}`;
-  $("#trivia-result-summary").textContent =
-    pts >= 4
-      ? "¡Nivel Agente de Élite AVT! Listos para entrar a la Sala 4."
-      : "Buen entrenamiento multiversal. Pueden revisar los Expedientes o jugar otra ronda.";
+  const agentKey = getCurrentAgentKey();
+  const totalPool = (window.DATA_EQUIPOS?.trivia || []).length;
+  const totalSolved = getSolvedTriviaList(agentKey).length;
 
-  if (state.agent) {
+  $("#trivia-result-title").textContent = `Ronda terminada: +${pts} punto${pts === 1 ? "" : "s"} nuevo${pts === 1 ? "" : "s"}`;
+  $("#trivia-result-summary").textContent = `Has dominado ${totalSolved} de ${totalPool} preguntas del archivo AVT. ${
+    totalSolved === totalPool
+      ? "¡Completaste el 100 % del banco multiversal!"
+      : "Sigue jugando para completar las preguntas restantes."
+  }`;
+
+  if (state.agent && pts > 0) {
     const key = state.agent.key;
     const newTotal = (state.shared.scores[key] || 0) + pts;
     await setDoc(doc(db, "doomsday_app", "state"), { scores: { [key]: newTotal } }, { merge: true });
-    showToast(`+${pts} pts sumados al marcador de ${state.agent.name}`);
+    showToast(`+${pts} pts nuevos sumados al marcador de ${state.agent.name}`);
   }
 }
 
 function initTrivia() {
   const startRound = () => {
     state.trivia = {
-      questions: pickRandomQuestions(5),
+      questions: pickSmartQuestions(5),
       index: 0,
       score: 0,
       answered: false
@@ -1022,6 +1086,10 @@ function initAuthAndSync() {
         secrets: {
           andres: data.secrets?.andres || [],
           marty: data.secrets?.marty || []
+        },
+        solvedTrivia: {
+          andres: data.solvedTrivia?.andres || [],
+          marty: data.solvedTrivia?.marty || []
         }
       };
       updateScoreboardUI();
@@ -1033,7 +1101,7 @@ function initAuthAndSync() {
 
 // ==================== BLOQUE B + C: CAÍDOS, VILLANOS Y RETRATOS ====================
 const REGISTRO_CAIDOS = [
-  // HÉROES CAÍDOS
+  // HÉROES Y ALIADOS CAÍDOS
   {
     nombre: "Tony Stark",
     alias: "Iron Man · Tierra-616",
@@ -1106,13 +1174,13 @@ const REGISTRO_CAIDOS = [
     img: "assets/tia-may.jpg",
     initials: "MP",
     categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
+    categoriaLabel: "Aliada Caída",
     evento: "Spider-Man: No Way Home (2021)",
     causa: "Herida mortalmente por el Duende Verde durante la crisis multiversal.",
     legado: "Dejó a Peter Parker la lección definitiva: «Un gran poder conlleva una gran responsabilidad»."
   },
 
-  // VILLANOS DERROTADOS (Avengers, 4 Fantásticos, Guardianes, Thunderbolts*, etc.)
+  // VILLANOS DERROTADOS
   {
     nombre: "Thanos",
     alias: "El Titán Loco · Tierra-616 y 2014 (The Avengers)",
@@ -1134,6 +1202,61 @@ const REGISTRO_CAIDOS = [
     evento: "Avengers: Age of Ultron (2015)",
     causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
     legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
+  },
+  {
+    nombre: "Hela",
+    alias: "Diosa de la Muerte · Asgard",
+    img: "assets/hela.jpg",
+    initials: "HL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thor: Ragnarok (2017)",
+    causa: "Destruida junto con Asgard cuando Thor y Loki desataron al demonio de fuego Surtur para cumplir el Ragnarök.",
+    legado: "Su caída dejó a los asgardianos sin hogar y obligó a Thor a asumir la corona antes de despertar la Odinforce."
+  },
+  {
+    nombre: "Gorr el Carnicero de Dioses",
+    alias: "Portador de la Necroespada",
+    img: "assets/gorr.jpg",
+    initials: "GR",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thor: Love and Thunder (2022)",
+    causa: "Consumido por la maldición de la Necroespada tras llegar al altar de Eternidad y elegir resucitar a su hija en lugar de destruir a los dioses.",
+    legado: "Confiò el cuidado de su hija Love a Thor antes de morir, convirtiéndola en la mayor motivación del dios del trueno."
+  },
+  {
+    nombre: "Xu Wenwu (El Mandarín)",
+    alias: "Líder de los Diez Anillos",
+    img: "assets/wenwu.jpg",
+    initials: "XW",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
+    causa: "Su alma fue absorbida por el Morador en la Oscuridad en Ta Lo tras ceder los Diez Anillos a su hijo Shang-Chi.",
+    legado: "Legó los Diez Anillos a Shang-Chi, cuya misteriosa señal cósmica sigue resonando rumbo a Doomsday."
+  },
+  {
+    nombre: "General Dreykov",
+    alias: "Director de la Habitación Roja",
+    img: "assets/dreykov.jpg",
+    initials: "DR",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Black Widow (2021)",
+    causa: "Eliminado por Yelena Belova al derribar su fortaleza aérea mientras Natasha Romanoff liberaba a todas las Viudas.",
+    legado: "Su derrota liberó a Yelena, Taskmaster y decenas de agentes que ahora forman parte del nuevo tablero mundial."
+  },
+  {
+    nombre: "Agatha Harkness",
+    alias: "Bruja de Salem · Westview",
+    img: "assets/agatha-harkness.jpg",
+    initials: "AH",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "WandaVision (2021) / Agatha All Along (2024)",
+    causa: "Derrotada inicialmente por la Bruja Escarlata en Westview y convertida luego en guía espectral junto a Billy Maximoff (Wiccan).",
+    legado: "Pieza clave del trasfondo mágico que conecta el Darkhold, Wiccan y el regreso de Wanda Maximoff."
   },
   {
     nombre: "Galactus",
@@ -1290,7 +1413,7 @@ function initCaidos() {
 
     stats.innerHTML = `
       <span class="caidos-stat-pill">Mostrando <strong>${filtered.length}</strong> de ${REGISTRO_CAIDOS.length}</span>
-      <span class="caidos-stat-pill">🕯️ Héroes: <strong>${totalHeroes}</strong></span>
+      <span class="caidos-stat-pill">🕯️ Caídos: <strong>${totalHeroes}</strong></span>
       <span class="caidos-stat-pill">💀 Villanos: <strong>${totalVillanos}</strong></span>
       <span class="caidos-stat-pill">⏳ Multiverso/AVT: <strong>${totalAvt}</strong></span>
     `;
@@ -1343,11 +1466,12 @@ function initCaidos() {
   renderCaidos();
 }
 
-// ==================== BLOQUE D: PROTOCOLOS CLASIFICADOS POR PERFIL ====================
+// ==================== BLOQUE D: PROTOCOLOS CLASIFICADOS + PISTAS ====================
 const SECRET_DOSSIERS = {
   p1: {
     tag: "ARCHIVO OMEGA-01 · NIVEL ROJO",
     title: "La Máscara de Latveria",
+    hint: "Insiste 7 veces seguidas sobre el indicador del ambiente visual (arriba a la derecha, junto al rayo).",
     subtitle: "Registro interceptado antes de la incursión",
     message: "«Quienes creyeron que el rostro de un salvador garantizaba piedad cometieron el primer error. En mi mundo, la armadura no se forjó para proteger a los débiles, sino para imponer orden absoluto sobre un multiverso roto.»",
     footer: "Transmisión originada en Tierra-828 · Sello: V. von Doom"
@@ -1355,6 +1479,7 @@ const SECRET_DOSSIERS = {
   p2: {
     tag: "MEMORIA NÚCLEO-02 · FRECUENCIA ETERNA",
     title: "«Te quiero 3000»",
+    hint: "En la pestaña 'Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor.",
     subtitle: "Grabación holográfica · Archivo Stark / Variantes Andrés & Marty",
     message: "Hay líneas temporales que cambian, héroes que caen y villanos que regresan con otros rostros, pero hay vínculos entre padre e hija que ninguna poda de la AVT puede borrar jamás.",
     footer: "Registro protegido fuera del tiempo · Sala 4 · D-7 y D-8"
@@ -1362,6 +1487,7 @@ const SECRET_DOSSIERS = {
   p3: {
     tag: "PASE DORADO-03 · AUTORIZACIÓN MOBIUS",
     title: "Credencial Oficial de Campo: D-7 y D-8",
+    hint: "Haz doble clic sobre la firma final al pie de la página (donde dice 'Expediente Doomsday · AVT — Preparación oficial...').",
     subtitle: "Ruta Casablanca → Turbus → Metro Stgo → Cinépolis Plaza Egaña",
     message: "Agentes Andrés & Marty: sus coordenadas del sábado 19 de diciembre de 2026 a las 13:40 hrs han sido blindadas contra eventos Nexus. Prohibido olvidar las cabritas antes del salto temporal.",
     footer: "Firmado: Mobius M. Mobius · División de Operaciones Temporales"
@@ -1369,6 +1495,7 @@ const SECRET_DOSSIERS = {
   p4: {
     tag: "ALERTA NEXUS-04 · VARIANTE DETECTADA",
     title: "Anomalía Temporal en el Sector Casablanca",
+    hint: "Sin estar escribiendo en ningún cuadro de texto, teclea directamente las 3 siglas de nuestra agencia temporal.",
     subtitle: "Índice de ramificación: 6.9 · Estabilidad crítica",
     message: "Atención, variantes: se ha detectado una señal de alta energía multiversal convergiendo en la Región Metropolitana para el 19 de diciembre. Mantengan sus dispositivos cargados y sus teorías listas.",
     footer: "Monitoreo en vivo · Miss Minutes AI"
@@ -1376,6 +1503,7 @@ const SECRET_DOSSIERS = {
   p5: {
     tag: "TRANSMISIÓN-05 · EL TRONO DEL FIN DEL TIEMPO",
     title: "Susurro desde el Árbol de las Historias",
+    hint: "En la pestaña 'Misión 19D', toca 5 veces el fondo vacío de la tarjeta de Cuenta Regresiva (sin tocar los botones).",
     subtitle: "Origen: Ciudadela al Final del Tiempo · Dios Loki",
     message: "«Sostengo cada rama con mis propias manos para que ustedes puedan elegir su historia. Disfruten la función juntos: incluso en el caos del multiverso, el mejor propósito siempre es compartido.»",
     footer: "Frecuencia Yggdrasil · Canal privado para Andrés & Marty"
@@ -1383,6 +1511,7 @@ const SECRET_DOSSIERS = {
   p6: {
     tag: "EMERGENCIA-06 · TALLER DE REPARACIÓN AVT",
     title: "¡Sobrecarga en el Telar Temporal!",
+    hint: "Presiona el botón del rayo (⚡) arriba a la derecha 8 veces seguidas para sobrecargar los ambientes.",
     subtitle: "Aviso urgente de Ouroboros (O.B.)",
     message: "«¡Ey, ey, ey! Si siguen cambiando de ambiente tan rápido van a fundir los multiplicadores de rendimiento otra vez. Respiren, elijan su favorito y guarden energía para enfrentar a Doom.»",
     footer: "Manual Técnico AVT · Sección 4B (No tocar sin guantes)"
@@ -1449,7 +1578,7 @@ async function openVaultDossier(secretId) {
   `);
 }
 
-window.openMySecretsVault = function () {
+window.openMySecretsVault = function (showHints = false) {
   const agentKey = getCurrentAgentKey();
   const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Agente Invitado";
   const unlocked = getAgentSecrets(agentKey);
@@ -1470,11 +1599,22 @@ window.openMySecretsVault = function () {
       return `
         <div class="vault-list-item locked">
           <h4>🔒 Archivo Clasificado #0${idx + 1}</h4>
-          <p>Aún no descubierto por ${agentName}. Sigue explorando el expediente.</p>
+          <p>${
+            showHints
+              ? `<strong>💡 Pista AVT:</strong> ${d.hint}`
+              : `Aún no descubierto por ${agentName}. Activa las pistas abajo si necesitas ayuda.`
+          }</p>
         </div>
       `;
     })
     .join("");
+
+  const hintsBtnHtml =
+    unlocked.length < allKeys.length
+      ? `<button type="button" class="btn-secondary" style="margin-top: 0.85rem;" onclick="openMySecretsVault(${!showHints})">
+          ${showHints ? "🙈 Ocultar pistas" : "💡 Ver pistas de los secretos faltantes"}
+        </button>`
+      : "";
 
   openModal(`
     <div class="vault-dossier">
@@ -1482,6 +1622,7 @@ window.openMySecretsVault = function () {
       <h3>Expedientes Secretos de ${agentName}</h3>
       <div class="vault-sub">Progreso personal: ${unlocked.length} de 6 archivos desbloqueados</div>
       <div class="vault-list">${listHtml}</div>
+      ${hintsBtnHtml}
     </div>
   `);
 };

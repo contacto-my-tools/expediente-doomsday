@@ -1,6 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA
-   Actualizado: Facciones corregidas + Equipo de Doom ampliado
+   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA (25 PREGUNTAS)
+   Actualizado: Retratos individuales completos + Ausentes Secret Wars
    ========================================================= */
 
 window.DATA_EQUIPOS = {
@@ -134,34 +134,55 @@ window.DATA_EQUIPOS = {
       role: "Hijo de Reed y Sue con potencial cósmico descomunal; ya recibió la visita directa de Doctor Doom en su habitación."
     },
 
-    // 4. X-Men y Hermandad
+    // 4. X-Men y Hermandad (Cada miembro con su ficha y retrato individual)
     {
       name: "Charles Xavier (Profesor X)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
       lastSeen: "Universo clásico mutante / Mencionado en The Marvels (2023)",
-      role: "Guía de los mutantes en un universo amenazado por la colisión con otras realidades."
-    },
-    {
-      name: "Cíclope (Scott Summers)",
-      faction: "xmen",
-      factionLabel: "X-Men y Hermandad",
-      lastSeen: "Universo clásico mutante · Tráiler de Doomsday",
-      role: "Líder de campo de los X-Men; protagoniza el choque directo con Capitán América (Sam Wilson) y lanza el grito de guerra mutante en los avances."
+      role: "Guía de los mutantes (Patrick Stewart) en un universo amenazado por la colisión con otras realidades."
     },
     {
       name: "Magneto (Erik Lehnsherr)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
       lastSeen: "Universo clásico mutante",
-      role: "Fuerza magnética monumental y figura ambigua entre la supervivencia mutante y el choque con el resto del multiverso."
+      role: "Fuerza magnética monumental (Ian McKellen) y figura clave entre la supervivencia mutante y el choque con el resto del multiverso."
     },
     {
-      name: "Bestia, Rondador Nocturno, Gambito y Mística",
+      name: "Cíclope (Scott Summers)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
-      lastSeen: "The Marvels (2023) / Universo mutante · Tráiler",
-      role: "Núcleo operativo mutante: Bestia en el frente científico/médico, Rondador en teletransporte, Gambito en duelo con Shang-Chi y Mística enfrentando a Yelena."
+      lastSeen: "Universo clásico mutante · Tráiler de Doomsday",
+      role: "Líder de campo de los X-Men (James Marsden); protagoniza el choque directo con Capitán América y lanza el grito de guerra mutante."
+    },
+    {
+      name: "Bestia (Hank McCoy)",
+      faction: "xmen",
+      factionLabel: "X-Men y Hermandad",
+      lastSeen: "The Marvels (2023) · Escena Post-Créditos",
+      role: "Genio científico y médico de la Mansión X (Kelsey Grammer); fue quien atendió a Monica Rambeau tras cruzar la grieta dimensional."
+    },
+    {
+      name: "Mística (Raven Darkhölme)",
+      faction: "xmen",
+      factionLabel: "X-Men y Hermandad",
+      lastSeen: "Universo clásico mutante · Tráiler de Doomsday",
+      role: "Experta en infiltración y combate cuerpo a cuerpo (Rebecca Romijn); protagoniza un intenso duelo frente a Yelena Belova."
+    },
+    {
+      name: "Rondador Nocturno (Nightcrawler)",
+      faction: "xmen",
+      factionLabel: "X-Men y Hermandad",
+      lastSeen: "Universo clásico mutante · Confirmado",
+      role: "Mutante teletransportador (Alan Cumming) clave en las maniobras tácticas de rescate durante la incursión."
+    },
+    {
+      name: "Gambito (Remy LeBeau)",
+      faction: "xmen",
+      factionLabel: "X-Men y Hermandad",
+      lastSeen: "Deadpool & Wolverine (2024)",
+      role: "Maestro de la energía cinética (Channing Tatum); cruza caminos y habilidades directamente con Shang-Chi."
     },
     {
       name: "Deadpool y Wolverine",
@@ -171,13 +192,20 @@ window.DATA_EQUIPOS = {
       role: "Dúo de Tierra-10005 que sobrevivió al Destripador Temporal y al Vacío; piezas clave del cruce multiversal rumbo a Secret Wars."
     },
 
-    // 5. Wakanda y Talokan
+    // 5. Wakanda y Talokan (Shuri y M'Baku separados)
     {
-      name: "Shuri (Pantera Negra) y M'Baku",
+      name: "Shuri (Pantera Negra)",
       faction: "wakanda_talokan",
       factionLabel: "Wakanda y Talokan",
       lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
-      role: "Defienden el vibranium y la soberanía de Wakanda mientras evalúan alianzas en medio de una crisis que supera las fronteras de su nación."
+      role: "Soberana científica y protectora de Wakanda; lidera la respuesta tecnológica de vibranium ante la crisis multiversal."
+    },
+    {
+      name: "M'Baku",
+      faction: "wakanda_talokan",
+      factionLabel: "Wakanda y Talokan",
+      lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
+      role: "Líder de la tribu Jabari y pilar político y militar de Wakanda junto a Shuri en el frente de batalla."
     },
     {
       name: "Namor, Namora y Attuma",
@@ -187,13 +215,13 @@ window.DATA_EQUIPOS = {
       role: "Guerreros de Talokan con fuerza sobrehumana y rencores históricos sin resolver; pieza clave ante amenazas marítimas o de incursión."
     },
 
-    // 6. AVT y Aliados Independientes (sin pertenecer al equipo de Sam Wilson)
+    // 6. AVT y Aliados Independientes (Cada uno con su ficha y foto individual)
     {
       name: "Steve Rogers (Regreso / Nomad)",
       faction: "avt_aliados",
       factionLabel: "Aliado Independiente · Nomad",
       lastSeen: "Endgame (2019) · Visto en tráiler de Doomsday",
-      role: "No pertenece al equipo de Sam Wilson: regresa por cuenta propia desde su línea alterna junto a Peggy y su hijo cuando Los Cuatro Fantásticos van a buscarlo."
+      role: "No pertenece al equipo de Sam Wilson: regresa por cuenta propia desde su línea alterna junto a Peggy y su hijo cuando Los Cuatro Fantásticos lo buscan."
     },
     {
       name: "White Vision",
@@ -214,7 +242,7 @@ window.DATA_EQUIPOS = {
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
       lastSeen: "Loki Temporada 2 (2023)",
-      role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; aliada clave (y rumorada entre las figuras encapuchadas) en torno al árbol temporal."
+      role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; pieza clave en torno al árbol temporal."
     },
     {
       name: "Mobius y Ouroboros (AVT)",
@@ -224,14 +252,35 @@ window.DATA_EQUIPOS = {
       role: "Operativos de la AVT encargados de rastrear anomalías temporales y contener desbordes multiversales."
     },
     {
-      name: "Peggy Carter, Cassie Lang, Kate Bishop y Love",
+      name: "Peggy Carter",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
-      lastSeen: "Endgame / Quantumania / Hawkeye / Amor y Trueno",
-      role: "Vínculos afectivos y nueva generación: Peggy en el pasado alterno con Steve, Cassie cautiva, Kate observando dos mundos en el cielo y Love junto a Thor."
+      lastSeen: "Endgame (2019) · Tráiler de Doomsday",
+      role: "Comparte la vida alterna con Steve Rogers y su hijo hasta que la llegada de Los Cuatro Fantásticos altera su realidad."
+    },
+    {
+      name: "Love (Hija de Thor)",
+      faction: "avt_aliados",
+      factionLabel: "AVT y Aliados",
+      lastSeen: "Thor: Amor y Trueno (2022)",
+      role: "Hija adoptiva de Thor nacida de Eternidad; la principal motivación de Thor para desatar todo el poder de la Odinforce."
+    },
+    {
+      name: "Kate Bishop",
+      faction: "avt_aliados",
+      factionLabel: "Nueva Generación · Secret Wars",
+      lastSeen: "Hawkeye (2021) / The Marvels (2023)",
+      role: "Arquera sucesora de Clint Barton; aparece observando el choque de dos mundos en el cielo de Nueva York rumbo a Secret Wars."
+    },
+    {
+      name: "Cassie Lang",
+      faction: "avt_aliados",
+      factionLabel: "Nueva Generación · Secret Wars",
+      lastSeen: "Ant-Man y la Avispa: Quantumania (2023)",
+      role: "Hija de Scott Lang con traje cuántico; en los avances aparece cautiva, siendo el detonante personal de Ant-Man."
     },
 
-    // 7. Fuerza de Doom (Confirmados + Rumores clave de aliados/cautivos)
+    // 7. Fuerza de Doom
     {
       name: "Victor von Doom (Doctor Doom)",
       faction: "doom",
@@ -258,14 +307,14 @@ window.DATA_EQUIPOS = {
       faction: "doom",
       factionLabel: "Fuerza de Doom · Rumor / Misterio",
       lastSeen: "Multiverse of Madness (2022)",
-      role: "Los rumores la vinculan con la hechicera de túnica púrpura del círculo de Doom o con el pacto místico de Doctor Strange para contener las incursiones."
+      role: "Los rumores la vinculan con el círculo místico de Doom o con el pacto de Doctor Strange en la Dimensión Oscura para frenar las incursiones."
     },
     {
       name: "Hulk (Controlado / Neutralizado)",
       faction: "doom",
       factionLabel: "Fuerza de Doom · Rumor de tráiler",
       lastSeen: "Spider-Man: Brand New Day / Avances (2026)",
-      role: "Tras los eventos recientes de 2026, fuertes teorías apuntan a que Doom manipula o neutraliza el poder gamma de Banner para usarlo en su tablero."
+      role: "Fuertes teorías apuntan a que Doom manipula o neutraliza el poder gamma de Banner para usarlo en su tablero."
     }
   ],
 
@@ -311,22 +360,42 @@ window.DATA_EQUIPOS = {
     {
       name: "Capitana Marvel y Monica Rambeau",
       status: "Frente cósmico / Objetivo de Doom",
-      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; los rumores indican que Doom buscó neutralizarla primero."
+      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; su reencuentro es clave para unir ambos mundos."
+    },
+    {
+      name: "Nick Fury",
+      status: "Confirmado para Secret Wars (2027)",
+      note: "Samuel L. Jackson confirmó que queda fuera de Avengers: Doomsday, reservando su regreso estratégico para la batalla total de Secret Wars."
+    },
+    {
+      name: "Tormenta (Ororo Munroe)",
+      status: "Gran incógnita mutante",
+      note: "Halle Berry figura entre las mayores incógnitas del bando X-Men; su aparición junto a Xavier y Magneto podría ser una sorpresa clave o reserva para Secret Wars."
     },
     {
       name: "Jean Grey (Fénix)",
-      status: "Gran ausente mutante",
+      status: "Gran incógnita mutante",
       note: "No figura en la alineación clásica de X-Men anunciada para Doomsday, lo que la convierte en una carta guardada de altísimo poder para Secret Wars."
     },
     {
-      name: "Clint Barton y America Chavez",
+      name: "Clint Barton (Hawkeye)",
       status: "Fuera del anuncio inicial",
-      note: "Hawkeye confirmó su ausencia en esta entrega, mientras el poder de America Chavez para abrir portales multiversales apunta directo a Secret Wars."
+      note: "Confirmó su ausencia en la primera oleada de Doomsday, apuntando directo a reunirse con Kate Bishop en Secret Wars."
     },
     {
-      name: "Ms. Marvel y Wiccan",
-      status: "Nueva generación / Campeones",
-      note: "Los brazaletes de Kamala resonaron con los Diez Anillos y los hijos de Wanda reaparecen en el arco mágico rumbo a la guerra multiversal."
+      name: "Ms. Marvel (Kamala Khan)",
+      status: "Nueva generación · Secret Wars",
+      note: "Sus brazaletes cuánticos resonaron con los Diez Anillos de Shang-Chi; pieza central de los jóvenes héroes rumbo a Secret Wars."
+    },
+    {
+      name: "America Chavez",
+      status: "Portales multiversales · Secret Wars",
+      note: "Su capacidad única para abrir portales entre universos la convierte en un objetivo estratégico vital para Secret Wars."
+    },
+    {
+      name: "Happy Hogan",
+      status: "Ausente de alto impacto emocional",
+      note: "Tras perder a Tony Stark en Endgame, su reacción ante el rostro de Victor von Doom (Robert Downey Jr.) sería uno de los momentos más duros en Tierra-616."
     },
     {
       name: "Daredevil y Moon Knight",
@@ -334,9 +403,9 @@ window.DATA_EQUIPOS = {
       note: "Ausentes de la primera oleada oficial, con posibilidades de defender Tierra-616 del ataque de los Doombots o sumarse en Secret Wars."
     },
     {
-      name: "Guardianes de la Galaxia y She-Hulk",
-      status: "Frentes cósmico y gamma por aclarar",
-      note: "Con un conflicto que escala a lo multiversal y a la Odinforce, todos miran si habrá cameos o reservas para Secret Wars."
+      name: "Guardianes de la Galaxia",
+      status: "Frente cósmico en reserva",
+      note: "Con un conflicto que escala a lo multiversal y a la Odinforce, todos miran si habrá cameos o regreso completo en Secret Wars."
     }
   ],
 
@@ -380,6 +449,7 @@ window.DATA_EQUIPOS = {
 
   trivia: [
     {
+      id: "q01",
       q: "¿Qué era realmente el Telar del Tiempo en la Temporada 2 de Loki?",
       options: [
         "Una batería infinita creada por la AVT",
@@ -387,9 +457,10 @@ window.DATA_EQUIPOS = {
         "Un portal directo hacia el reino de Latveria"
       ],
       answer: 1,
-      explain: "El Telar no estaba hecho para sostener ramas infinitas, sino para podarlas/destruirlas si se desbordaban, dejando viva solo la Sagrada Línea."
+      explain: "El Telar no estaba hecho para sostener ramas infinitas, sino para destruirlas si se desbordaban, dejando viva solo la Sagrada Línea."
     },
     {
+      id: "q02",
       q: "¿Qué hace Loki al final de la Temporada 2 de Loki?",
       options: [
         "Destruye el Telar y toma las ramas temporales para sostenerlas como un árbol cósmico (Yggdrasil)",
@@ -400,6 +471,7 @@ window.DATA_EQUIPOS = {
       explain: "Loki asume el rol del Dios de las Historias y da vida a las ramas temporales formando Yggdrasil."
     },
     {
+      id: "q03",
       q: "¿Qué ocurre en la escena post-créditos de Thunderbolts*?",
       options: [
         "Llega una nave interdimensional con el emblema de Los Cuatro Fantásticos",
@@ -410,6 +482,7 @@ window.DATA_EQUIPOS = {
       explain: "Una nave del '4' entra en escena en medio de la discusión sobre el nombre de Los Vengadores."
     },
     {
+      id: "q04",
       q: "¿A quién se acerca Victor von Doom en la escena post-créditos de Los Cuatro Fantásticos: Primeros Pasos?",
       options: [
         "A Franklin Richards, el hijo de Reed y Sue",
@@ -420,6 +493,7 @@ window.DATA_EQUIPOS = {
       explain: "Doom aparece de espaldas con su capa y máscara cerca del pequeño Franklin Richards."
     },
     {
+      id: "q05",
       q: "¿De qué universo proviene la Primera Familia en Los Cuatro Fantásticos: Primeros Pasos?",
       options: [
         "De Tierra-828",
@@ -430,6 +504,7 @@ window.DATA_EQUIPOS = {
       explain: "Los Cuatro Fantásticos pertenecen a la Tierra-828."
     },
     {
+      id: "q06",
       q: "¿Qué representa el brillo dorado de los rayos de Thor en los avances de Doomsday?",
       options: [
         "Un fallo de su martillo Mjolnir",
@@ -440,6 +515,7 @@ window.DATA_EQUIPOS = {
       explain: "En los cómics y avances, la energía dorada remite a la Odinforce."
     },
     {
+      id: "q07",
       q: "¿Cuál es la frase que dice Steve Rogers en el tráiler al hablar de su pasado?",
       options: [
         "\"Vengadores, unidos por última vez\"",
@@ -450,6 +526,7 @@ window.DATA_EQUIPOS = {
       explain: "Steve confiesa su historia frente a su hijo con esa frase cargada de memoria."
     },
     {
+      id: "q08",
       q: "¿Qué son las Incursiones en el multiverso?",
       options: [
         "Colisiones entre universos que amenazan con destruir uno o ambos mundos",
@@ -460,6 +537,7 @@ window.DATA_EQUIPOS = {
       explain: "Una incursión ocurre cuando dos realidades chocan y ponen en peligro la supervivencia de los mundos involucrados."
     },
     {
+      id: "q09",
       q: "¿Qué dos grupos disputan el nombre de 'Los Vengadores' tras los sucesos de 2025?",
       options: [
         "El equipo de Sam Wilson y los Nuevos Vengadores (Thunderbolts*)",
@@ -470,6 +548,7 @@ window.DATA_EQUIPOS = {
       explain: "Sam Wilson arma su equipo mientras Yelena y compañía quedan presentados como Nuevos Vengadores."
     },
     {
+      id: "q10",
       q: "¿Dónde está programada la función de Andrés y Marty para ver Avengers: Doomsday?",
       options: [
         "Miércoles 16 de diciembre en Casablanca",
@@ -478,6 +557,171 @@ window.DATA_EQUIPOS = {
       ],
       answer: 1,
       explain: "¡La misión oficial es el sábado 19 de diciembre a las 13:40 hrs en Cinépolis Plaza Egaña, Sala 4, asientos D-7 y D-8!"
+    },
+    {
+      id: "q11",
+      q: "¿Quién atiende a Monica Rambeau en la enfermería de la Mansión X en The Marvels?",
+      options: [
+        "Bestia (Hank McCoy)",
+        "Cíclope (Scott Summers)",
+        "Ouroboros (O.B.)"
+      ],
+      answer: 0,
+      explain: "Bestia (interpretado por Kelsey Grammer) examina a Monica y menciona al Profesor Charles Xavier."
+    },
+    {
+      id: "q12",
+      q: "¿Cómo se llama la bestia de nube temporal que custodia El Vacío al final del tiempo?",
+      options: [
+        "Alioth",
+        "Galactus",
+        "Eternidad"
+      ],
+      answer: 0,
+      explain: "Alioth devora toda materia y energía podada por la AVT hasta que Loki y Sylvie logran encantarlo."
+    },
+    {
+      id: "q13",
+      q: "¿Qué relación tenían Reed Richards y Victor von Doom en Tierra-828?",
+      options: [
+        "Fueron compañeros universitarios",
+        "Eran hermanos adoptivos en Asgard",
+        "Trabajaron juntos como agentes de la AVT"
+      ],
+      answer: 0,
+      explain: "Al igual que en los cómics, Reed y Victor estudiaron juntos antes de seguir caminos opuestos."
+    },
+    {
+      id: "q14",
+      q: "¿Qué advertencia recibe Sam Wilson en la escena post-créditos de Capitán América: Un Nuevo Mundo?",
+      options: [
+        "Samuel Sterns (El Líder) le advierte sobre una inminente colisión con otros mundos",
+        "Nick Fury le ordena disolver los Vengadores",
+        "Namor declara la guerra a Nueva York"
+      ],
+      answer: 0,
+      explain: "Desde La Balsa, Sterns calcula que pronto tendrán que defender su mundo de otros universos."
+    },
+    {
+      id: "q15",
+      q: "¿Qué es un 'Ser Ancla' según Deadpool & Wolverine?",
+      options: [
+        "Un personaje cuya muerte provoca la lenta desintegración de su universo",
+        "El primer Vengador de cada línea temporal",
+        "Un dispositivo de viaje cuántico creado por Tony Stark"
+      ],
+      answer: 0,
+      explain: "Cada universo tiene un Ser Ancla que estabiliza su existencia; en Tierra-10005 era el Logan original."
+    },
+    {
+      id: "q16",
+      q: "¿Quién asesina a Aquel que permanece al final de la Temporada 1 de Loki?",
+      options: [
+        "Sylvie",
+        "Loki L1130",
+        "Ravonna Renslayer"
+      ],
+      answer: 0,
+      explain: "Sylvie lo apuñala para devolver el libre albedrío, desatando la ramificación infinita del multiverso."
+    },
+    {
+      id: "q17",
+      q: "¿Cuál es la mitad oscura de Bob Reynolds (Sentry) que los Nuevos Vengadores debieron contener?",
+      options: [
+        "El Vacío (The Void)",
+        "Ultrón",
+        "El Duende Verde"
+      ],
+      answer: 0,
+      explain: "Bob alberga tanto el poder solar de Sentry como la sombra destructiva conocida como El Vacío."
+    },
+    {
+      id: "q18",
+      q: "¿Qué héroe del UCM tiene unos brazaletes que emitieron una señal conectada con los Diez Anillos de Shang-Chi?",
+      options: [
+        "Ms. Marvel (Kamala Khan)",
+        "Kate Bishop",
+        "America Chavez"
+      ],
+      answer: 0,
+      explain: "Los brazaletes cuánticos de Kamala Khan están vinculados a la misma baliza misteriosa de los Diez Anillos."
+    },
+    {
+      id: "q19",
+      q: "¿Con quién se enfrenta Gambito (Channing Tatum) en los avances de Avengers: Doomsday?",
+      options: [
+        "Con Shang-Chi",
+        "Con Bucky Barnes",
+        "Con Johnny Storm"
+      ],
+      answer: 0,
+      explain: "Uno de los duelos destacados del choque inicial muestra a Gambito enfrentando a Shang-Chi."
+    },
+    {
+      id: "q20",
+      q: "¿Qué villano cósmico atacó Tierra-828 en Los Cuatro Fantásticos: Primeros Pasos buscando a Franklin Richards?",
+      options: [
+        "Galactus (junto a Silver Surfer / Shalla-Bal)",
+        "Thanos",
+        "Kang el Conquistador"
+      ],
+      answer: 0,
+      explain: "Galactus y su heraldo Shalla-Bal amenazaron Tierra-828 antes de ser detenidos por la Primera Familia."
+    },
+    {
+      id: "q21",
+      q: "¿Qué hace Wanda Maximoff al final de Doctor Strange en el Multiverso de la Locura?",
+      options: [
+        "Derrumba el Monte Wundagore sobre sí misma para destruir el Darkhold en todas las realidades",
+        "Se convierte en la nueva Hechicera Suprema de Kamar-Taj",
+        "Viaja a Tierra-828 para gobernar Latveria"
+      ],
+      answer: 0,
+      explain: "Wanda destruye todos los ejemplares del Darkhold en el multiverso antes de su misterioso regreso."
+    },
+    {
+      id: "q22",
+      q: "¿Cómo se llama la hija adoptiva de Thor a quien protege con todo su poder?",
+      options: [
+        "Love",
+        "Hela",
+        "Sif"
+      ],
+      answer: 0,
+      explain: "Thor adoptó a Love al final de Thor: Amor y Trueno."
+    },
+    {
+      id: "q23",
+      q: "¿Cuál es el poder único de America Chavez dentro del multiverso?",
+      options: [
+        "Abrir portales con forma de estrella hacia otros universos",
+        "Controlar el metal vibranium con la mente",
+        "Viajar al pasado sin crear ramas temporales"
+      ],
+      answer: 0,
+      explain: "America Chavez no tiene variantes y puede abrir portales físicos entre distintas realidades."
+    },
+    {
+      id: "q24",
+      q: "¿Qué actor interpreta a Bestia (Hank McCoy) en la escena post-créditos de The Marvels y en Doomsday?",
+      options: [
+        "Kelsey Grammer",
+        "Nicholas Hoult",
+        "Patrick Stewart"
+      ],
+      answer: 0,
+      explain: "Kelsey Grammer retomó su icónico papel de Bestia de la trilogía original de X-Men."
+    },
+    {
+      id: "q25",
+      q: "¿Qué grito clásico lanza Cíclope cuando los héroes unen fuerzas frente a los Centinelas y Doom?",
+      options: [
+        "\"¡A mí, mis X-Men!\"",
+        "\"¡Vengadores, unidos!\"",
+        "\"¡Por Asgard y Midgard!\""
+      ],
+      answer: 0,
+      explain: "Scott Summers lidera la carga mutante con el clásico grito de los cómics y la serie animada."
     }
   ]
 };

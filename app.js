@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   Bloques A, B, C, D + Pistas de Secretos + Trivia Anti-Repetición
+   5 Pestañas Fluidas + Cero Textos Montados + Trivia 35 Preguntas
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -57,6 +57,16 @@ const AMBIENTES = [
   { id: "theme-multiverso", label: "Ambiente Multiverso (Yggdrasil)" }
 ];
 
+const EXPEDIENTE_ORDER = ["loki", "ucm", "doom_lore", "postcreditos", "trailers", "patrones"];
+const EXPEDIENTE_NAMES = {
+  loki: "1. Loki (T1 y T2)",
+  ucm: "2. Línea UCM",
+  doom_lore: "3. Doom y 3 Universos",
+  postcreditos: "4. Post-Créditos",
+  trailers: "5. Tráilers",
+  patrones: "6. Patrones y Claves"
+};
+
 const CHECKLIST_ITEMS = [
   { id: "loki_t1_t2", title: "Repasar Expedientes de Loki (T1 y T2)", note: "Entender el rol de Yggdrasil y la AVT" },
   { id: "ucm_line", title: "Revisar Línea Esencial del UCM (2019–2026)", note: "Endgame, incursiones, Tierra-828 y fases previas" },
@@ -86,7 +96,7 @@ const state = {
   user: null,
   agent: null,
   activeTab: "inicio",
-  activeExpediente: "loki1",
+  activeExpediente: "loki",
   activeFaction: "todos",
   readingMode: false,
   paperLight: false,
@@ -256,11 +266,11 @@ function initNavigation() {
     card.addEventListener("click", () => switchTab(card.dataset.goto));
   });
 
-  $$("#tab-equipos .subtab").forEach((btn) => {
+  $$("#tab-personajes .subtab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      $$("#tab-equipos .subtab").forEach((b) => b.classList.remove("active"));
+      $$("#tab-personajes .subtab").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      $$("#tab-equipos .sub-panel").forEach((p) => p.classList.remove("active"));
+      $$("#tab-personajes .sub-panel").forEach((p) => p.classList.remove("active"));
       $(`#sub-${btn.dataset.sub}`).classList.add("active");
     });
   });
@@ -364,7 +374,15 @@ function initEasterEggs() {
   });
 }
 
-// ==================== EXPEDIENTES, VIDEOS Y MODO LECTURA (EPUB) ====================
+// ==================== LA HISTORIA (EXPEDIENTES, VIDEOS Y MODO LECTURA) ====================
+function setActiveExpediente(expKey) {
+  state.activeExpediente = expKey;
+  $$("#expediente-pills .pill").forEach((p) => {
+    p.classList.toggle("active", p.dataset.exp === expKey);
+  });
+  renderExpediente();
+}
+
 function renderExpediente() {
   const data = window.DATA_EXPEDIENTES?.[state.activeExpediente];
   const container = $("#expediente-content");
@@ -412,10 +430,25 @@ function renderExpediente() {
     })
     .join("");
 
+  const currIdx = EXPEDIENTE_ORDER.indexOf(state.activeExpediente);
+  const nextKey = currIdx >= 0 && currIdx + 1 < EXPEDIENTE_ORDER.length ? EXPEDIENTE_ORDER[currIdx + 1] : null;
+  const nextBarHtml = nextKey
+    ? `<div class="exp-next-bar">
+        <button type="button" class="btn-primary" data-next-exp="${nextKey}">
+          Siguiente: ${EXPEDIENTE_NAMES[nextKey]} →
+        </button>
+      </div>`
+    : `<div class="exp-next-bar">
+        <button type="button" class="btn-secondary" data-goto-personajes="true">
+          Continuar a Personajes y Universo →
+        </button>
+      </div>`;
+
   container.innerHTML = `
     <h3>${data.title}</h3>
     <p class="exp-intro">${data.intro}</p>
     ${blocksHtml}
+    ${nextBarHtml}
   `;
 }
 
@@ -423,16 +456,27 @@ function initExpedientes() {
   $("#expediente-pills")?.addEventListener("click", (e) => {
     const pill = e.target.closest(".pill[data-exp]");
     if (!pill) return;
-    $$("#expediente-pills .pill").forEach((p) => p.classList.remove("active"));
-    pill.classList.add("active");
-    state.activeExpediente = pill.dataset.exp;
-    renderExpediente();
+    setActiveExpediente(pill.dataset.exp);
   });
 
   $("#expediente-content")?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".btn-video-popup[data-video-url]");
-    if (!btn) return;
-    window.openVideoPopup(btn.dataset.videoUrl, btn.dataset.videoTitle);
+    const videoBtn = e.target.closest(".btn-video-popup[data-video-url]");
+    if (videoBtn) {
+      window.openVideoPopup(videoBtn.dataset.videoUrl, videoBtn.dataset.videoTitle);
+      return;
+    }
+
+    const nextExpBtn = e.target.closest("[data-next-exp]");
+    if (nextExpBtn) {
+      setActiveExpediente(nextExpBtn.dataset.nextExp);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const gotoPersBtn = e.target.closest("[data-goto-personajes]");
+    if (gotoPersBtn) {
+      switchTab("personajes");
+    }
   });
 
   const readBtn = $("#reading-mode-btn");
@@ -463,7 +507,7 @@ function initExpedientes() {
   renderExpediente();
 }
 
-// ==================== EQUIPOS, TENSIONES, AUSENTES Y GLOSARIO (CON RETRATOS) ====================
+// ==================== PERSONAJES, TENSIONES, AUSENTES Y GLOSARIO ====================
 function renderFactionFilters() {
   const eq = window.DATA_EQUIPOS;
   const bar = $("#faction-filters");
@@ -499,6 +543,7 @@ function renderCharacters() {
     .map((c) => {
       const file = `${slugifyPortraitName(c.name)}.jpg`;
       const initials = getPortraitInitials(c.name);
+      const universeBadge = c.universe ? `<span class="universe-pill">${c.universe}</span>` : "";
       return `
         <article class="info-card">
           <div class="caido-identity" style="margin-bottom: 0.65rem;">
@@ -506,8 +551,11 @@ function renderCharacters() {
               <img src="assets/${file}" alt="${c.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
               <span class="portrait-fallback">${initials}</span>
             </div>
-            <div>
-              <span class="card-badge" style="margin-bottom: 0.25rem;">${c.factionLabel}</span>
+            <div class="caido-identity-info">
+              <div>
+                <span class="card-badge">${c.factionLabel}</span>
+                ${universeBadge}
+              </div>
               <h4 style="margin: 0;">${c.name}</h4>
             </div>
           </div>
@@ -550,8 +598,8 @@ function renderTensionsAndMissing() {
                 <img src="assets/${file}" alt="${m.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
                 <span class="portrait-fallback">${initials}</span>
               </div>
-              <div>
-                <span class="card-badge" style="margin-bottom: 0.25rem;">${m.status}</span>
+              <div class="caido-identity-info">
+                <span class="card-badge">${m.status}</span>
                 <h4 style="margin: 0;">${m.name}</h4>
               </div>
             </div>
@@ -577,7 +625,7 @@ function renderGlossary(filterText = "") {
     .map(
       (g) => `
       <article class="info-card">
-        <span class="card-badge">${g.category}</span>
+        <div><span class="card-badge">${g.category}</span></div>
         <h4>${g.term}</h4>
         <p>${g.def}</p>
       </article>
@@ -597,7 +645,7 @@ function initEquiposYGlosario() {
   });
 }
 
-// ==================== TRIVIA AVT (SIN REPETICIÓN NI PUNTOS DUPLICADOS) ====================
+// ==================== TRIVIA AVT (35 PREGUNTAS SIN REPETICIÓN DE PUNTOS) ====================
 function getSolvedTriviaList(agentKey) {
   const cloudList = state.shared?.solvedTrivia?.[agentKey] || [];
   let localList = [];
@@ -926,7 +974,7 @@ function renderCapsules() {
       }
       return `
         <div class="info-card">
-          <span class="card-badge">Puntaje: ${c.score || "—"}/10</span>
+          <div><span class="card-badge">Puntaje: ${c.score || "—"}/10</span></div>
           <h4>${label}</h4>
           <p><strong>Escena favorita:</strong> ${c.scene || "—"}</p>
           <p><strong>Mayor giro:</strong> ${c.twist || "—"}</p>
@@ -1099,7 +1147,7 @@ function initAuthAndSync() {
   });
 }
 
-// ==================== BLOQUE B + C: CAÍDOS, VILLANOS Y RETRATOS ====================
+// ==================== CAÍDOS, VILLANOS Y RETRATOS (CON RED HULK) ====================
 const REGISTRO_CAIDOS = [
   // HÉROES Y ALIADOS CAÍDOS
   {
@@ -1204,6 +1252,17 @@ const REGISTRO_CAIDOS = [
     legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
   },
   {
+    nombre: "Red Hulk (Thaddeus Ross)",
+    alias: "Presidente de EE. UU. · Tierra-616",
+    img: "assets/red-hulk.jpg",
+    initials: "RH",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Capitán América: Un Nuevo Mundo (2025)",
+    causa: "Contenido por Sam Wilson en Washington D.C. tras perder el control por la radiación gamma manipulada por El Líder, quedando recluido en La Balsa.",
+    legado: "Su caída dejó al gobierno sin control sobre los Vengadores, impulsando a Sam a reconstruir el equipo de forma independiente."
+  },
+  {
     nombre: "Hela",
     alias: "Diosa de la Muerte · Asgard",
     img: "assets/hela.jpg",
@@ -1223,7 +1282,7 @@ const REGISTRO_CAIDOS = [
     categoriaLabel: "Villano Derrotado",
     evento: "Thor: Love and Thunder (2022)",
     causa: "Consumido por la maldición de la Necroespada tras llegar al altar de Eternidad y elegir resucitar a su hija en lugar de destruir a los dioses.",
-    legado: "Confiò el cuidado de su hija Love a Thor antes de morir, convirtiéndola en la mayor motivación del dios del trueno."
+    legado: "Confió el cuidado de su hija Love a Thor antes de morir, convirtiéndola en la mayor motivación del dios del trueno."
   },
   {
     nombre: "Xu Wenwu (El Mandarín)",
@@ -1427,18 +1486,16 @@ function initCaidos() {
       .map(
         (item) => `
         <article class="caido-card">
-          <div class="caido-card-top">
-            <div class="caido-identity">
-              <div class="portrait-frame">
-                <img src="${item.img}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
-                <span class="portrait-fallback">${item.initials}</span>
-              </div>
-              <div>
-                <h3>${item.nombre}</h3>
-                <div class="caido-alias">${item.alias}</div>
-              </div>
+          <div class="caido-identity">
+            <div class="portrait-frame">
+              <img src="${item.img}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+              <span class="portrait-fallback">${item.initials}</span>
             </div>
-            <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
+            <div class="caido-identity-info">
+              <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
+              <h3>${item.nombre}</h3>
+              <div class="caido-alias">${item.alias}</div>
+            </div>
           </div>
           <div class="caido-meta">🎬 ${item.evento}</div>
           <p class="caido-desc"><strong>Causa / Destino:</strong> ${item.causa}</p>
@@ -1466,7 +1523,7 @@ function initCaidos() {
   renderCaidos();
 }
 
-// ==================== BLOQUE D: PROTOCOLOS CLASIFICADOS + PISTAS ====================
+// ==================== PROTOCOLOS CLASIFICADOS + PISTAS ====================
 const SECRET_DOSSIERS = {
   p1: {
     tag: "ARCHIVO OMEGA-01 · NIVEL ROJO",
@@ -1479,7 +1536,7 @@ const SECRET_DOSSIERS = {
   p2: {
     tag: "MEMORIA NÚCLEO-02 · FRECUENCIA ETERNA",
     title: "«Te quiero 3000»",
-    hint: "En la pestaña 'Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor.",
+    hint: "En 'Personajes y Universo → Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor.",
     subtitle: "Grabación holográfica · Archivo Stark / Variantes Andrés & Marty",
     message: "Hay líneas temporales que cambian, héroes que caen y villanos que regresan con otros rostros, pero hay vínculos entre padre e hija que ninguna poda de la AVT puede borrar jamás.",
     footer: "Registro protegido fuera del tiempo · Sala 4 · D-7 y D-8"

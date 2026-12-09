@@ -1,6 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA (25 PREGUNTAS)
-   Actualizado: Retratos individuales completos + Ausentes Secret Wars
+   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GLOSARIO Y TRIVIA (35 PREGUNTAS)
+   Actualizado: Wong, Namora, Sometidos por Doom + Etiquetas de Universo
    ========================================================= */
 
 window.DATA_EQUIPOS = {
@@ -21,6 +21,7 @@ window.DATA_EQUIPOS = {
       name: "Sam Wilson (Capitán América)",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
+      universe: "Tierra-616",
       lastSeen: "Capitán América: Un Nuevo Mundo (2025)",
       role: "Lidera la reconstrucción oficial de los Vengadores en Tierra-616, disputa el nombre con los Nuevos Vengadores y choca inicialmente con Cíclope."
     },
@@ -28,6 +29,7 @@ window.DATA_EQUIPOS = {
       name: "Thor",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
+      universe: "Tierra-616",
       lastSeen: "Amor y Trueno (2022)",
       role: "Adopta un tono más grave y guerrero, despierta rayos dorados ligados a la Odinforce y busca proteger a su hija Love mientras intenta unir frentes."
     },
@@ -35,6 +37,7 @@ window.DATA_EQUIPOS = {
       name: "Joaquín Torres (Falcon)",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
+      universe: "Tierra-616",
       lastSeen: "Capitán América: Un Nuevo Mundo (2025)",
       role: "Compañero directo de Sam Wilson en el ala aérea y operativa de los Vengadores."
     },
@@ -42,6 +45,7 @@ window.DATA_EQUIPOS = {
       name: "Scott Lang (Ant-Man)",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
+      universe: "Tierra-616",
       lastSeen: "Ant-Man y la Avispa: Quantumania (2023)",
       role: "Veterano con experiencia en realidades cuánticas; en los avances aparece la preocupación por su hija Cassie."
     },
@@ -49,6 +53,7 @@ window.DATA_EQUIPOS = {
       name: "Shang-Chi",
       faction: "vengadores",
       factionLabel: "Los Vengadores",
+      universe: "Tierra-616",
       lastSeen: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
       role: "Porta los Diez Anillos —cuyo origen misterioso sigue resonando en el multiverso— y protagoniza duelos cuerpo a cuerpo (como frente a Gambito)."
     },
@@ -58,6 +63,7 @@ window.DATA_EQUIPOS = {
       name: "Yelena Belova",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Pilar emocional y táctica del equipo tras contener al Vacío; defiende la legitimidad del grupo frente a Sam Wilson y choca con Mística."
     },
@@ -65,6 +71,7 @@ window.DATA_EQUIPOS = {
       name: "Bucky Barnes",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Puente entre los viejos Vengadores y el nuevo escuadrón; su reencuentro con Steve Rogers promete una de las cargas emocionales más fuertes."
     },
@@ -72,6 +79,7 @@ window.DATA_EQUIPOS = {
       name: "John Walker (U.S. Agent)",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Combate de choque y fricción constante con las decisiones de liderazgo dentro del grupo."
     },
@@ -79,6 +87,7 @@ window.DATA_EQUIPOS = {
       name: "Guardián Rojo (Alexei)",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Aporta el corazón, la impulsividad y el contrapunto cómico/familiar junto a Yelena."
     },
@@ -86,6 +95,7 @@ window.DATA_EQUIPOS = {
       name: "Ghost (Ava Starr)",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Especialista en intangibilidad e infiltración en misiones de alto riesgo."
     },
@@ -93,6 +103,7 @@ window.DATA_EQUIPOS = {
       name: "Bob Reynolds (Sentry)",
       faction: "nuevos_vengadores",
       factionLabel: "Nuevos Vengadores*",
+      universe: "Tierra-616",
       lastSeen: "Thunderbolts* (2025)",
       role: "Un poder casi divino equilibrado en un hilo frágil; clave si la batalla escala a nivel cósmico o si Doom intenta despertar al Vacío."
     },
@@ -102,6 +113,7 @@ window.DATA_EQUIPOS = {
       name: "Reed Richards (Sr. Fantástico)",
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
+      universe: "Tierra-828",
       lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
       role: "Mente científica de Tierra-828 y antiguo compañero universitario de Victor von Doom; conoce de cerca el peligro de las incursiones y el poder de su hijo."
     },
@@ -109,6 +121,7 @@ window.DATA_EQUIPOS = {
       name: "Sue Storm (Mujer Invisible)",
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
+      universe: "Tierra-828",
       lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
       role: "Escudo y fuerza protectora de la familia; en los avances se la ve conteniendo masas colosales de agua/energía y defendiendo a Franklin."
     },
@@ -116,6 +129,7 @@ window.DATA_EQUIPOS = {
       name: "Johnny Storm (Antorcha Humana)",
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
+      universe: "Tierra-828",
       lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
       role: "Impulso aéreo y ofensivo de la Primera Familia en territorio desconocido."
     },
@@ -123,6 +137,7 @@ window.DATA_EQUIPOS = {
       name: "Ben Grimm (La Mole)",
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
+      universe: "Tierra-828",
       lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
       role: "Fuerza bruta, lealtad y calidez humana frente al caos multiversal."
     },
@@ -130,15 +145,17 @@ window.DATA_EQUIPOS = {
       name: "Franklin Richards",
       faction: "cuatro_fantasticos",
       factionLabel: "4 Fantásticos (828)",
+      universe: "Tierra-828",
       lastSeen: "Post-créditos de 4 Fantásticos: Primeros Pasos (2025)",
       role: "Hijo de Reed y Sue con potencial cósmico descomunal; ya recibió la visita directa de Doctor Doom en su habitación."
     },
 
-    // 4. X-Men y Hermandad (Cada miembro con su ficha y retrato individual)
+    // 4. X-Men y Hermandad (Tierra-10005)
     {
       name: "Charles Xavier (Profesor X)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Universo clásico mutante / Mencionado en The Marvels (2023)",
       role: "Guía de los mutantes (Patrick Stewart) en un universo amenazado por la colisión con otras realidades."
     },
@@ -146,6 +163,7 @@ window.DATA_EQUIPOS = {
       name: "Magneto (Erik Lehnsherr)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Universo clásico mutante",
       role: "Fuerza magnética monumental (Ian McKellen) y figura clave entre la supervivencia mutante y el choque con el resto del multiverso."
     },
@@ -153,6 +171,7 @@ window.DATA_EQUIPOS = {
       name: "Cíclope (Scott Summers)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Universo clásico mutante · Tráiler de Doomsday",
       role: "Líder de campo de los X-Men (James Marsden); protagoniza el choque directo con Capitán América y lanza el grito de guerra mutante."
     },
@@ -160,6 +179,7 @@ window.DATA_EQUIPOS = {
       name: "Bestia (Hank McCoy)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "The Marvels (2023) · Escena Post-Créditos",
       role: "Genio científico y médico de la Mansión X (Kelsey Grammer); fue quien atendió a Monica Rambeau tras cruzar la grieta dimensional."
     },
@@ -167,6 +187,7 @@ window.DATA_EQUIPOS = {
       name: "Mística (Raven Darkhölme)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Universo clásico mutante · Tráiler de Doomsday",
       role: "Experta en infiltración y combate cuerpo a cuerpo (Rebecca Romijn); protagoniza un intenso duelo frente a Yelena Belova."
     },
@@ -174,6 +195,7 @@ window.DATA_EQUIPOS = {
       name: "Rondador Nocturno (Nightcrawler)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Universo clásico mutante · Confirmado",
       role: "Mutante teletransportador (Alan Cumming) clave en las maniobras tácticas de rescate durante la incursión."
     },
@@ -181,6 +203,7 @@ window.DATA_EQUIPOS = {
       name: "Gambito (Remy LeBeau)",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Deadpool & Wolverine (2024)",
       role: "Maestro de la energía cinética (Channing Tatum); cruza caminos y habilidades directamente con Shang-Chi."
     },
@@ -188,15 +211,17 @@ window.DATA_EQUIPOS = {
       name: "Deadpool y Wolverine",
       faction: "xmen",
       factionLabel: "X-Men y Hermandad",
+      universe: "Tierra-10005",
       lastSeen: "Deadpool & Wolverine (2024)",
       role: "Dúo de Tierra-10005 que sobrevivió al Destripador Temporal y al Vacío; piezas clave del cruce multiversal rumbo a Secret Wars."
     },
 
-    // 5. Wakanda y Talokan (Shuri y M'Baku separados)
+    // 5. Wakanda y Talokan
     {
       name: "Shuri (Pantera Negra)",
       faction: "wakanda_talokan",
       factionLabel: "Wakanda y Talokan",
+      universe: "Tierra-616",
       lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
       role: "Soberana científica y protectora de Wakanda; lidera la respuesta tecnológica de vibranium ante la crisis multiversal."
     },
@@ -204,22 +229,33 @@ window.DATA_EQUIPOS = {
       name: "M'Baku",
       faction: "wakanda_talokan",
       factionLabel: "Wakanda y Talokan",
+      universe: "Tierra-616",
       lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
       role: "Líder de la tribu Jabari y pilar político y militar de Wakanda junto a Shuri en el frente de batalla."
     },
     {
-      name: "Namor, Namora y Attuma",
+      name: "Namor",
       faction: "wakanda_talokan",
       factionLabel: "Wakanda y Talokan",
+      universe: "Tierra-616",
       lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
-      role: "Guerreros de Talokan con fuerza sobrehumana y rencores históricos sin resolver; pieza clave ante amenazas marítimas o de incursión."
+      role: "Soberano de Talokan (K'uk'ulkan); su fuerza sobrehumana y dominio marino resultan vitales cuando las incursiones golpean los océanos."
+    },
+    {
+      name: "Namora",
+      faction: "wakanda_talokan",
+      factionLabel: "Wakanda y Talokan",
+      universe: "Tierra-616",
+      lastSeen: "Pantera Negra: Wakanda por Siempre (2022)",
+      role: "Comandante guerrera de Talokan confirmada en el frente junto a Namor y Attuma."
     },
 
-    // 6. AVT y Aliados Independientes (Cada uno con su ficha y foto individual)
+    // 6. AVT y Aliados Independientes
     {
       name: "Steve Rogers (Regreso / Nomad)",
       faction: "avt_aliados",
       factionLabel: "Aliado Independiente · Nomad",
+      universe: "Rama Alterna / Tierra-616",
       lastSeen: "Endgame (2019) · Visto en tráiler de Doomsday",
       role: "No pertenece al equipo de Sam Wilson: regresa por cuenta propia desde su línea alterna junto a Peggy y su hijo cuando Los Cuatro Fantásticos lo buscan."
     },
@@ -227,13 +263,23 @@ window.DATA_EQUIPOS = {
       name: "White Vision",
       faction: "avt_aliados",
       factionLabel: "Aliado Independiente",
+      universe: "Tierra-616",
       lastSeen: "VisionQuest (2026)",
       role: "Opera fuera de los Vengadores oficiales tras VisionQuest; su búsqueda de identidad y memoria lo conecta directo con Wanda y la crisis de Doom."
+    },
+    {
+      name: "Wong (Sanctum Sanctorum)",
+      faction: "avt_aliados",
+      factionLabel: "Aliado Místico",
+      universe: "Tierra-616",
+      lastSeen: "Spider-Man: Brand New Day (2026)",
+      role: "Guardián del Sanctum Sanctorum junto a Doctor Strange; testigo directo del ataque místico de Doom al investigar las incursiones."
     },
     {
       name: "Loki (Dios de las Historias)",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
+      universe: "Fin de los Tiempos",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Sostiene con vida las líneas temporales como Yggdrasil; su trono es el centro gravitacional de toda amenaza a la estructura del multiverso."
     },
@@ -241,6 +287,7 @@ window.DATA_EQUIPOS = {
       name: "Sylvie (Variante de Loki)",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
+      universe: "Multiverso / AVT",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "La variante que liberó el libre albedrío al eliminar a Aquel que permanece; pieza clave en torno al árbol temporal."
     },
@@ -248,6 +295,7 @@ window.DATA_EQUIPOS = {
       name: "Mobius y Ouroboros (AVT)",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
+      universe: "AVT",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Operativos de la AVT encargados de rastrear anomalías temporales y contener desbordes multiversales."
     },
@@ -255,6 +303,7 @@ window.DATA_EQUIPOS = {
       name: "Peggy Carter",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
+      universe: "Rama Alterna",
       lastSeen: "Endgame (2019) · Tráiler de Doomsday",
       role: "Comparte la vida alterna con Steve Rogers y su hijo hasta que la llegada de Los Cuatro Fantásticos altera su realidad."
     },
@@ -262,6 +311,7 @@ window.DATA_EQUIPOS = {
       name: "Love (Hija de Thor)",
       faction: "avt_aliados",
       factionLabel: "AVT y Aliados",
+      universe: "Tierra-616",
       lastSeen: "Thor: Amor y Trueno (2022)",
       role: "Hija adoptiva de Thor nacida de Eternidad; la principal motivación de Thor para desatar todo el poder de la Odinforce."
     },
@@ -269,6 +319,7 @@ window.DATA_EQUIPOS = {
       name: "Kate Bishop",
       faction: "avt_aliados",
       factionLabel: "Nueva Generación · Secret Wars",
+      universe: "Tierra-616",
       lastSeen: "Hawkeye (2021) / The Marvels (2023)",
       role: "Arquera sucesora de Clint Barton; aparece observando el choque de dos mundos en el cielo de Nueva York rumbo a Secret Wars."
     },
@@ -276,15 +327,17 @@ window.DATA_EQUIPOS = {
       name: "Cassie Lang",
       faction: "avt_aliados",
       factionLabel: "Nueva Generación · Secret Wars",
+      universe: "Tierra-616",
       lastSeen: "Ant-Man y la Avispa: Quantumania (2023)",
       role: "Hija de Scott Lang con traje cuántico; en los avances aparece cautiva, siendo el detonante personal de Ant-Man."
     },
 
-    // 7. Fuerza de Doom
+    // 7. Fuerza de Doom (Confirmados + Sometidos / Capturados)
     {
       name: "Victor von Doom (Doctor Doom)",
       faction: "doom",
       factionLabel: "Fuerza de Doom · Confirmado",
+      universe: "Tierra-828",
       lastSeen: "Post-créditos de 4 Fantásticos: Primeros Pasos (2025)",
       role: "Gobernante de Latveria en Tierra-828, genio científico y hechicero. Ejecuta un plan quirúrgico para neutralizar a quienes pueden frenar las incursiones."
     },
@@ -292,29 +345,49 @@ window.DATA_EQUIPOS = {
       name: "Brujas Latverianas, Centinelas y Doombots",
       faction: "doom",
       factionLabel: "Fuerza de Doom · Confirmado",
+      universe: "Tierra-828 / Multiverso",
       lastSeen: "Avances de Doomsday (2026)",
       role: "El ejército tecnológico y místico de Doom: Doombots, hechiceras encapuchadas y Centinelas gigantes desplegados contra héroes y mutantes."
     },
     {
       name: "Wanda Maximoff (Bruja Escarlata)",
       faction: "doom",
-      factionLabel: "Fuerza de Doom · Rumor fuerte",
-      lastSeen: "Pistas en VisionQuest (2026)",
+      factionLabel: "Sometida / Órbita de Doom",
+      universe: "Tierra-616",
+      lastSeen: "VisionQuest (2026)",
       role: "Señalada como la figura de túnica roja junto a Doom; su magia del caos sería clave para moldear la realidad tras el colapso multiversal."
+    },
+    {
+      name: "Doctor Strange",
+      faction: "doom",
+      factionLabel: "Sometido / Capturado por Doom",
+      universe: "Tierra-616",
+      lastSeen: "Spider-Man: Brand New Day (2026)",
+      role: "Interceptado por un ataque místico verde de Doom junto a Wong cuando intentaba frenar la colisión de universos."
+    },
+    {
+      name: "Capitana Marvel (Carol Danvers)",
+      faction: "doom",
+      factionLabel: "Sometida / Capturada por Doom",
+      universe: "Tierra-616",
+      lastSeen: "The Marvels (2023) / Escena extendida 2026",
+      role: "Neutralizada de forma preventiva por Doom para impedir que su energía cósmica interfiera en el choque entre realidades."
+    },
+    {
+      name: "Hulk (Bruce Banner)",
+      faction: "doom",
+      factionLabel: "Sometido / Controlado por Doom",
+      universe: "Tierra-616",
+      lastSeen: "Spider-Man: Brand New Day / Avances (2026)",
+      role: "Tras los eventos de 2026, Doom manipula o neutraliza el poder gamma de Banner para eliminarlo como obstáculo."
     },
     {
       name: "Clea",
       faction: "doom",
-      factionLabel: "Fuerza de Doom · Rumor / Misterio",
+      factionLabel: "Misterio · Dimensión Oscura",
+      universe: "Dimensión Oscura",
       lastSeen: "Multiverse of Madness (2022)",
       role: "Los rumores la vinculan con el círculo místico de Doom o con el pacto de Doctor Strange en la Dimensión Oscura para frenar las incursiones."
-    },
-    {
-      name: "Hulk (Controlado / Neutralizado)",
-      faction: "doom",
-      factionLabel: "Fuerza de Doom · Rumor de tráiler",
-      lastSeen: "Spider-Man: Brand New Day / Avances (2026)",
-      role: "Fuertes teorías apuntan a que Doom manipula o neutraliza el poder gamma de Banner para usarlo en su tablero."
     }
   ],
 
@@ -343,11 +416,6 @@ window.DATA_EQUIPOS = {
 
   missing: [
     {
-      name: "Doctor Strange y Clea",
-      status: "Frente místico en suspenso",
-      note: "Tras partir hacia la Dimensión Oscura para detener una incursión, su paradero y posible negociación con Doom son una de las mayores incógnitas."
-    },
-    {
       name: "Spider-Man (Peter Parker)",
       status: "Tras Brand New Day (2026)",
       note: "Uno de los héroes centrales de Tierra-616; su cruce directo con la amenaza de Doom o su salto hacia Secret Wars es tema obligado en las apuestas."
@@ -358,9 +426,9 @@ window.DATA_EQUIPOS = {
       note: "Fuera de la lista oficial igual que ocurrió con Steve Rogers antes del tráiler; son los cameos arácnidos más esperados del multiverso."
     },
     {
-      name: "Capitana Marvel y Monica Rambeau",
-      status: "Frente cósmico / Objetivo de Doom",
-      note: "Monica quedó atrapada en la Mansión X en The Marvels mientras Carol intenta cruzar de vuelta; su reencuentro es clave para unir ambos mundos."
+      name: "Monica Rambeau",
+      status: "Atrapada en Tierra-10005",
+      note: "Quedó en la Mansión X tras The Marvels mientras Carol intentaba rescatarla; es el puente humano entre Tierra-616 y los X-Men."
     },
     {
       name: "Nick Fury",
@@ -429,6 +497,11 @@ window.DATA_EQUIPOS = {
       term: "Tierra-828",
       category: "Realidades",
       def: "Universo retrofuturista donde habitan Los Cuatro Fantásticos y Victor von Doom antes de cruzar hacia otras realidades."
+    },
+    {
+      term: "Tierra-10005",
+      category: "Realidades",
+      def: "Realidad clásica de los X-Men, Deadpool y Wolverine que entra en curso de colisión con Tierra-616 y Tierra-828."
     },
     {
       term: "Latveria",
@@ -722,6 +795,116 @@ window.DATA_EQUIPOS = {
       ],
       answer: 0,
       explain: "Scott Summers lidera la carga mutante con el clásico grito de los cómics y la serie animada."
+    },
+    {
+      id: "q26",
+      q: "¿Cuáles son las tres Tierras que entran en curso de colisión según la sinopsis oficial de Doomsday?",
+      options: [
+        "Tierra-616, Tierra-828 y Tierra-10005",
+        "Tierra-616, Tierra-838 y Tierra-199999",
+        "Tierra-1, Tierra-2 y Tierra-Prime"
+      ],
+      answer: 0,
+      explain: "El triángulo de colisión enfrenta a Tierra-616 (Vengadores), Tierra-828 (4 Fantásticos) y Tierra-10005 (X-Men)."
+    },
+    {
+      id: "q27",
+      q: "Según confirmó Kevin Feige, ¿quién es realmente el personaje que interpreta Robert Downey Jr.?",
+      options: [
+        "Victor von Doom, gobernante de Latveria en Tierra-828 (no una variante de Tony Stark)",
+        "Una inteligencia artificial creada por Ultrón",
+        "Un clon de Tony Stark fabricado por la AVT"
+      ],
+      answer: 0,
+      explain: "Es auténticamente Victor von Doom, aunque su parecido físico con Tony Stark golpea emocionalmente a los héroes."
+    },
+    {
+      id: "q28",
+      q: "¿Qué pérdida personal marca la psicología de Victor von Doom según los hermanos Russo?",
+      options: [
+        "La pérdida de su propio hijo",
+        "La destrucción de Asgard",
+        "El exilio en el Reino Cuántico"
+      ],
+      answer: 0,
+      explain: "Haber perdido a su hijo explica su fijación con Franklin Richards y los hijos de los Vengadores."
+    },
+    {
+      id: "q29",
+      q: "¿Quién acompañaba a Doctor Strange cuando fueron interceptados por el ataque verde de Doom?",
+      options: [
+        "Wong",
+        "Ned Leeds",
+        "Mordo"
+      ],
+      answer: 0,
+      explain: "Wong estaba investigando las anomalías multiversales junto a Strange en el Sanctum Sanctorum."
+    },
+    {
+      id: "q30",
+      q: "¿Quién fue el antagonista principal en Capitán América: Un Nuevo Mundo (2025) antes de ser encerrado en La Balsa?",
+      options: [
+        "Thaddeus 'Thunderbolt' Ross convertido en Red Hulk",
+        "El Barón Zemo",
+        "Taskmaster"
+      ],
+      answer: 0,
+      explain: "Sam Wilson logró contener a Red Hulk, dejando al gobierno sin control sobre los Vengadores."
+    },
+    {
+      id: "q31",
+      q: "¿Cómo se llama el reino submarino gobernado por Namor y defendido por Namora y Attuma?",
+      options: [
+        "Talokan",
+        "Atlantis",
+        "Kamar-Taj"
+      ],
+      answer: 0,
+      explain: "Talokan es la civilización submarina impulsada por vibranium que mantiene una tregua con Wakanda."
+    },
+    {
+      id: "q32",
+      q: "¿Qué película de diciembre de 2027 continúa directamente los eventos de Avengers: Doomsday?",
+      options: [
+        "Avengers: Secret Wars",
+        "Avengers: La Dinastía de Kang",
+        "Avengers: Eternidad"
+      ],
+      answer: 0,
+      explain: "Doomsday es la primera mitad del cierre de la Saga del Multiverso, que culmina en Avengers: Secret Wars."
+    },
+    {
+      id: "q33",
+      q: "¿Quién funciona como el eje emocional de los Nuevos Vengadores tras los sucesos de Thunderbolts*?",
+      options: [
+        "Yelena Belova",
+        "John Walker",
+        "El Líder"
+      ],
+      answer: 0,
+      explain: "Kevin Feige destacó a Yelena como el corazón táctico y humano del nuevo equipo."
+    },
+    {
+      id: "q34",
+      q: "¿Con quién combate Mística (Rebecca Romijn) en los avances de Avengers: Doomsday?",
+      options: [
+        "Con Yelena Belova",
+        "Con Sue Storm",
+        "Con Shuri"
+      ],
+      answer: 0,
+      explain: "Los avances muestran un duelo mano a mano entre Mística y Yelena Belova."
+    },
+    {
+      id: "q35",
+      q: "¿Quién entregó los Diez Anillos a Shang-Chi antes de morir frente al Morador en la Oscuridad?",
+      options: [
+        "Su padre, Xu Wenwu (El Mandarín)",
+        "El Anciano de Kamar-Taj",
+        "Katy Chen"
+      ],
+      answer: 0,
+      explain: "Wenwu cedió los anillos a su hijo en Ta Lo para salvarlo antes de caer."
     }
   ]
 };

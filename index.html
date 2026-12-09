@@ -54,7 +54,7 @@
     </div>
   </header>
 
-  <!-- Navegación principal (6 pestañas) -->
+  <!-- Navegación principal (5 pestañas narrativas) -->
   <nav class="main-nav" aria-label="Secciones principales">
     <div class="nav-inner">
       <button class="nav-tab active" data-tab="inicio">
@@ -63,11 +63,11 @@
       </button>
       <button class="nav-tab" data-tab="expedientes">
         <span class="tab-ico">📖</span>
-        <span>Expedientes UCM</span>
+        <span>La Historia</span>
       </button>
-      <button class="nav-tab" data-tab="equipos">
+      <button class="nav-tab" data-tab="personajes">
         <span class="tab-ico">🛡️</span>
-        <span>Equipos y Glosario</span>
+        <span>Personajes y Universo</span>
       </button>
       <button class="nav-tab" data-tab="trivia">
         <span class="tab-ico">🎯</span>
@@ -77,17 +77,13 @@
         <span class="tab-ico">🍿</span>
         <span>Sala 4</span>
       </button>
-      <button class="nav-tab" data-tab="caidos">
-        <span class="tab-ico">🕯️</span>
-        <span>Caídos y Villanos</span>
-      </button>
     </div>
   </nav>
 
   <!-- Contenido principal -->
   <main class="container">
 
-    <!-- ==================== PESTAÑA 1: INICIO / MISIÓN 19D ==================== -->
+    <!-- ==================== PESTAÑA 1: MISIÓN 19D ==================== -->
     <section id="tab-inicio" class="tab-panel active">
       <!-- Banner automático anti-spoilers (16 al 19 de diciembre) -->
       <div id="spoiler-shield-banner" class="spoiler-banner hidden">
@@ -176,33 +172,33 @@
       <div class="quick-grid">
         <button class="quick-card" data-goto="expedientes">
           <span class="qc-icon">📖</span>
-          <h4>Expedientes y Loki</h4>
-          <p>Resúmenes T1 y T2, línea del UCM, escenas post-créditos y patrones en Modo Lectura.</p>
+          <h4>1. La Historia (Loki → Doom)</h4>
+          <p>Desde el trono de Yggdrasil hasta el choque de los 3 universos y videos clave en Modo Lectura.</p>
         </button>
-        <button class="quick-card" data-goto="equipos">
+        <button class="quick-card" data-goto="personajes">
           <span class="qc-icon">🛡️</span>
-          <h4>7 Equipos + Glosario</h4>
-          <p>Todos los personajes confirmados, tensiones, ausentes y diccionario anti-spoilers.</p>
+          <h4>2. Personajes y Universo</h4>
+          <p>Los 7 equipos activos, grandes ausentes, héroes caídos, villanos derrotados y glosario.</p>
         </button>
         <button class="quick-card" data-goto="trivia">
           <span class="qc-icon">🎯</span>
-          <h4>Prueba de Variante</h4>
-          <p>Trivia aleatoria del multiverso con marcador sincronizado Andrés vs. Marty.</p>
+          <h4>3. Prueba de Variante</h4>
+          <p>35 preguntas del multiverso sin repetición con marcador sincronizado Andrés vs. Marty.</p>
         </button>
         <button class="quick-card" data-goto="sala4">
           <span class="qc-icon">🍿</span>
-          <h4>Sala 4 (Compartido)</h4>
-          <p>Checklist paralelo, teorías en vivo, predicciones secretas y Cápsula Post-Cine.</p>
+          <h4>4. Sala 4 (Compartido)</h4>
+          <p>Checklist paralelo, teorías en vivo, apuestas secretas y Cápsula Post-Cine.</p>
         </button>
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 2: EXPEDIENTES UCM ==================== -->
+    <!-- ==================== PESTAÑA 2: LA HISTORIA ==================== -->
     <section id="tab-expedientes" class="tab-panel">
       <div class="section-header">
         <div>
-          <h2>Expedientes del Multiverso</h2>
-          <p>Guía completa rumbo a <em>Avengers: Doomsday</em>. Activa el Modo Lectura para leer como en EPUB.</p>
+          <h2>La Historia rumbo a Doomsday</h2>
+          <p>Sigue el hilo cronológico desde <em>Loki</em> hasta la incursión final. Activa el Modo Lectura para leer tipo EPUB.</p>
         </div>
         <div class="reader-toolbar">
           <button id="reading-mode-btn" class="btn-secondary">📖 Modo Lectura (EPUB)</button>
@@ -216,57 +212,78 @@
 
       <!-- Filtros de expedientes -->
       <div id="expediente-pills" class="pill-bar">
-        <button class="pill active" data-exp="loki1">Loki T1</button>
-        <button class="pill" data-exp="loki2">Loki T2</button>
-        <button class="pill" data-exp="ucm">Línea UCM</button>
-        <button class="pill" data-exp="postcreditos">Post-Créditos</button>
-        <button class="pill" data-exp="trailers">Tráilers</button>
-        <button class="pill" data-exp="patrones">Patrones y Claves</button>
+        <button class="pill active" data-exp="loki">1. Loki (T1 y T2)</button>
+        <button class="pill" data-exp="ucm">2. Línea UCM</button>
+        <button class="pill" data-exp="doom_lore">3. Doom y 3 Universos</button>
+        <button class="pill" data-exp="postcreditos">4. Post-Créditos</button>
+        <button class="pill" data-exp="trailers">5. Tráilers</button>
+        <button class="pill" data-exp="patrones">6. Patrones y Claves</button>
       </div>
 
       <!-- Contenedor donde se renderiza el expediente seleccionado -->
-      <div id="expediente-content" class="expediente-reader">
-        <!-- Se llena desde data-expedientes.js y app.js -->
-      </div>
+      <div id="expediente-content" class="expediente-reader"></div>
     </section>
 
-    <!-- ==================== PESTAÑA 3: EQUIPOS Y GLOSARIO ==================== -->
-    <section id="tab-equipos" class="tab-panel">
+    <!-- ==================== PESTAÑA 3: PERSONAJES Y UNIVERSO ==================== -->
+    <section id="tab-personajes" class="tab-panel">
       <div class="section-header">
         <div>
-          <h2>Equipos, Tensiones y Glosario</h2>
-          <p>Explora las 7 facciones confirmadas, los 5 choques clave, los grandes ausentes y el glosario de bolsillo.</p>
+          <h2>Personajes, Facciones y Archivo Histórico</h2>
+          <p>Todo el tablero multiversal reunido: equipos en combate, ausentes, caídos, villanos derrotados y glosario.</p>
         </div>
       </div>
 
-      <!-- Sub-navegación interna -->
+      <!-- Sub-navegación interna unificada -->
       <div class="subtab-bar">
         <button class="subtab active" data-sub="facciones">🛡️ Los 7 Equipos</button>
-        <button class="subtab" data-sub="tensiones">⚔️ Tensiones y Ausentes</button>
-        <button class="subtab" data-sub="glosario">📚 Glosario Anti-Spoilers</button>
+        <button class="subtab" data-sub="ausentes">👻 Grandes Ausentes</button>
+        <button class="subtab" data-sub="caidos">🕯️ Caídos y Villanos</button>
+        <button class="subtab" data-sub="tensiones">⚔️ Tensiones y Glosario</button>
       </div>
 
-      <!-- Subvista: Facciones -->
+      <!-- Subvista 3A: Los 7 Equipos -->
       <div id="sub-facciones" class="sub-panel active">
-        <div id="faction-filters" class="pill-bar">
-          <!-- Botones de filtro por equipo generados dinámicamente -->
-        </div>
-        <div id="characters-grid" class="cards-grid">
-          <!-- Fichas de personajes generadas dinámicamente -->
-        </div>
+        <div id="faction-filters" class="pill-bar"></div>
+        <div id="characters-grid" class="cards-grid"></div>
       </div>
 
-      <!-- Subvista: Tensiones y Ausentes -->
+      <!-- Subvista 3B: Grandes Ausentes -->
+      <div id="sub-ausentes" class="sub-panel">
+        <h3 class="sub-heading">👻 Incógnitas y reservas rumbo a Secret Wars</h3>
+        <div id="missing-list" class="cards-grid"></div>
+      </div>
+
+      <!-- Subvista 3C: Caídos y Villanos Derrotados -->
+      <div id="sub-caidos" class="sub-panel">
+        <div class="caidos-toolbar">
+          <div id="caidos-pills" class="pill-bar" style="margin-bottom: 0;">
+            <button class="pill active" data-caido="todos">Todos los registros</button>
+            <button class="pill" data-caido="heroe">🕯️ Caídos</button>
+            <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
+            <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
+          </div>
+          <div class="caidos-search-box">
+            <input
+              type="search"
+              id="caidos-search"
+              class="input-field"
+              style="margin-bottom: 0;"
+              placeholder="Buscar personaje, película o causa..."
+              aria-label="Buscar en Caídos y Villanos"
+            />
+          </div>
+        </div>
+
+        <div id="caidos-stats" class="caidos-stats-bar"></div>
+        <div id="caidos-grid" class="caidos-grid"></div>
+      </div>
+
+      <!-- Subvista 3D: Tensiones y Glosario -->
       <div id="sub-tensiones" class="sub-panel">
         <h3 class="sub-heading">⚔️ Los 5 choques que hay que mirar en el cine</h3>
         <div id="tensions-list" class="stack-list"></div>
 
-        <h3 class="sub-heading" style="margin-top: 2rem;">👻 Mapa de los grandes ausentes</h3>
-        <div id="missing-list" class="cards-grid"></div>
-      </div>
-
-      <!-- Subvista: Glosario -->
-      <div id="sub-glosario" class="sub-panel">
+        <h3 class="sub-heading" style="margin-top: 2rem;">📚 Glosario Anti-Spoilers</h3>
         <div class="search-box">
           <input type="search" id="glossary-search" placeholder="Buscar concepto (ej. Incursión, Odinforce, Talokan, Battleworld)..." autocomplete="off" />
         </div>
@@ -279,7 +296,7 @@
       <div class="section-header">
         <div>
           <h2>Prueba de Variante · AVT</h2>
-          <p>5 preguntas aleatorias del multiverso por ronda. Inicia sesión para guardar tu récord en el marcador compartido.</p>
+          <p>35 preguntas del multiverso sin repetición de puntos. Inicia sesión para guardar tu récord en el marcador compartido.</p>
         </div>
       </div>
 
@@ -306,14 +323,14 @@
       <div id="trivia-stage" class="card-surface">
         <div id="trivia-start-view" class="trivia-center">
           <h3>¿Listos para calibrar la línea temporal?</h3>
-          <p>Cada partida selecciona 5 preguntas al azar entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
+          <p>Cada partida selecciona 5 preguntas priorizando las que aún no dominas entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
           <button id="start-trivia-btn" class="btn-primary">Iniciar Prueba de Variante</button>
         </div>
 
         <div id="trivia-question-view" class="hidden">
           <div class="trivia-meta">
             <span id="trivia-progress">Pregunta 1 de 5</span>
-            <span id="trivia-round-score">Aciertos: 0</span>
+            <span id="trivia-round-score">Puntos nuevos: +0</span>
           </div>
           <h3 id="trivia-question-text" class="trivia-q"></h3>
           <div id="trivia-options" class="trivia-options"></div>
@@ -324,7 +341,7 @@
         <div id="trivia-result-view" class="trivia-center hidden">
           <h3 id="trivia-result-title">¡Prueba completada!</h3>
           <p id="trivia-result-summary"></p>
-          <button id="restart-trivia-btn" class="btn-primary">Jugar otra ronda aleatoria</button>
+          <button id="restart-trivia-btn" class="btn-primary">Jugar otra ronda</button>
         </div>
       </div>
     </section>
@@ -423,35 +440,6 @@
           <div id="capsule-display" class="capsule-display"></div>
         </div>
       </div>
-    </section>
-
-    <!-- ================= PESTAÑA 6: CAÍDOS Y VILLANOS DERROTADOS ================= -->
-    <section id="tab-caidos" class="tab-panel">
-      <div class="section-header">
-        <div>
-          <h2>Archivo Histórico: Caídos y Villanos Derrotados</h2>
-          <p>Registro oficial de bajas, sacrificios del UCM y amenazas neutralizadas antes de la incursión de Doom.</p>
-        </div>
-        <div class="caidos-search-box">
-          <input
-            type="search"
-            id="caidos-search"
-            class="input-field"
-            placeholder="Buscar personaje, película o causa..."
-            aria-label="Buscar en Caídos y Villanos"
-          />
-        </div>
-      </div>
-
-      <div id="caidos-pills" class="pill-bar">
-        <button class="pill active" data-caido="todos">Todos los registros</button>
-        <button class="pill" data-caido="heroe">🕯️ Héroes Caídos</button>
-        <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
-        <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
-      </div>
-
-      <div id="caidos-stats" class="caidos-stats-bar"></div>
-      <div id="caidos-grid" class="caidos-grid"></div>
     </section>
   </main>
 

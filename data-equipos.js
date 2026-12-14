@@ -1,6 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GUARDIANES, IAs, GLOSARIO Y TRIVIA (40 PREGUNTAS)
-   Etapa 3: Fichas individuales sin duplicados + Estado oficial rumbo a Doomsday / Secret Wars
+   EXPEDIENTE DOOMSDAY · AVT — EQUIPOS, GUARDIANES, IAs, GLOSARIO Y TRIVIA (60 PREGUNTAS)
+   Archivo 5 de 5: Incluye Ironheart, X-23, Silver Surfer, Valentina + 60 preguntas (q01-q60)
    ========================================================= */
 
 window.DATA_EQUIPOS = {
@@ -129,6 +129,15 @@ window.DATA_EQUIPOS = {
       lastSeen: "Thunderbolts* (2025)",
       role: "Posee el poder solar de un millón de soles, pero lucha por mantener encerrado al Vacío para que Doom no lo manipule."
     },
+    {
+      name: "Valentina Allegra de Fontaine",
+      imgFile: "valentina.jpg",
+      faction: "nuevos_vengadores",
+      factionLabel: "Nuevos Vengadores* · Directora CIA",
+      universe: "Tierra-616",
+      lastSeen: "Thunderbolts* (2025)",
+      role: "Manipuló al escuadrón durante el proyecto Sentry y los presentó públicamente como los 'Nuevos Vengadores', provocando la fractura con Sam Wilson."
+    },
 
     // ==================== 3. LOS CUATRO FANTÁSTICOS (TIERRA-828) ====================
     {
@@ -184,6 +193,15 @@ window.DATA_EQUIPOS = {
       universe: "Tierra-828",
       lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
       role: "Asistente robótico del Edificio Baxter y protector doméstico de Franklin Richards en Tierra-828; apoya las operaciones de la Primera Familia."
+    },
+    {
+      name: "Silver Surfer (Shalla-Bal)",
+      imgFile: "silver-surfer.jpg",
+      faction: "cuatro_fantasticos",
+      factionLabel: "Cosmos 828 · Puente temático",
+      universe: "Tierra-828",
+      lastSeen: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
+      role: "Heraldo de Galactus que anunció su llegada a Tierra-828; su invasión obligó a revelar el poder cósmico de Franklin Richards ante Victor von Doom."
     },
 
     // ==================== 4. X-MEN Y MUTANTES (TIERRA-10005) ====================
@@ -267,6 +285,15 @@ window.DATA_EQUIPOS = {
       universe: "Tierra-10005",
       lastSeen: "Deadpool & Wolverine (2024)",
       role: "Variante veterana que estabilizó Tierra-10005 junto a Deadpool; las pistas promocionales lo sitúan como refuerzo clave en Doomsday y Secret Wars."
+    },
+    {
+      name: "X-23 (Laura)",
+      imgFile: "x-23.jpg",
+      faction: "xmen",
+      factionLabel: "X-Men · Rumor / Secret Wars",
+      universe: "Tierra-10005",
+      lastSeen: "Deadpool & Wolverine (2024)",
+      role: "Rescatada de El Vacío y acogida en Tierra-10005 junto a Logan y Deadpool; forma parte de la nueva generación mutante rumbo a Secret Wars."
     },
 
     // ==================== 5. WAKANDA Y TALOKAN ====================
@@ -379,6 +406,15 @@ window.DATA_EQUIPOS = {
       universe: "AVT",
       lastSeen: "Loki Temporada 2 (2023)",
       role: "Ingeniero jefe de la AVT que diseñó los sistemas de navegación temporal y reinició a Miss Minutes; clave para cruzar entre Tierras."
+    },
+    {
+      name: "Riri Williams (Ironheart)",
+      imgFile: "ironheart.jpg",
+      faction: "avt_aliados",
+      factionLabel: "Puente Ciencia/Magia · Secret Wars",
+      universe: "Tierra-616",
+      lastSeen: "Ironheart (2025)",
+      role: "Genio tecnológica heredera del ingenio de Stark que enfrentó las artes oscuras de The Hood; puente temático entre armaduras y magia rumbo a Secret Wars."
     },
     {
       name: "Billy Maximoff (Wiccan)",
@@ -832,6 +868,16 @@ window.DATA_EQUIPOS = {
       def: "Figura central cuya existencia estabiliza una línea temporal; su pérdida acelera el deterioro de ese universo."
     },
     {
+      term: "Tiamut / Adamantium",
+      category: "Geopolítica UCM",
+      def: "Restos petrificados del Celestial que emergió en el océano en Eternals (2021); fuente del metal adamantium disputado en Capitán América: Un Nuevo Mundo."
+    },
+    {
+      term: "Magia del Caos / Darkhold",
+      category: "Artes Místicas",
+      def: "Poder primordial de la Bruja Escarlata capaz de alterar la realidad; aunque Wanda destruyó el Darkhold, su magia sigue siendo codiciada por Doom."
+    },
+    {
       term: "Battleworld / Secret Wars",
       category: "Horizonte 2027",
       def: "El escenario de fragmentos de realidades fusionadas que conecta directamente a Doomsday con la siguiente película de los Vengadores."
@@ -839,6 +885,7 @@ window.DATA_EQUIPOS = {
   ],
 
   trivia: [
+    // ==================== PREGUNTAS ORIGINALES (q01 - q40) ====================
     {
       id: "q01",
       q: "¿Qué era realmente el Telar del Tiempo en la Temporada 2 de Loki?",
@@ -1278,6 +1325,228 @@ window.DATA_EQUIPOS = {
       ],
       answer: 0,
       explain: "En 2012, La Ancestral mostró la línea dorada del tiempo y advirtió sobre el caos de alterar las realidades."
+    },
+
+    // ==================== 20 PREGUNTAS NUEVAS (q41 - q60) ====================
+    {
+      id: "q41",
+      q: "¿Qué serie de 2025 muestra el choque entre la ingeniería de armaduras y las artes oscuras (The Hood)?",
+      options: [
+        "Ironheart (Riri Williams)",
+        "Secret Invasion",
+        "She-Hulk"
+      ],
+      answer: 0,
+      explain: "Riri Williams enfrenta la magia oscura de The Hood con tecnología Stark, anticipando la fusión ciencia + hechicería de Doom."
+    },
+    {
+      id: "q42",
+      q: "¿De qué Celestial petrificado en el océano se extrae el adamantium en Capitán América: Un Nuevo Mundo?",
+      options: [
+        "Tiamut",
+        "Arishem",
+        "Ego"
+      ],
+      answer: 0,
+      explain: "El nacimiento fallido de Tiamut en Eternals dejó una masa gigante de adamantium en Tierra-616."
+    },
+    {
+      id: "q43",
+      q: "¿Quién bautizó públicamente al equipo de Thunderbolts* como 'Los Nuevos Vengadores'?",
+      options: [
+        "Valentina Allegra de Fontaine",
+        "Sam Wilson",
+        "Nick Fury"
+      ],
+      answer: 0,
+      explain: "La directora de la CIA presentó al escuadrón como Nuevos Vengadores tras contener la crisis del Vacío."
+    },
+    {
+      id: "q44",
+      q: "¿En qué universo terminó viviendo X-23 (Laura) al final de Deadpool & Wolverine?",
+      options: [
+        "En Tierra-10005 junto a Deadpool y Wolverine",
+        "En Tierra-828 junto a Los Cuatro Fantásticos",
+        "En Kamar-Taj junto a Wong"
+      ],
+      answer: 0,
+      explain: "Laura cruzó desde El Vacío hacia Tierra-10005, integrándose al núcleo mutante de Wade y Logan."
+    },
+    {
+      id: "q45",
+      q: "¿Cómo se llama la heraldo de Galactus que anunció su llegada a Tierra-828 en Los Cuatro Fantásticos: Primeros Pasos?",
+      options: [
+        "Silver Surfer (Shalla-Bal)",
+        "Capitana Marvel (Carol Danvers)",
+        "Clea"
+      ],
+      answer: 0,
+      explain: "Shalla-Bal actuó como heraldo de Galactus en Tierra-828 antes de que la Primera Familia defendiera a Franklin."
+    },
+    {
+      id: "q46",
+      q: "¿Cómo se llama el robot asistente de la Primera Familia en el Edificio Baxter de Tierra-828?",
+      options: [
+        "H.E.R.B.I.E.",
+        "J.A.R.V.I.S.",
+        "F.R.I.D.A.Y."
+      ],
+      answer: 0,
+      explain: "H.E.R.B.I.E. asiste a Reed, Sue, Johnny y Ben en Tierra-828 y ayuda a cuidar a Franklin Richards."
+    },
+    {
+      id: "q47",
+      q: "¿Qué sistema de defensa satelital y drones legó Tony Stark a Peter Parker en Spider-Man: Far From Home?",
+      options: [
+        "E.D.I.T.H.",
+        "Karen",
+        "Miss Minutes"
+      ],
+      answer: 0,
+      explain: "E.D.I.T.H. ('Even Dead, I'm The Hero') fue confiscada luego por Control de Daños tras los sucesos de Londres."
+    },
+    {
+      id: "q48",
+      q: "¿Cómo se llama la inteligencia artificial integrada en el traje Stark que usó Peter Parker en Homecoming?",
+      options: [
+        "Karen",
+        "F.R.I.D.A.Y.",
+        "J.A.R.V.I.S."
+      ],
+      answer: 0,
+      explain: "Peter bautizó como Karen a la IA de asistencia de su traje tecnológico creado por Tony Stark."
+    },
+    {
+      id: "q49",
+      q: "¿Qué ingeniero de la AVT diseñó el manual técnico de la agencia y reinició a Miss Minutes en Loki T2?",
+      options: [
+        "Ouroboros (O.B.)",
+        "Mobius M. Mobius",
+        "Casey"
+      ],
+      answer: 0,
+      explain: "Ouroboros (interpretado por Ke Huy Quan) es el cerebro técnico de la AVT."
+    },
+    {
+      id: "q50",
+      q: "¿Qué arma heredó Kraglin Obfonteri de Yondu Udonta en Guardianes de la Galaxia?",
+      options: [
+        "La flecha Yaka controlada por silbidos",
+        "El martillo Stormbreaker",
+        "Los brazaletes cuánticos"
+      ],
+      answer: 0,
+      explain: "Tras el sacrificio de Yondu, Kraglin dominó la flecha Yaka y se unió a los Guardianes de Rocket."
+    },
+    {
+      id: "q51",
+      q: "¿Qué perro espacial con poderes telepáticos y telequinéticos forma parte de los nuevos Guardianes de Rocket?",
+      options: [
+        "Cosmo",
+        "Blurp",
+        "Lockjaw"
+      ],
+      answer: 0,
+      explain: "Cosmo protege Knowhere y combate junto a Rocket, Groot, Kraglin, Adam Warlock y Phyla."
+    },
+    {
+      id: "q52",
+      q: "¿Qué guerrero cósmico soberano fue rescatado por Rocket y se unió a los Guardianes junto a su mascota Blurp?",
+      options: [
+        "Adam Warlock",
+        "Ronan el Acusador",
+        "Ego"
+      ],
+      answer: 0,
+      explain: "Adam Warlock pasó de enemigo a miembro activo de la nueva formación de los Guardianes de la Galaxia."
+    },
+    {
+      id: "q53",
+      q: "¿En qué prisión de máxima seguridad quedó recluido Samuel Sterns (El Líder) tras Capitán América: Un Nuevo Mundo?",
+      options: [
+        "La Balsa (The Raft)",
+        "El Vacío",
+        "Kyln"
+      ],
+      answer: 0,
+      explain: "Desde La Balsa, El Líder advirtió a Sam Wilson sobre la colisión entre mundos."
+    },
+    {
+      id: "q54",
+      q: "¿Qué grupo de héroes de Tierra-838 fue eliminado por Wanda Maximoff en Multiverse of Madness?",
+      options: [
+        "Los Illuminati",
+        "Los Eternos",
+        "Los Devastadores"
+      ],
+      answer: 0,
+      explain: "Wanda ejecutó a los Illuminati de Tierra-838 dejando ese universo sin sus principales defensores."
+    },
+    {
+      id: "q55",
+      q: "¿Quién acompañó a Billy Maximoff como guía espectral en el Sendero de las Brujas en Agatha All Along?",
+      options: [
+        "Agatha Harkness",
+        "Clea",
+        "Sylvie"
+      ],
+      answer: 0,
+      explain: "Agatha Harkness guió a Billy (Wiccan) hasta lograr la reencarnación de su hermano Tommy (Speed)."
+    },
+    {
+      id: "q56",
+      q: "¿Qué mutante teletransportador interpretado por Alan Cumming regresa en el equipo X-Men de Doomsday?",
+      options: [
+        "Rondador Nocturno (Nightcrawler)",
+        "Gambito",
+        "Bestia"
+      ],
+      answer: 0,
+      explain: "Alan Cumming vuelve como Rondador Nocturno junto a Patrick Stewart, Ian McKellen, James Marsden y Rebecca Romijn."
+    },
+    {
+      id: "q57",
+      q: "¿Qué integrante de Wakanda ejerce como líder de la tribu Jabari y mano derecha de Shuri?",
+      options: [
+        "M'Baku",
+        "Erik Killmonger",
+        "Namor"
+      ],
+      answer: 0,
+      explain: "M'Baku respalda militarmente a Shuri en la defensa de Wakanda."
+    },
+    {
+      id: "q58",
+      q: "¿Qué ejército de androides duplicados utiliza Doctor Doom para atacar múltiples puntos a la vez?",
+      options: [
+        "Doombots",
+        "Centinelas",
+        "Ultron-Bots"
+      ],
+      answer: 0,
+      explain: "Los Doombots replican la apariencia y armadura de Victor von Doom para ejecutar asaltos simultáneos."
+    },
+    {
+      id: "q59",
+      q: "¿Qué círculo místico acompaña a Victor von Doom en Latveria y en los avances de Doomsday?",
+      options: [
+        "Las Brujas Latverianas",
+        "Las Dora Milaje",
+        "Las Valquirias"
+      ],
+      answer: 0,
+      explain: "Las Brujas Latverianas canalizan hechicería oscura junto a Doctor Doom."
+    },
+    {
+      id: "q60",
+      q: "¿Qué escenario de fragmentos de universos fusionados conecta el desenlace de Doomsday con Secret Wars?",
+      options: [
+        "Battleworld",
+        "Knowhere",
+        "Xandar"
+      ],
+      answer: 0,
+      explain: "Tras el colapso de las realidades en incursiones, los restos de los mundos convergen en Battleworld."
     }
   ]
 };

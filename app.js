@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   Etapa 2 Completa: Confirmación salida, Trivia blindada + reinicio, 6 Easter Eggs y Caídos ampliados
+   Archivo 3 de 5: Selectores desplegables (<select>), Buscador Universal y El Líder
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -57,14 +57,13 @@ const AMBIENTES = [
   { id: "theme-multiverso", label: "Ambiente Multiverso (Yggdrasil)" }
 ];
 
-const EXPEDIENTE_ORDER = ["loki", "ucm", "doom_lore", "postcreditos", "trailers", "patrones"];
+const EXPEDIENTE_ORDER = ["ucm", "doom_lore", "postcreditos", "trailers", "patrones"];
 const EXPEDIENTE_NAMES = {
-  loki: "1. Loki (T1 y T2)",
-  ucm: "2. Línea UCM",
-  doom_lore: "3. Doom y 3 Universos",
-  postcreditos: "4. Post-Créditos",
-  trailers: "5. Tráilers",
-  patrones: "6. Patrones y Claves"
+  ucm: "1. Línea UCM (2019–2026)",
+  doom_lore: "2. Dossier Oficial: Doom y 3 Universos",
+  postcreditos: "3. Escenas Post-Créditos Clave",
+  trailers: "4. Radiografía de Tráilers",
+  patrones: "5. Patrones Ocultos y Claves"
 };
 
 const CHECKLIST_ITEMS = [
@@ -96,8 +95,10 @@ const state = {
   user: null,
   agent: null,
   activeTab: "inicio",
-  activeExpediente: "loki",
-  activeFaction: "todos",
+  activeExpediente: "ucm",
+  activePersonajesView: "todos",
+  activeCaidosCat: "todos",
+  universalSearch: "",
   readingMode: false,
   paperLight: false,
   fontSizeRem: 1.08,
@@ -266,15 +267,6 @@ function initNavigation() {
     card.addEventListener("click", () => switchTab(card.dataset.goto));
   });
 
-  $$("#tab-personajes .subtab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      $$("#tab-personajes .subtab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      $$("#tab-personajes .sub-panel").forEach((p) => p.classList.remove("active"));
-      $(`#sub-${btn.dataset.sub}`).classList.add("active");
-    });
-  });
-
   $$("#tab-sala4 .subtab").forEach((btn) => {
     btn.addEventListener("click", () => {
       $$("#tab-sala4 .subtab").forEach((b) => b.classList.remove("active"));
@@ -378,22 +370,25 @@ function initEasterEggs() {
   });
 }
 
-// ==================== LA HISTORIA (EXPEDIENTES, VIDEOS Y MODO LECTURA) ====================
+// ==================== LA HISTORIA (DESPLEGABLE, ETAPAS, VIDEOS Y MODO LECTURA) ====================
 function setActiveExpediente(expKey) {
-  state.activeExpediente = expKey;
-  $$("#expediente-pills .pill").forEach((p) => {
-    p.classList.toggle("active", p.dataset.exp === expKey);
-  });
+  const safeKey = window.DATA_EXPEDIENTES?.[expKey] ? expKey : EXPEDIENTE_ORDER[0];
+  state.activeExpediente = safeKey;
+  const selectEl = $("#expediente-select");
+  if (selectEl) {
+    selectEl.value = safeKey;
+  }
   renderExpediente();
 }
 
 function renderExpediente() {
-  const data = window.DATA_EXPEDIENTES?.[state.activeExpediente];
+  const data = window.DATA_EXPEDIENTES?.[state.activeExpediente] || window.DATA_EXPEDIENTES?.[EXPEDIENTE_ORDER[0]];
   const container = $("#expediente-content");
   if (!data || !container) return;
 
   const blocksHtml = data.blocks
     .map((b) => {
+      const stageHtml = b.stage ? `<div class="exp-stage-divider">${b.stage}</div>` : "";
       let videoButtonsHtml = "";
       if (b.videoUrl || b.extraVideoUrl) {
         const primaryTitle = (b.videoTitle || b.heading).replace(/"/g, "&quot;");
@@ -424,6 +419,7 @@ function renderExpediente() {
       }
 
       return `
+        ${stageHtml}
         <article class="exp-block">
           <h4>${b.heading}</h4>
           ${b.paragraphs.map((p) => `<p>${p}</p>`).join("")}
@@ -457,10 +453,9 @@ function renderExpediente() {
 }
 
 function initExpedientes() {
-  $("#expediente-pills")?.addEventListener("click", (e) => {
-    const pill = e.target.closest(".pill[data-exp]");
-    if (!pill) return;
-    setActiveExpediente(pill.dataset.exp);
+  const selectEl = $("#expediente-select");
+  selectEl?.addEventListener("change", (e) => {
+    setActiveExpediente(e.target.value);
   });
 
   $("#expediente-content")?.addEventListener("click", (e) => {
@@ -508,76 +503,543 @@ function initExpedientes() {
     document.body.classList.toggle("paper-light", state.paperLight);
   });
 
-  renderExpediente();
+  setActiveExpediente("ucm");
 }
 
-// ==================== PERSONAJES, TENSIONES, AUSENTES Y GLOSARIO ====================
-function renderFactionFilters() {
-  const eq = window.DATA_EQUIPOS;
-  const bar = $("#faction-filters");
-  if (!eq || !bar) return;
+// ==================== CAÍDOS Y VILLANOS (CON SAMUEL STERNS / EL LÍDER) ====================
+const REGISTRO_CAIDOS = [
+  // HÉROES Y ALIADOS CAÍDOS
+  {
+    nombre: "Tony Stark",
+    alias: "Iron Man · Tierra-616",
+    img: "assets/tony-stark.jpg",
+    initials: "TS",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Chasquido con las Gemas del Infinito para eliminar a Thanos y su ejército.",
+    legado: "Sacrificio supremo que salvó al universo; ahora Doctor Doom comparte su rostro en otra realidad."
+  },
+  {
+    nombre: "Natasha Romanoff",
+    alias: "Black Widow · Tierra-616",
+    img: "assets/natasha-romanoff.jpg",
+    initials: "NR",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Sacrificio voluntario en Vormir para obtener la Gema del Alma.",
+    legado: "Permitió revertir el Blip; su hermana Yelena Belova continúa su legado en los Nuevos Vengadores*."
+  },
+  {
+    nombre: "Vision",
+    alias: "Sintezoide · Tierra-616",
+    img: "assets/vision.jpg",
+    initials: "VS",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Avengers: Infinity War (2018)",
+    causa: "Destruido por Wanda Maximoff y reconstruido por Thanos para arrancarle la Gema de la Mente.",
+    legado: "Su conciencia fue restaurada en White Vision, cuyo arco continúa en VisionQuest (2026)."
+  },
+  {
+    nombre: "Loki Laufeyson",
+    alias: "Príncipe de Asgard · Tierra-616",
+    img: "assets/loki.jpg",
+    initials: "LK",
+    categoria: "heroe",
+    categoriaLabel: "Villano redimido",
+    evento: "Avengers: Infinity War (2018)",
+    causa: "Estrangulado por Thanos tras intentar proteger a Thor y al Teseracto.",
+    legado: "Su variante de 2012 terminó convirtiéndose en el Dios de las Historias que sostiene el Multiverso."
+  },
+  {
+    nombre: "Wanda Maximoff",
+    alias: "Scarlet Witch · Tierra-616",
+    img: "assets/wanda-maximoff.jpg",
+    initials: "WM",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Doctor Strange in the Multiverse of Madness (2022)",
+    causa: "Derrumbó el Monte Wundagore sobre sí misma para destruir el Darkhold en todas las realidades.",
+    legado: "El ser más poderoso del nexo; las pistas de VisionQuest la vinculan con la órbita de Doom."
+  },
+  {
+    nombre: "T'Challa",
+    alias: "Black Panther · Tierra-616",
+    img: "assets/tchalla.jpg",
+    initials: "TC",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Black Panther: Wakanda Forever (2022)",
+    causa: "Falleció a causa de una enfermedad silenciosa en Wakanda.",
+    legado: "Shuri asumió el manto de Black Panther para proteger Wakanda de amenazas globales."
+  },
+  {
+    nombre: "La Ancestral (Hechicera Suprema)",
+    alias: "Maestra de las Artes Místicas · Kamar-Taj",
+    img: "assets/la-ancestral.jpg",
+    initials: "LA",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Doctor Strange (2016) / Avengers: Endgame (2019)",
+    causa: "Cayó en Nueva York defendiendo el Sanctum contra Kaecilius y Dormammu; en 2012 cedió la Gema del Tiempo a Bruce Banner.",
+    legado: "Fue quien explicó la regla fundamental del multiverso: retirar una piedra o alterar el flujo crea ramas oscuras e incursiones."
+  },
+  {
+    nombre: "Yondu Udonta",
+    alias: "Líder de los Devastadores · Guardianes de la Galaxia",
+    img: "assets/yondu.jpg",
+    initials: "YU",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Guardians of the Galaxy Vol. 2 (2017)",
+    causa: "Se sacrificó en el espacio exterior entregando su traje espacial a Peter Quill tras destruir a Ego.",
+    legado: "Padre adoptivo de Star-Lord; heredó su flecha Yaka a Kraglin y dejó unido al núcleo de los Guardianes."
+  },
+  {
+    nombre: "Tía May Parker",
+    alias: "Maybelle Parker · Tierra-616",
+    img: "assets/tia-may.jpg",
+    initials: "MP",
+    categoria: "heroe",
+    categoriaLabel: "Aliada Caída",
+    evento: "Spider-Man: No Way Home (2021)",
+    causa: "Herida mortalmente por el Duende Verde durante la crisis multiversal.",
+    legado: "Dejó a Peter Parker la lección definitiva: «Un gran poder conlleva una gran responsabilidad»."
+  },
 
-  bar.innerHTML = eq.factions
-    .map(
-      (f) =>
-        `<button class="pill ${f.id === state.activeFaction ? "active" : ""}" data-faction="${f.id}">${f.label}</button>`
-    )
-    .join("");
+  // VILLANOS DERROTADOS
+  {
+    nombre: "Thanos",
+    alias: "El Titán Loco · Tierra-616 y 2014 (The Avengers)",
+    img: "assets/thanos.jpg",
+    initials: "TH",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Avengers: Endgame (2019)",
+    causa: "Decapitado por Thor en el Jardín (2018) y desintegrado por Iron Man en la Batalla de la Tierra.",
+    legado: "Su chasquido dejó cicatrices irreversibles en la estabilidad del universo."
+  },
+  {
+    nombre: "Ultrón",
+    alias: "IA Rebelde · Tierra-616 (The Avengers)",
+    img: "assets/ultron.jpg",
+    initials: "UL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Avengers: Age of Ultron (2015)",
+    causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
+    legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
+  },
+  {
+    nombre: "Samuel Sterns (El Líder)",
+    alias: "Genio Gamma · Prisión La Balsa (Tierra-616)",
+    img: "assets/el-lider.jpg",
+    initials: "EL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado / En La Balsa",
+    evento: "Capitán América: Un Nuevo Mundo (2025)",
+    causa: "Capturado tras manipular la radiación gamma del presidente Thaddeus Ross (Red Hulk) y recluido en la prisión de máxima seguridad La Balsa.",
+    legado: "Advirtió directamente a Sam Wilson que sus modelos matemáticos predicen una inminente colisión de Tierra-616 con otros universos."
+  },
+  {
+    nombre: "Red Hulk (Thaddeus Ross)",
+    alias: "Presidente de EE. UU. · Tierra-616",
+    img: "assets/red-hulk.jpg",
+    initials: "RH",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Capitán América: Un Nuevo Mundo (2025)",
+    causa: "Contenido por Sam Wilson en Washington D.C. tras perder el control por la radiación gamma manipulada por El Líder, quedando recluido en La Balsa.",
+    legado: "Su caída dejó al gobierno sin control sobre los Vengadores, impulsando a Sam a reconstruir el equipo de forma independiente."
+  },
+  {
+    nombre: "Arnim Zola (Algoritmo / IA)",
+    alias: "Conciencia Digital de Hydra · Tierra-616",
+    img: "assets/zola.jpg",
+    initials: "AZ",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Capitán América y el Soldado del Invierno (2014)",
+    causa: "Su banco de memoria en el búnker de Camp Lehigh fue destruido por un misil de Hydra mientras intentaba eliminar a Steve Rogers y Natasha Romanoff.",
+    legado: "Antecedente directo de las inteligencias artificiales hostiles y los sistemas de vigilancia masiva del UCM."
+  },
+  {
+    nombre: "Hela",
+    alias: "Diosa de la Muerte · Asgard",
+    img: "assets/hela.jpg",
+    initials: "HL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thor: Ragnarok (2017)",
+    causa: "Destruida junto con Asgard cuando Thor y Loki desataron al demonio de fuego Surtur para cumplir el Ragnarök.",
+    legado: "Su caída dejó a los asgardianos sin hogar y obligó a Thor a asumir la corona antes de despertar la Odinforce."
+  },
+  {
+    nombre: "Gorr el Carnicero de Dioses",
+    alias: "Portador de la Necroespada",
+    img: "assets/gorr.jpg",
+    initials: "GR",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thor: Love and Thunder (2022)",
+    causa: "Consumido por la maldición de la Necroespada tras llegar al altar de Eternidad y elegir resucitar a su hija en lugar de destruir a los dioses.",
+    legado: "Confió el cuidado de su hija Love a Thor antes de morir, convirtiéndola en la mayor motivación del dios del trueno."
+  },
+  {
+    nombre: "Xu Wenwu (El Mandarín)",
+    alias: "Líder de los Diez Anillos",
+    img: "assets/wenwu.jpg",
+    initials: "XW",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
+    causa: "Su alma fue absorbida por el Morador en la Oscuridad en Ta Lo tras ceder los Diez Anillos a su hijo Shang-Chi.",
+    legado: "Legó los Diez Anillos a Shang-Chi, cuya misteriosa señal cósmica sigue resonando rumbo a Doomsday."
+  },
+  {
+    nombre: "General Dreykov",
+    alias: "Director de la Habitación Roja",
+    img: "assets/dreykov.jpg",
+    initials: "DR",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Black Widow (2021)",
+    causa: "Eliminado por Yelena Belova al derribar su fortaleza aérea mientras Natasha Romanoff liberaba a todas las Viudas.",
+    legado: "Su derrota liberó a Yelena, Taskmaster y decenas de agentes que ahora forman parte del nuevo tablero mundial."
+  },
+  {
+    nombre: "Agatha Harkness",
+    alias: "Bruja de Salem · Westview",
+    img: "assets/agatha-harkness.jpg",
+    initials: "AH",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "WandaVision (2021) / Agatha All Along (2024)",
+    causa: "Derrotada inicialmente por la Bruja Escarlata en Westview y convertida luego en guía espectral junto a Billy Maximoff (Wiccan).",
+    legado: "Pieza clave del trasfondo mágico que conecta el Darkhold, Wiccan y el regreso de Wanda Maximoff."
+  },
+  {
+    nombre: "Galactus",
+    alias: "Devorador de Mundos · Tierra-828 (4 Fantásticos)",
+    img: "assets/galactus.jpg",
+    initials: "GL",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
+    causa: "Frenado y expulsado lejos de Tierra-828 por Reed, Sue, Johnny y Ben al intentar absorber el poder de Franklin Richards.",
+    legado: "Su ataque dejó a Tierra-828 en alerta cósmica y abrió el vacío de poder que aprovechó Doctor Doom."
+  },
+  {
+    nombre: "El Vacío (The Void)",
+    alias: "Sombra Oscura de Sentry · (Nuevos Vengadores*)",
+    img: "assets/el-vacio.jpg",
+    initials: "VD",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Thunderbolts* (2025)",
+    causa: "Contenido desde el interior de la mente de Bob Reynolds gracias a la intervención de Yelena Belova y los Nuevos Vengadores.",
+    legado: "El mayor peligro latente dentro de los Nuevos Vengadores si Doom logra romper la estabilidad mental de Bob."
+  },
+  {
+    nombre: "Ronan el Acusador",
+    alias: "Fanático Kree · (Guardianes de la Galaxia)",
+    img: "assets/ronan.jpg",
+    initials: "RN",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy (2014)",
+    causa: "Desintegrado en Xandar cuando Star-Lord y los Guardianes canalizaron juntos el poder de la Gema del Poder.",
+    legado: "Unió por primera vez a los Guardianes de la Galaxia como defensores cósmicos."
+  },
+  {
+    nombre: "Ego el Planeta Viviente",
+    alias: "Celestial · (Guardianes de la Galaxia)",
+    img: "assets/ego.jpg",
+    initials: "EG",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy Vol. 2 (2017)",
+    causa: "Destruido desde su núcleo por la bomba colocada por Rocket y Baby Groot mientras Peter Quill retenía su poder.",
+    legado: "Frustró la Expansión que habría consumido miles de mundos en todo el cosmos."
+  },
+  {
+    nombre: "El Alto Evolucionador",
+    alias: "Creador de Contra-Tierra · (Guardianes de la Galaxia)",
+    img: "assets/alto-evolucionador.jpg",
+    initials: "AE",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Guardians of the Galaxy Vol. 3 (2023)",
+    causa: "Derrotado por Rocket y los Guardianes tras la destrucción de su nave-laboratorio.",
+    legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
+  },
+  {
+    nombre: "Erik Killmonger",
+    alias: "N'Jadaka · Tierra-616",
+    img: "assets/killmonger.jpg",
+    initials: "EK",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Black Panther (2018)",
+    causa: "Herido mortalmente en combate por T'Challa en las minas de vibranio.",
+    legado: "Obligó a Wakanda a abrirse al mundo y compartir su tecnología."
+  },
+  {
+    nombre: "Mysterio",
+    alias: "Quentin Beck · Tierra-616",
+    img: "assets/mysterio.jpg",
+    initials: "QB",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Spider-Man: Far From Home (2019)",
+    causa: "Alcanzado por un disparo de sus propios drones de combate en Londres.",
+    legado: "Antes de morir filtró la identidad de Spider-Man, desencadenando la fractura del multiverso."
+  },
 
-  bar.addEventListener("click", (e) => {
-    const btn = e.target.closest(".pill[data-faction]");
-    if (!btn) return;
-    state.activeFaction = btn.dataset.faction;
-    $$("#faction-filters .pill").forEach((p) => p.classList.toggle("active", p.dataset.faction === state.activeFaction));
-    renderCharacters();
-  });
-}
+  // PODADOS / AVT / MULTIVERSO
+  {
+    nombre: "Aquel que permanece",
+    alias: "He Who Remains · Ciudadela al Final del Tiempo",
+    img: "assets/el-que-permanece.jpg",
+    initials: "AP",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Loki Temporada 1 (2021)",
+    causa: "Apuñalado por Sylvie tras negarse a seguir controlando la Sagrada Línea Temporal.",
+    legado: "Su muerte desató la ramificación infinita del Multiverso y abrió la puerta a Victor von Doom."
+  },
+  {
+    nombre: "Cassandra Nova",
+    alias: "Telépata Omega · El Vacío",
+    img: "assets/cassandra-nova.jpg",
+    initials: "CN",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Deadpool & Wolverine (2024)",
+    causa: "Desintegrada al sobrecargar el Destripador Temporal en la Tierra-10005.",
+    legado: "Su caída evitó el borrado de la línea temporal de los X-Men y dejó libre a Wolverine y Deadpool."
+  },
+  {
+    nombre: "Kang el Conquistador",
+    alias: "Variante Exiliada · Reino Cuántico",
+    img: "assets/kang.jpg",
+    initials: "KC",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Ant-Man and the Wasp: Quantumania (2023)",
+    causa: "Absorbido por el núcleo multiversal de su propia silla del tiempo.",
+    legado: "Su desaparición dejó un vacío de poder multiversal que Doctor Doom está listo para reclamar."
+  },
+  {
+    nombre: "Illuminati de Tierra-838",
+    alias: "Reed Richards, Charles Xavier, Black Bolt, Carter y Rambeau",
+    img: "assets/illuminati.jpg",
+    initials: "838",
+    categoria: "avt",
+    categoriaLabel: "Podado / AVT",
+    evento: "Doctor Strange in the Multiverse of Madness (2022)",
+    causa: "Ejecutados por la Scarlet Witch durante su incursión en Tierra-838.",
+    legado: "Su muerte dejó a Tierra-838 sin defensores y demostró el riesgo mortal de las incursiones."
+  }
+];
 
-function renderCharacters() {
-  const eq = window.DATA_EQUIPOS;
-  const grid = $("#characters-grid");
-  if (!eq || !grid) return;
-
-  const list =
-    state.activeFaction === "todos"
-      ? eq.characters
-      : eq.characters.filter((c) => c.faction === state.activeFaction);
-
-  grid.innerHTML = list
-    .map((c) => {
-      const file = c.imgFile || `${slugifyPortraitName(c.name)}.jpg`;
-      const initials = getPortraitInitials(c.name);
-      const universeBadge = c.universe ? `<span class="universe-pill">${c.universe}</span>` : "";
-      return `
-        <article class="info-card">
-          <div class="caido-identity" style="margin-bottom: 0.65rem;">
-            <div class="portrait-frame">
-              <img src="assets/${file}" alt="${c.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
-              <span class="portrait-fallback">${initials}</span>
-            </div>
-            <div class="caido-identity-info">
-              <div class="card-badges-row">
-                <span class="card-badge">${c.factionLabel}</span>
-                ${universeBadge}
-              </div>
-              <h4 style="margin: 0;">${c.name}</h4>
-            </div>
+// ==================== PERSONAJES, DESPLEGABLE UNIFICADO Y BUSCADOR UNIVERSAL ====================
+function renderCharacterCardHtml(c) {
+  const file = c.imgFile || `${slugifyPortraitName(c.name)}.jpg`;
+  const initials = getPortraitInitials(c.name);
+  const universeBadge = c.universe ? `<span class="universe-pill">${c.universe}</span>` : "";
+  return `
+    <article class="info-card">
+      <div class="caido-identity" style="margin-bottom: 0.65rem;">
+        <div class="portrait-frame">
+          <img src="assets/${file}" alt="${c.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+          <span class="portrait-fallback">${initials}</span>
+        </div>
+        <div class="caido-identity-info">
+          <div class="card-badges-row">
+            <span class="card-badge">${c.factionLabel}</span>
+            ${universeBadge}
           </div>
-          <p>${c.role}</p>
-          <div class="card-foot"><strong>Última aparición:</strong> ${c.lastSeen}</div>
-        </article>
-      `;
-    })
-    .join("");
+          <h4 style="margin: 0;">${c.name}</h4>
+        </div>
+      </div>
+      <p>${c.role}</p>
+      <div class="card-foot"><strong>Última aparición:</strong> ${c.lastSeen}</div>
+    </article>
+  `;
 }
 
-function renderTensionsAndMissing() {
-  const eq = window.DATA_EQUIPOS;
-  if (!eq) return;
+function renderMissingCardHtml(m) {
+  const file = m.imgFile || `${slugifyPortraitName(m.name)}.jpg`;
+  const initials = getPortraitInitials(m.name);
+  return `
+    <article class="info-card">
+      <div class="caido-identity" style="margin-bottom: 0.65rem;">
+        <div class="portrait-frame">
+          <img src="assets/${file}" alt="${m.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+          <span class="portrait-fallback">${initials}</span>
+        </div>
+        <div class="caido-identity-info">
+          <div class="card-badges-row">
+            <span class="card-badge">${m.status}</span>
+          </div>
+          <h4 style="margin: 0;">${m.name}</h4>
+        </div>
+      </div>
+      <p>${m.note}</p>
+    </article>
+  `;
+}
 
-  const tensionsEl = $("#tensions-list");
-  if (tensionsEl) {
-    tensionsEl.innerHTML = eq.tensions
+function renderCaidoCardHtml(item) {
+  return `
+    <article class="caido-card">
+      <div class="caido-identity">
+        <div class="portrait-frame">
+          <img src="${item.img}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+          <span class="portrait-fallback">${item.initials}</span>
+        </div>
+        <div class="caido-identity-info">
+          <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
+          <h3>${item.nombre}</h3>
+          <div class="caido-alias">${item.alias}</div>
+        </div>
+      </div>
+      <div class="caido-meta">🎬 ${item.evento}</div>
+      <p class="caido-desc"><strong>Causa / Destino:</strong> ${item.causa}</p>
+      <div class="caido-legado"><strong>Impacto rumbo a Doomsday:</strong> ${item.legado}</div>
+    </article>
+  `;
+}
+
+function renderPersonajesUnified() {
+  const eq = window.DATA_EQUIPOS;
+  const grid = $("#personajes-unified-grid");
+  const stats = $("#personajes-stats");
+  const caidosSub = $("#caidos-subcontrols");
+  if (!eq || !grid || !stats) return;
+
+  const view = state.activePersonajesView;
+  const q = state.universalSearch.trim().toLowerCase();
+
+  // Mostrar sub-filtros de Caídos solo si está seleccionada esa vista y no hay búsqueda universal activa
+  if (caidosSub) {
+    caidosSub.classList.toggle("hidden", view !== "caidos" || q.length > 0);
+  }
+
+  // Modo 1: Búsqueda universal en TODO el universo a la vez
+  if (q.length > 0) {
+    grid.classList.remove("is-single-col");
+    const matchChars = (eq.characters || []).filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.factionLabel.toLowerCase().includes(q) ||
+        (c.universe || "").toLowerCase().includes(q) ||
+        c.role.toLowerCase().includes(q) ||
+        c.lastSeen.toLowerCase().includes(q)
+    );
+    const matchMissing = (eq.missing || []).filter(
+      (m) =>
+        m.name.toLowerCase().includes(q) ||
+        m.status.toLowerCase().includes(q) ||
+        m.note.toLowerCase().includes(q)
+    );
+    const matchCaidos = REGISTRO_CAIDOS.filter(
+      (i) =>
+        i.nombre.toLowerCase().includes(q) ||
+        i.alias.toLowerCase().includes(q) ||
+        i.evento.toLowerCase().includes(q) ||
+        i.causa.toLowerCase().includes(q) ||
+        i.legado.toLowerCase().includes(q)
+    );
+    const matchGlossary = (eq.glossary || []).filter(
+      (g) =>
+        g.term.toLowerCase().includes(q) ||
+        g.category.toLowerCase().includes(q) ||
+        g.def.toLowerCase().includes(q)
+    );
+
+    const totalFound = matchChars.length + matchMissing.length + matchCaidos.length + matchGlossary.length;
+    stats.innerHTML = `
+      <span class="caidos-stat-pill">🔎 Búsqueda global: <strong>${totalFound}</strong> coincidencia${totalFound === 1 ? "" : "s"} para "${state.universalSearch.trim()}"</span>
+    `;
+
+    if (totalFound === 0) {
+      grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No se encontraron personajes ni conceptos para "${state.universalSearch.trim()}".</p>`;
+      return;
+    }
+
+    grid.innerHTML = [
+      ...matchChars.map(renderCharacterCardHtml),
+      ...matchMissing.map(renderMissingCardHtml),
+      ...matchCaidos.map(renderCaidoCardHtml),
+      ...matchGlossary.map(
+        (g) => `
+          <article class="info-card">
+            <div class="card-badges-row"><span class="card-badge">Glosario · ${g.category}</span></div>
+            <h4>${g.term}</h4>
+            <p>${g.def}</p>
+          </article>
+        `
+      )
+    ].join("");
+    return;
+  }
+
+  // Modo 2: Vista seleccionada en el desplegable
+  if (view === "todos") {
+    grid.classList.remove("is-single-col");
+    const chars = eq.characters || [];
+    const miss = eq.missing || [];
+    const totalAll = chars.length + miss.length + REGISTRO_CAIDOS.length;
+    stats.innerHTML = `
+      <span class="caidos-stat-pill">🌐 Archivo completo: <strong>${totalAll}</strong> fichas individuales</span>
+      <span class="caidos-stat-pill">🛡️ Activos/IAs: <strong>${chars.length}</strong></span>
+      <span class="caidos-stat-pill">👻 Ausentes: <strong>${miss.length}</strong></span>
+      <span class="caidos-stat-pill">🕯️ Caídos/Villanos: <strong>${REGISTRO_CAIDOS.length}</strong></span>
+    `;
+    grid.innerHTML = [
+      ...chars.map(renderCharacterCardHtml),
+      ...miss.map(renderMissingCardHtml),
+      ...REGISTRO_CAIDOS.map(renderCaidoCardHtml)
+    ].join("");
+    return;
+  }
+
+  if (view === "ausentes") {
+    grid.classList.remove("is-single-col");
+    const miss = eq.missing || [];
+    stats.innerHTML = `<span class="caidos-stat-pill">👻 Mostrando <strong>${miss.length}</strong> incógnitas y reservas rumbo a Secret Wars</span>`;
+    grid.innerHTML = miss.map(renderMissingCardHtml).join("");
+    return;
+  }
+
+  if (view === "caidos") {
+    grid.classList.remove("is-single-col");
+    const filtered = REGISTRO_CAIDOS.filter(
+      (item) => state.activeCaidosCat === "todos" || item.categoria === state.activeCaidosCat
+    );
+    const totalHeroes = REGISTRO_CAIDOS.filter((i) => i.categoria === "heroe").length;
+    const totalVillanos = REGISTRO_CAIDOS.filter((i) => i.categoria === "villano").length;
+    const totalAvt = REGISTRO_CAIDOS.filter((i) => i.categoria === "avt").length;
+
+    stats.innerHTML = `
+      <span class="caidos-stat-pill">Mostrando <strong>${filtered.length}</strong> de ${REGISTRO_CAIDOS.length}</span>
+      <span class="caidos-stat-pill">🕯️ Caídos: <strong>${totalHeroes}</strong></span>
+      <span class="caidos-stat-pill">💀 Villanos: <strong>${totalVillanos}</strong></span>
+      <span class="caidos-stat-pill">⏳ AVT/Multiverso: <strong>${totalAvt}</strong></span>
+    `;
+    grid.innerHTML = filtered.map(renderCaidoCardHtml).join("");
+    return;
+  }
+
+  if (view === "tensiones") {
+    grid.classList.add("is-single-col");
+    const tens = eq.tensions || [];
+    stats.innerHTML = `<span class="caidos-stat-pill">⚔️ <strong>${tens.length}</strong> choques clave a observar en Sala 4</span>`;
+    grid.innerHTML = tens
       .map(
         (t) => `
         <article class="info-card">
@@ -587,76 +1049,81 @@ function renderTensionsAndMissing() {
       `
       )
       .join("");
+    return;
   }
 
-  const missingEl = $("#missing-list");
-  if (missingEl) {
-    missingEl.innerHTML = eq.missing
-      .map((m) => {
-        const file = m.imgFile || `${slugifyPortraitName(m.name)}.jpg`;
-        const initials = getPortraitInitials(m.name);
-        return `
-          <article class="info-card">
-            <div class="caido-identity" style="margin-bottom: 0.65rem;">
-              <div class="portrait-frame">
-                <img src="assets/${file}" alt="${m.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
-                <span class="portrait-fallback">${initials}</span>
-              </div>
-              <div class="caido-identity-info">
-                <div class="card-badges-row">
-                  <span class="card-badge">${m.status}</span>
-                </div>
-                <h4 style="margin: 0;">${m.name}</h4>
-              </div>
-            </div>
-            <p>${m.note}</p>
-          </article>
-        `;
-      })
+  if (view === "glosario") {
+    grid.classList.remove("is-single-col");
+    const gloss = eq.glossary || [];
+    stats.innerHTML = `<span class="caidos-stat-pill">📚 <strong>${gloss.length}</strong> conceptos esenciales del multiverso</span>`;
+    grid.innerHTML = gloss
+      .map(
+        (g) => `
+        <article class="info-card">
+          <div class="card-badges-row"><span class="card-badge">${g.category}</span></div>
+          <h4>${g.term}</h4>
+          <p>${g.def}</p>
+        </article>
+      `
+      )
       .join("");
+    return;
   }
+
+  // Cualquier facción específica (vengadores, nuevos_vengadores, cuatro_fantasticos, etc.)
+  grid.classList.remove("is-single-col");
+  const filteredChars = (eq.characters || []).filter((c) => c.faction === view);
+  const selectLabel = $("#personajes-select")?.selectedOptions?.[0]?.textContent || "Facción";
+  stats.innerHTML = `<span class="caidos-stat-pill">${selectLabel}: <strong>${filteredChars.length}</strong> ficha${filteredChars.length === 1 ? "" : "s"}</span>`;
+  grid.innerHTML = filteredChars.map(renderCharacterCardHtml).join("");
 }
 
-function renderGlossary(filterText = "") {
-  const eq = window.DATA_EQUIPOS;
-  const listEl = $("#glossary-list");
-  if (!eq || !listEl) return;
+function initPersonajesUnified() {
+  const selectEl = $("#personajes-select");
+  const searchInput = $("#universal-personajes-search");
+  const caidosPills = $("#caidos-pills");
 
-  const q = filterText.trim().toLowerCase();
-  const items = eq.glossary.filter(
-    (g) => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)
-  );
-
-  listEl.innerHTML = items
-    .map(
-      (g) => `
-      <article class="info-card">
-        <div class="card-badges-row"><span class="card-badge">${g.category}</span></div>
-        <h4>${g.term}</h4>
-        <p>${g.def}</p>
-      </article>
-    `
-    )
-    .join("");
-}
-
-function initEquiposYGlosario() {
-  renderFactionFilters();
-  renderCharacters();
-  renderTensionsAndMissing();
-  renderGlossary();
-
-  $("#glossary-search")?.addEventListener("input", (e) => {
-    const val = e.target.value || "";
-    renderGlossary(val);
-
-    // Disparador táctil/móvil para Protocolo 04 ("avt")
-    if (val.trim().toLowerCase() === "avt") {
-      e.target.value = "";
-      renderGlossary("");
-      openVaultDossier("p4");
-    }
+  selectEl?.addEventListener("change", (e) => {
+    state.activePersonajesView = e.target.value;
+    renderPersonajesUnified();
   });
+
+  searchInput?.addEventListener("input", (e) => {
+    const val = e.target.value || "";
+    const trimmed = val.trim().toLowerCase();
+
+    // Protocolo Secreto #02 ("3000")
+    if (trimmed === "3000") {
+      e.target.value = "";
+      state.universalSearch = "";
+      renderPersonajesUnified();
+      openVaultDossier("p2");
+      return;
+    }
+
+    // Protocolo Secreto #04 ("avt")
+    if (trimmed === "avt") {
+      e.target.value = "";
+      state.universalSearch = "";
+      renderPersonajesUnified();
+      openVaultDossier("p4");
+      return;
+    }
+
+    state.universalSearch = val;
+    renderPersonajesUnified();
+  });
+
+  caidosPills?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill[data-caido]");
+    if (!btn) return;
+    $$("#caidos-pills .pill").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    state.activeCaidosCat = btn.dataset.caido || "todos";
+    renderPersonajesUnified();
+  });
+
+  renderPersonajesUnified();
 }
 
 // ==================== TRIVIA AVT (BLINDADA + FUSIÓN + REINICIO A CERO) ====================
@@ -1313,421 +1780,12 @@ function initAuthAndSync() {
   });
 }
 
-// ==================== CAÍDOS, VILLANOS Y RETRATOS (CON LA ANCESTRAL, YONDU Y ARNIM ZOLA) ====================
-const REGISTRO_CAIDOS = [
-  // HÉROES Y ALIADOS CAÍDOS
-  {
-    nombre: "Tony Stark",
-    alias: "Iron Man · Tierra-616",
-    img: "assets/tony-stark.jpg",
-    initials: "TS",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Avengers: Endgame (2019)",
-    causa: "Chasquido con las Gemas del Infinito para eliminar a Thanos y su ejército.",
-    legado: "Sacrificio supremo que salvó al universo; ahora Doctor Doom comparte su rostro en otra realidad."
-  },
-  {
-    nombre: "Natasha Romanoff",
-    alias: "Black Widow · Tierra-616",
-    img: "assets/natasha-romanoff.jpg",
-    initials: "NR",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Avengers: Endgame (2019)",
-    causa: "Sacrificio voluntario en Vormir para obtener la Gema del Alma.",
-    legado: "Permitió revertir el Blip; su hermana Yelena Belova continúa su legado en los Nuevos Vengadores*."
-  },
-  {
-    nombre: "Vision",
-    alias: "Sintezoide · Tierra-616",
-    img: "assets/vision.jpg",
-    initials: "VS",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Avengers: Infinity War (2018)",
-    causa: "Destruido por Wanda Maximoff y reconstruido por Thanos para arrancarle la Gema de la Mente.",
-    legado: "Su conciencia fue restaurada en White Vision, cuyo arco continúa en VisionQuest (2026)."
-  },
-  {
-    nombre: "Loki Laufeyson",
-    alias: "Príncipe de Asgard · Tierra-616",
-    img: "assets/loki.jpg",
-    initials: "LK",
-    categoria: "heroe",
-    categoriaLabel: "Villano redimido",
-    evento: "Avengers: Infinity War (2018)",
-    causa: "Estrangulado por Thanos tras intentar proteger a Thor y al Teseracto.",
-    legado: "Su variante de 2012 terminó convirtiéndose en el Dios de las Historias que sostiene el Multiverso."
-  },
-  {
-    nombre: "Wanda Maximoff",
-    alias: "Scarlet Witch · Tierra-616",
-    img: "assets/wanda-maximoff.jpg",
-    initials: "WM",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Doctor Strange in the Multiverse of Madness (2022)",
-    causa: "Derrumbó el Monte Wundagore sobre sí misma para destruir el Darkhold en todas las realidades.",
-    legado: "El ser más poderoso del nexo; las pistas de VisionQuest la vinculan con la órbita de Doom."
-  },
-  {
-    nombre: "T'Challa",
-    alias: "Black Panther · Tierra-616",
-    img: "assets/tchalla.jpg",
-    initials: "TC",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Black Panther: Wakanda Forever (2022)",
-    causa: "Falleció a causa de una enfermedad silenciosa en Wakanda.",
-    legado: "Shuri asumió el manto de Black Panther para proteger Wakanda de amenazas globales."
-  },
-  {
-    nombre: "La Ancestral (Hechicera Suprema)",
-    alias: "Maestra de las Artes Místicas · Kamar-Taj",
-    img: "assets/la-ancestral.jpg",
-    initials: "LA",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Doctor Strange (2016) / Avengers: Endgame (2019)",
-    causa: "Cayó en Nueva York defendiendo el Sanctum contra Kaecilius y Dormammu; en 2012 cedió la Gema del Tiempo a Bruce Banner.",
-    legado: "Fue quien explicó la regla fundamental del multiverso: retirar una piedra o alterar el flujo crea ramas oscuras e incursiones."
-  },
-  {
-    nombre: "Yondu Udonta",
-    alias: "Líder de los Devastadores · Guardianes de la Galaxia",
-    img: "assets/yondu.jpg",
-    initials: "YU",
-    categoria: "heroe",
-    categoriaLabel: "Héroe Caído",
-    evento: "Guardians of the Galaxy Vol. 2 (2017)",
-    causa: "Se sacrificó en el espacio exterior entregando su traje espacial a Peter Quill tras destruir a Ego.",
-    legado: "Padre adoptivo de Star-Lord; heredó su flecha Yaka a Kraglin y dejó unido al núcleo de los Guardianes."
-  },
-  {
-    nombre: "Tía May Parker",
-    alias: "Maybelle Parker · Tierra-616",
-    img: "assets/tia-may.jpg",
-    initials: "MP",
-    categoria: "heroe",
-    categoriaLabel: "Aliada Caída",
-    evento: "Spider-Man: No Way Home (2021)",
-    causa: "Herida mortalmente por el Duende Verde durante la crisis multiversal.",
-    legado: "Dejó a Peter Parker la lección definitiva: «Un gran poder conlleva una gran responsabilidad»."
-  },
-
-  // VILLANOS DERROTADOS
-  {
-    nombre: "Thanos",
-    alias: "El Titán Loco · Tierra-616 y 2014 (The Avengers)",
-    img: "assets/thanos.jpg",
-    initials: "TH",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Avengers: Endgame (2019)",
-    causa: "Decapitado por Thor en el Jardín (2018) y desintegrado por Iron Man en la Batalla de la Tierra.",
-    legado: "Su chasquido dejó cicatrices irreversibles en la estabilidad del universo."
-  },
-  {
-    nombre: "Ultrón",
-    alias: "IA Rebelde · Tierra-616 (The Avengers)",
-    img: "assets/ultron.jpg",
-    initials: "UL",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Avengers: Age of Ultron (2015)",
-    causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
-    legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
-  },
-  {
-    nombre: "Arnim Zola (Algoritmo / IA)",
-    alias: "Conciencia Digital de Hydra · Tierra-616",
-    img: "assets/zola.jpg",
-    initials: "AZ",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Capitán América y el Soldado del Invierno (2014)",
-    causa: "Su banco de memoria en el búnker de Camp Lehigh fue destruido por un misil de Hydra mientras intentaba eliminar a Steve Rogers y Natasha Romanoff.",
-    legado: "Antecedente directo de las inteligencias artificiales hostiles y los sistemas de vigilancia masiva del UCM."
-  },
-  {
-    nombre: "Red Hulk (Thaddeus Ross)",
-    alias: "Presidente de EE. UU. · Tierra-616",
-    img: "assets/red-hulk.jpg",
-    initials: "RH",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Capitán América: Un Nuevo Mundo (2025)",
-    causa: "Contenido por Sam Wilson en Washington D.C. tras perder el control por la radiación gamma manipulada por El Líder, quedando recluido en La Balsa.",
-    legado: "Su caída dejó al gobierno sin control sobre los Vengadores, impulsando a Sam a reconstruir el equipo de forma independiente."
-  },
-  {
-    nombre: "Hela",
-    alias: "Diosa de la Muerte · Asgard",
-    img: "assets/hela.jpg",
-    initials: "HL",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Thor: Ragnarok (2017)",
-    causa: "Destruida junto con Asgard cuando Thor y Loki desataron al demonio de fuego Surtur para cumplir el Ragnarök.",
-    legado: "Su caída dejó a los asgardianos sin hogar y obligó a Thor a asumir la corona antes de despertar la Odinforce."
-  },
-  {
-    nombre: "Gorr el Carnicero de Dioses",
-    alias: "Portador de la Necroespada",
-    img: "assets/gorr.jpg",
-    initials: "GR",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Thor: Love and Thunder (2022)",
-    causa: "Consumido por la maldición de la Necroespada tras llegar al altar de Eternidad y elegir resucitar a su hija en lugar de destruir a los dioses.",
-    legado: "Confió el cuidado de su hija Love a Thor antes de morir, convirtiéndola en la mayor motivación del dios del trueno."
-  },
-  {
-    nombre: "Xu Wenwu (El Mandarín)",
-    alias: "Líder de los Diez Anillos",
-    img: "assets/wenwu.jpg",
-    initials: "XW",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Shang-Chi y la Leyenda de los Diez Anillos (2021)",
-    causa: "Su alma fue absorbida por el Morador en la Oscuridad en Ta Lo tras ceder los Diez Anillos a su hijo Shang-Chi.",
-    legado: "Legó los Diez Anillos a Shang-Chi, cuya misteriosa señal cósmica sigue resonando rumbo a Doomsday."
-  },
-  {
-    nombre: "General Dreykov",
-    alias: "Director de la Habitación Roja",
-    img: "assets/dreykov.jpg",
-    initials: "DR",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Black Widow (2021)",
-    causa: "Eliminado por Yelena Belova al derribar su fortaleza aérea mientras Natasha Romanoff liberaba a todas las Viudas.",
-    legado: "Su derrota liberó a Yelena, Taskmaster y decenas de agentes que ahora forman parte del nuevo tablero mundial."
-  },
-  {
-    nombre: "Agatha Harkness",
-    alias: "Bruja de Salem · Westview",
-    img: "assets/agatha-harkness.jpg",
-    initials: "AH",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "WandaVision (2021) / Agatha All Along (2024)",
-    causa: "Derrotada inicialmente por la Bruja Escarlata en Westview y convertida luego en guía espectral junto a Billy Maximoff (Wiccan).",
-    legado: "Pieza clave del trasfondo mágico que conecta el Darkhold, Wiccan y el regreso de Wanda Maximoff."
-  },
-  {
-    nombre: "Galactus",
-    alias: "Devorador de Mundos · Tierra-828 (4 Fantásticos)",
-    img: "assets/galactus.jpg",
-    initials: "GL",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Los Cuatro Fantásticos: Primeros Pasos (2025)",
-    causa: "Frenado y expulsado lejos de Tierra-828 por Reed, Sue, Johnny y Ben al intentar absorber el poder de Franklin Richards.",
-    legado: "Su ataque dejó a Tierra-828 en alerta cósmica y abrió el vacío de poder que aprovechó Doctor Doom."
-  },
-  {
-    nombre: "El Vacío (The Void)",
-    alias: "Sombra Oscura de Sentry · (Nuevos Vengadores*)",
-    img: "assets/el-vacio.jpg",
-    initials: "VD",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Thunderbolts* (2025)",
-    causa: "Contenido desde el interior de la mente de Bob Reynolds gracias a la intervención de Yelena Belova y los Nuevos Vengadores.",
-    legado: "El mayor peligro latente dentro de los Nuevos Vengadores si Doom logra romper la estabilidad mental de Bob."
-  },
-  {
-    nombre: "Ronan el Acusador",
-    alias: "Fanático Kree · (Guardianes de la Galaxia)",
-    img: "assets/ronan.jpg",
-    initials: "RN",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Guardians of the Galaxy (2014)",
-    causa: "Desintegrado en Xandar cuando Star-Lord y los Guardianes canalizaron juntos el poder de la Gema del Poder.",
-    legado: "Unió por primera vez a los Guardianes de la Galaxia como defensores cósmicos."
-  },
-  {
-    nombre: "Ego el Planeta Viviente",
-    alias: "Celestial · (Guardianes de la Galaxia)",
-    img: "assets/ego.jpg",
-    initials: "EG",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Guardians of the Galaxy Vol. 2 (2017)",
-    causa: "Destruido desde su núcleo por la bomba colocada por Rocket y Baby Groot mientras Peter Quill retenía su poder.",
-    legado: "Frustró la Expansión que habría consumido miles de mundos en todo el cosmos."
-  },
-  {
-    nombre: "El Alto Evolucionador",
-    alias: "Creador de Contra-Tierra · (Guardianes de la Galaxia)",
-    img: "assets/alto-evolucionador.jpg",
-    initials: "AE",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Guardians of the Galaxy Vol. 3 (2023)",
-    causa: "Derrotado por Rocket y los Guardianes tras la destrucción de su nave-laboratorio.",
-    legado: "Neutralizado por los Guardianes; Rocket asumió el liderazgo del nuevo equipo."
-  },
-  {
-    nombre: "Erik Killmonger",
-    alias: "N'Jadaka · Tierra-616",
-    img: "assets/killmonger.jpg",
-    initials: "EK",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Black Panther (2018)",
-    causa: "Herido mortalmente en combate por T'Challa en las minas de vibranio.",
-    legado: "Obligó a Wakanda a abrirse al mundo y compartir su tecnología."
-  },
-  {
-    nombre: "Mysterio",
-    alias: "Quentin Beck · Tierra-616",
-    img: "assets/mysterio.jpg",
-    initials: "QB",
-    categoria: "villano",
-    categoriaLabel: "Villano Derrotado",
-    evento: "Spider-Man: Far From Home (2019)",
-    causa: "Alcanzado por un disparo de sus propios drones de combate en Londres.",
-    legado: "Antes de morir filtró la identidad de Spider-Man, desencadenando la fractura del multiverso."
-  },
-
-  // PODADOS / AVT / MULTIVERSO
-  {
-    nombre: "Aquel que permanece",
-    alias: "He Who Remains · Ciudadela al Final del Tiempo",
-    img: "assets/el-que-permanece.jpg",
-    initials: "AP",
-    categoria: "avt",
-    categoriaLabel: "Podado / AVT",
-    evento: "Loki Temporada 1 (2021)",
-    causa: "Apuñalado por Sylvie tras negarse a seguir controlando la Sagrada Línea Temporal.",
-    legado: "Su muerte desató la ramificación infinita del Multiverso y abrió la puerta a Victor von Doom."
-  },
-  {
-    nombre: "Cassandra Nova",
-    alias: "Telépata Omega · El Vacío",
-    img: "assets/cassandra-nova.jpg",
-    initials: "CN",
-    categoria: "avt",
-    categoriaLabel: "Podado / AVT",
-    evento: "Deadpool & Wolverine (2024)",
-    causa: "Desintegrada al sobrecargar el Destripador Temporal en la Tierra-10005.",
-    legado: "Su caída evitó el borrado de la línea temporal de los X-Men y dejó libre a Wolverine y Deadpool."
-  },
-  {
-    nombre: "Kang el Conquistador",
-    alias: "Variante Exiliada · Reino Cuántico",
-    img: "assets/kang.jpg",
-    initials: "KC",
-    categoria: "avt",
-    categoriaLabel: "Podado / AVT",
-    evento: "Ant-Man and the Wasp: Quantumania (2023)",
-    causa: "Absorbido por el núcleo multiversal de su propia silla del tiempo.",
-    legado: "Su desaparición dejó un vacío de poder multiversal que Doctor Doom está listo para reclamar."
-  },
-  {
-    nombre: "Illuminati de Tierra-838",
-    alias: "Reed Richards, Charles Xavier, Black Bolt, Carter y Rambeau",
-    img: "assets/illuminati.jpg",
-    initials: "838",
-    categoria: "avt",
-    categoriaLabel: "Podado / AVT",
-    evento: "Doctor Strange in the Multiverse of Madness (2022)",
-    causa: "Ejecutados por la Scarlet Witch durante su incursión en Tierra-838.",
-    legado: "Su muerte dejó a Tierra-838 sin defensores y demostró el riesgo mortal de las incursiones."
-  }
-];
-
-function initCaidos() {
-  const grid = $("#caidos-grid");
-  const stats = $("#caidos-stats");
-  const searchInput = $("#caidos-search");
-  const pillsContainer = $("#caidos-pills");
-  if (!grid || !stats) return;
-
-  let activeFilter = "todos";
-  let searchQuery = "";
-
-  function renderCaidos() {
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = REGISTRO_CAIDOS.filter((item) => {
-      const matchCat = activeFilter === "todos" || item.categoria === activeFilter;
-      const matchText =
-        !q ||
-        item.nombre.toLowerCase().includes(q) ||
-        item.alias.toLowerCase().includes(q) ||
-        item.evento.toLowerCase().includes(q) ||
-        item.causa.toLowerCase().includes(q) ||
-        item.legado.toLowerCase().includes(q);
-      return matchCat && matchText;
-    });
-
-    const totalHeroes = REGISTRO_CAIDOS.filter((i) => i.categoria === "heroe").length;
-    const totalVillanos = REGISTRO_CAIDOS.filter((i) => i.categoria === "villano").length;
-    const totalAvt = REGISTRO_CAIDOS.filter((i) => i.categoria === "avt").length;
-
-    stats.innerHTML = `
-      <span class="caidos-stat-pill">Mostrando <strong>${filtered.length}</strong> de ${REGISTRO_CAIDOS.length}</span>
-      <span class="caidos-stat-pill">🕯️ Caídos: <strong>${totalHeroes}</strong></span>
-      <span class="caidos-stat-pill">💀 Villanos: <strong>${totalVillanos}</strong></span>
-      <span class="caidos-stat-pill">⏳ Multiverso/AVT: <strong>${totalAvt}</strong></span>
-    `;
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No se encontraron registros para "${searchQuery}".</p>`;
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map(
-        (item) => `
-        <article class="caido-card">
-          <div class="caido-identity">
-            <div class="portrait-frame">
-              <img src="${item.img}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
-              <span class="portrait-fallback">${item.initials}</span>
-            </div>
-            <div class="caido-identity-info">
-              <span class="caido-badge ${item.categoria}">${item.categoriaLabel}</span>
-              <h3>${item.nombre}</h3>
-              <div class="caido-alias">${item.alias}</div>
-            </div>
-          </div>
-          <div class="caido-meta">🎬 ${item.evento}</div>
-          <p class="caido-desc"><strong>Causa / Destino:</strong> ${item.causa}</p>
-          <div class="caido-legado"><strong>Impacto rumbo a Doomsday:</strong> ${item.legado}</div>
-        </article>
-      `
-      )
-      .join("");
-  }
-
-  pillsContainer?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".pill");
-    if (!btn) return;
-    $$("#caidos-pills .pill").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter = btn.dataset.caido || "todos";
-    renderCaidos();
-  });
-
-  searchInput?.addEventListener("input", (e) => {
-    searchQuery = e.target.value || "";
-    renderCaidos();
-  });
-
-  renderCaidos();
-}
-
 // ==================== PROTOCOLOS CLASIFICADOS + PISTAS REPARADAS ====================
 const SECRET_DOSSIERS = {
   p1: {
     tag: "ARCHIVO OMEGA-01 · NIVEL ROJO",
     title: "La Máscara de Latveria",
-    hint: "Toca 7 veces seguidas la etiqueta del ambiente visual arriba a la derecha (donde dice 'Doom', 'AVT', 'Odinforce' o 'Multiverso').",
+    hint: "Toca 7 veces seguidas la etiqueta del ambiente visual arriba (donde dice 'Doom', 'AVT', 'Odinforce' o 'Multiverso').",
     subtitle: "Registro interceptado antes de la incursión",
     message: "«Quienes creyeron que el rostro de un salvador garantizaba piedad cometieron el primer error. En mi mundo, la armadura no se forjó para proteger a los débiles, sino para imponer orden absoluto sobre un multiverso roto.»",
     footer: "Transmisión originada en Tierra-828 · Sello: V. von Doom"
@@ -1735,7 +1793,7 @@ const SECRET_DOSSIERS = {
   p2: {
     tag: "MEMORIA NÚCLEO-02 · FRECUENCIA ETERNA",
     title: "«Te quiero 3000»",
-    hint: "En 'Personajes y Universo → Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor (3000).",
+    hint: "En 'Personajes', escribe en el buscador universal el número exacto con el que Tony Stark medía su amor (3000).",
     subtitle: "Grabación holográfica · Archivo Stark / Variantes Andrés & Marty",
     message: "Hay líneas temporales que cambian, héroes que caen y villanos que regresan con otros rostros, pero hay vínculos entre padre e hija que ninguna poda de la AVT puede borrar jamás.",
     footer: "Registro protegido fuera del tiempo · Sala 4 · D-7 y D-8"
@@ -1751,7 +1809,7 @@ const SECRET_DOSSIERS = {
   p4: {
     tag: "ALERTA NEXUS-04 · VARIANTE DETECTADA",
     title: "Anomalía Temporal en el Sector Casablanca",
-    hint: "En 'Personajes y Universo → Tensiones y Glosario', escribe las 3 siglas de nuestra agencia ('avt') en el buscador del glosario (o tecléalas en el computador).",
+    hint: "En 'Personajes', escribe las 3 siglas de nuestra agencia ('avt') en el buscador universal (o tecléalas en el computador).",
     subtitle: "Índice de ramificación: 6.9 · Estabilidad crítica",
     message: "Atención, variantes: se ha detectado una señal de alta energía multiversal convergiendo en la Región Metropolitana para el 19 de diciembre. Mantengan sus dispositivos cargados y sus teorías listas.",
     footer: "Monitoreo en vivo · Miss Minutes AI"
@@ -1767,7 +1825,7 @@ const SECRET_DOSSIERS = {
   p6: {
     tag: "EMERGENCIA-06 · TALLER DE REPARACIÓN AVT",
     title: "¡Sobrecarga en el Telar Temporal!",
-    hint: "Presiona el botón del rayo (⚡) arriba a la derecha 8 veces seguidas para sobrecargar los cambios de ambiente.",
+    hint: "Presiona el botón del rayo (⚡) arriba 8 veces seguidas para sobrecargar los cambios de ambiente.",
     subtitle: "Aviso urgente de Ouroboros (O.B.)",
     message: "«¡Ey, ey, ey! Si siguen cambiando de ambiente tan rápido van a fundir los multiplicadores de rendimiento otra vez. Respiren, elijan su favorito y guarden energía para enfrentar a Doom.»",
     footer: "Manual Técnico AVT · Sección 4B (No tocar sin guantes)"
@@ -1898,17 +1956,6 @@ function initSecretProtocols() {
     }
   });
 
-  // PROTOCOLO 02: Escribir "3000" en el buscador de Caídos y Villanos
-  let p2Triggered = false;
-  $("#caidos-search")?.addEventListener("input", (e) => {
-    const val = (e.target.value || "").trim().toLowerCase();
-    if (val === "3000" && !p2Triggered) {
-      p2Triggered = true;
-      setTimeout(() => { p2Triggered = false; }, 4000);
-      openVaultDossier("p2");
-    }
-  });
-
   // PROTOCOLO 03: 5 toques en el pie de página
   let p3Count = 0;
   let p3Timer = null;
@@ -1922,7 +1969,7 @@ function initSecretProtocols() {
     }
   });
 
-  // PROTOCOLO 04: Teclear "avt" en teclado físico (o en buscador del glosario)
+  // PROTOCOLO 04: Teclear "avt" en teclado físico
   let keyBuffer = "";
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
@@ -2003,8 +2050,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSecretProtocols();
   initPortraitLightbox();
   initExpedientes();
-  initEquiposYGlosario();
-  initCaidos();
+  initPersonajesUnified();
   initTrivia();
   initPredictionsToggle();
   initNotesFeed();

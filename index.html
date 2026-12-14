@@ -29,17 +29,7 @@
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button id="vault-shortcut-btn" class="btn-mini vault-header-btn" type="button" title="Abrir Bóveda de Secretos y Pistas">
-          🔍 Bóveda <span id="vault-header-count">(0/6)</span>
-        </button>
-
-        <span id="env-badge" class="env-badge" title="Ambiente visual activo">Doom</span>
-
-        <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
-          <span>⚡</span>
-        </button>
-
+      <div class="topbar-auth">
         <!-- Botón de login / perfil de agente -->
         <button id="login-btn" class="btn-auth" type="button">
           <span>🔐</span>
@@ -54,6 +44,18 @@
           </div>
           <button id="logout-btn" class="btn-logout" title="Cerrar sesión">Salir</button>
         </div>
+      </div>
+
+      <div class="topbar-tools">
+        <button id="vault-shortcut-btn" class="btn-mini vault-header-btn" type="button" title="Abrir Bóveda de Secretos y Pistas">
+          🔍 Bóveda <span id="vault-header-count">(0/6)</span>
+        </button>
+
+        <span id="env-badge" class="env-badge" title="Ambiente visual activo">Doom</span>
+
+        <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
+          <span>⚡</span>
+        </button>
       </div>
     </div>
   </header>
@@ -71,7 +73,7 @@
       </button>
       <button class="nav-tab" data-tab="personajes">
         <span class="tab-ico">🛡️</span>
-        <span>Personajes y Universo</span>
+        <span>Personajes</span>
       </button>
       <button class="nav-tab" data-tab="trivia">
         <span class="tab-ico">🎯</span>
@@ -131,11 +133,11 @@
       <!-- Pase de Misión AVT (Desplegable) -->
       <article id="mission-pass-card" class="mission-pass">
         <div class="pass-header">
-          <div>
+          <div class="pass-title-wrap">
             <span class="pass-kicker">PASE DE SALTO TEMPORAL · AVT</span>
             <h3>AVENGERS: DOOMSDAY</h3>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <div class="pass-actions-wrap">
             <button id="toggle-pass-btn" class="btn-mini" type="button" aria-expanded="true">Ocultar ▲</button>
             <!-- Easter Egg #2: toque en el sello Nivel 6.9 -->
             <button id="omega-seal-btn" class="omega-seal" title="Sello de clasificación AVT">
@@ -177,17 +179,17 @@
         <button class="quick-card" data-goto="expedientes">
           <span class="qc-icon">📖</span>
           <h4>1. La Historia (Loki → Doom)</h4>
-          <p>Desde el trono de Yggdrasil hasta el choque de los 3 universos y videos clave en Modo Lectura.</p>
+          <p>Línea completa del UCM (2019–2026), dossier oficial de Doom, videos clave y Modo Lectura.</p>
         </button>
         <button class="quick-card" data-goto="personajes">
           <span class="qc-icon">🛡️</span>
           <h4>2. Personajes y Universo</h4>
-          <p>Equipos activos, Guardianes, IAs de la saga, grandes ausentes, caídos, villanos y glosario.</p>
+          <p>Selector por equipos, Guardianes, IAs, ausentes, caídos, villanos y glosario anti-spoilers.</p>
         </button>
         <button class="quick-card" data-goto="trivia">
           <span class="qc-icon">🎯</span>
           <h4>3. Prueba de Variante</h4>
-          <p>40 preguntas del multiverso sin repetición con marcador sincronizado Andrés vs. Marty.</p>
+          <p>60 preguntas del multiverso sin repetición con marcador sincronizado Andrés vs. Marty.</p>
         </button>
         <button class="quick-card" data-goto="sala4">
           <span class="qc-icon">🍿</span>
@@ -202,7 +204,7 @@
       <div class="section-header">
         <div>
           <h2>La Historia rumbo a Doomsday</h2>
-          <p>Sigue el hilo cronológico desde <em>Loki</em> hasta la incursión final. Activa el Modo Lectura para leer tipo EPUB.</p>
+          <p>Recorre la cronología desde <em>Endgame</em> y <em>Loki</em> hasta la incursión final.</p>
         </div>
         <div class="reader-toolbar">
           <button id="reading-mode-btn" class="btn-secondary">📖 Modo Lectura (EPUB)</button>
@@ -214,14 +216,20 @@
         </div>
       </div>
 
-      <!-- Filtros de expedientes -->
-      <div id="expediente-pills" class="pill-bar">
-        <button class="pill active" data-exp="loki">1. Loki (T1 y T2)</button>
-        <button class="pill" data-exp="ucm">2. Línea UCM</button>
-        <button class="pill" data-exp="doom_lore">3. Doom y 3 Universos</button>
-        <button class="pill" data-exp="postcreditos">4. Post-Créditos</button>
-        <button class="pill" data-exp="trailers">5. Tráilers</button>
-        <button class="pill" data-exp="patrones">6. Patrones y Claves</button>
+      <!-- Selector desplegable de capítulos -->
+      <div class="avt-filter-bar">
+        <label class="avt-select-group" for="expediente-select">
+          <span class="avt-select-label">📂 Seleccionar expediente:</span>
+          <div class="avt-select-wrap">
+            <select id="expediente-select" class="avt-select">
+              <option value="ucm">1. Línea UCM (2019–2026 · Loki y Multiverso)</option>
+              <option value="doom_lore">2. Dossier Oficial: Doom y 3 Universos</option>
+              <option value="postcreditos">3. Escenas Post-Créditos Clave</option>
+              <option value="trailers">4. Radiografía de Tráilers y Avances</option>
+              <option value="patrones">5. Patrones Ocultos y Claves</option>
+            </select>
+          </div>
+        </label>
       </div>
 
       <!-- Contenedor donde se renderiza el expediente seleccionado -->
@@ -232,67 +240,63 @@
     <section id="tab-personajes" class="tab-panel">
       <div class="section-header">
         <div>
-          <h2>Personajes, Facciones y Archivo Histórico</h2>
-          <p>Todo el tablero multiversal reunido: equipos en combate, Guardianes, IAs, ausentes, caídos, villanos y glosario.</p>
+          <h2>Personajes y Universo</h2>
+          <p>Filtra por facción o busca cualquier personaje, IA, película o concepto del multiverso.</p>
         </div>
       </div>
 
-      <!-- Sub-navegación interna unificada -->
-      <div class="subtab-bar">
-        <button class="subtab active" data-sub="facciones">🛡️ Equipos, Guardianes e IAs</button>
-        <button class="subtab" data-sub="ausentes">👻 Grandes Ausentes</button>
-        <button class="subtab" data-sub="caidos">🕯️ Caídos y Villanos</button>
-        <button class="subtab" data-sub="tensiones">⚔️ Tensiones y Glosario</button>
-      </div>
-
-      <!-- Subvista 3A: Facciones, Guardianes e IAs -->
-      <div id="sub-facciones" class="sub-panel active">
-        <div id="faction-filters" class="pill-bar"></div>
-        <div id="characters-grid" class="cards-grid"></div>
-      </div>
-
-      <!-- Subvista 3B: Grandes Ausentes -->
-      <div id="sub-ausentes" class="sub-panel">
-        <h3 class="sub-heading">👻 Incógnitas, defensores y reservas rumbo a Secret Wars</h3>
-        <div id="missing-list" class="cards-grid"></div>
-      </div>
-
-      <!-- Subvista 3C: Caídos y Villanos Derrotados -->
-      <div id="sub-caidos" class="sub-panel">
-        <div class="caidos-toolbar">
-          <div id="caidos-pills" class="pill-bar" style="margin-bottom: 0;">
-            <button class="pill active" data-caido="todos">Todos los registros</button>
-            <button class="pill" data-caido="heroe">🕯️ Caídos</button>
-            <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
-            <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
+      <!-- Desplegable de facciones + Buscador universal -->
+      <div class="avt-filter-bar is-split">
+        <label class="avt-select-group" for="personajes-select">
+          <span class="avt-select-label">🛡️ Filtrar vista / equipo:</span>
+          <div class="avt-select-wrap">
+            <select id="personajes-select" class="avt-select">
+              <option value="todos">🌐 Todos los personajes y registros</option>
+              <option value="vengadores">🛡️ The Avengers (Tierra-616)</option>
+              <option value="nuevos_vengadores">⭐ The New Avengers (Thunderbolts*)</option>
+              <option value="cuatro_fantasticos">4️⃣ Los 4 Fantásticos (Tierra-828)</option>
+              <option value="xmen">🧬 X-Men y Mutantes (Tierra-10005)</option>
+              <option value="wakanda_talokan">🐆 Wakanda y Talokan</option>
+              <option value="avt_aliados">⏳ AVT y Aliados</option>
+              <option value="guardianes_cosmos">🚀 Guardianes de la Galaxia y Cosmos</option>
+              <option value="ias_sistemas">🤖 IAs y Sistemas del UCM</option>
+              <option value="doom">🎭 Fuerza de Doom</option>
+              <option value="ausentes">👻 Grandes Ausentes</option>
+              <option value="caidos">🕯️ Caídos y Villanos Derrotados</option>
+              <option value="tensiones">⚔️ Los 5 Choques Clave</option>
+              <option value="glosario">📚 Glosario Anti-Spoilers</option>
+            </select>
           </div>
-          <div class="caidos-search-box">
-            <input
-              type="search"
-              id="caidos-search"
-              class="input-field"
-              style="margin-bottom: 0;"
-              placeholder="Buscar personaje, película o causa..."
-              aria-label="Buscar en Caídos y Villanos"
-            />
-          </div>
-        </div>
+        </label>
 
-        <div id="caidos-stats" class="caidos-stats-bar"></div>
-        <div id="caidos-grid" class="caidos-grid"></div>
+        <div class="avt-search-group">
+          <label class="avt-select-label" for="universal-personajes-search">🔎 Búsqueda rápida en todo el universo:</label>
+          <input
+            type="search"
+            id="universal-personajes-search"
+            class="input-field"
+            style="margin-bottom: 0;"
+            placeholder="Ej. Wanda, Rocket, Zola, Ironheart, Incursión..."
+            autocomplete="off"
+          />
+        </div>
       </div>
 
-      <!-- Subvista 3D: Tensiones y Glosario -->
-      <div id="sub-tensiones" class="sub-panel">
-        <h3 class="sub-heading">⚔️ Los 5 choques que hay que mirar en el cine</h3>
-        <div id="tensions-list" class="stack-list"></div>
-
-        <h3 class="sub-heading" style="margin-top: 2rem;">📚 Glosario Anti-Spoilers</h3>
-        <div class="search-box">
-          <input type="search" id="glossary-search" placeholder="Buscar concepto (ej. Incursión, Odinforce, Talokan, Battleworld)..." autocomplete="off" />
+      <!-- Sub-filtros específicos para Caídos y Villanos (solo visibles cuando corresponde) -->
+      <div id="caidos-subcontrols" class="hidden" style="margin-bottom: 1rem;">
+        <div id="caidos-pills" class="pill-bar" style="margin-bottom: 0.65rem;">
+          <button class="pill active" data-caido="todos">Todos los registros</button>
+          <button class="pill" data-caido="heroe">🕯️ Caídos</button>
+          <button class="pill" data-caido="villano">💀 Villanos Derrotados</button>
+          <button class="pill" data-caido="avt">⏳ Podados / AVT</button>
         </div>
-        <div id="glossary-list" class="cards-grid"></div>
       </div>
+
+      <!-- Barra de resumen de resultados -->
+      <div id="personajes-stats" class="caidos-stats-bar"></div>
+
+      <!-- Contenedor unificado de fichas -->
+      <div id="personajes-unified-grid" class="cards-grid"></div>
     </section>
 
     <!-- ==================== PESTAÑA 4: TRIVIA AVT ==================== -->
@@ -300,10 +304,10 @@
       <div class="section-header">
         <div>
           <h2>Prueba de Variante · AVT</h2>
-          <p>40 preguntas del multiverso sin repetición de puntos. Tu progreso se respalda automáticamente.</p>
+          <p>60 preguntas del multiverso sin repetición de puntos. Tu progreso se respalda automáticamente.</p>
         </div>
         <div id="trivia-global-badge" class="caidos-stat-pill">
-          🎯 Dominadas: <strong id="trivia-mastered-count">0 / 40</strong>
+          🎯 Dominadas: <strong id="trivia-mastered-count">0 / 60</strong>
         </div>
       </div>
 
@@ -330,7 +334,7 @@
       <div id="trivia-stage" class="card-surface">
         <div id="trivia-start-view" class="trivia-center">
           <h3>¿Listos para calibrar la línea temporal?</h3>
-          <p>Cada partida selecciona 5 preguntas priorizando las que aún no dominas entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
+          <p>Cada ronda selecciona 5 preguntas priorizando las que aún no dominas entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
           <div class="trivia-actions-row">
             <button id="start-trivia-btn" class="btn-primary">Iniciar Prueba de Variante</button>
             <button id="reset-trivia-btn" class="btn-secondary" type="button">🔄 Comenzar trivia de cero</button>

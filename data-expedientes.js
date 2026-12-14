@@ -1,91 +1,80 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — BASE DE EXPEDIENTES (CON VIDEOS OFICIALES)
-   Etapa 3: Loki T1+T2 unificado + Dossier Oficial Doom y 3 Universos + Clips Oficiales
+   EXPEDIENTE DOOMSDAY · AVT — BASE DE EXPEDIENTES UNIFICADA
+   Archivo 4 de 5: Loki integrado en Línea UCM + Puentes Temáticos + Video de El Líder
    ========================================================= */
 
 window.DATA_EXPEDIENTES = {
-  loki: {
-    title: "Expediente 01 · Loki (Temporadas 1 y 2)",
-    intro:
-      "Todo el conflicto multiversal de Avengers: Doomsday nace y se sostiene aquí: desde que el Loki fugado de 2012 descubre la AVT hasta que destruye el Telar y toma las ramas del tiempo en sus propias manos.",
-    blocks: [
-      {
-        heading: "T1 · La variante L1130 y la AVT",
-        paragraphs: [
-          "Durante el viaje en el tiempo de Avengers: Endgame (2012), Loki escapa con el Teseracto y crea una rama temporal no autorizada. Es capturado por la Autoridad de Variación Temporal (AVT), una agencia fuera del espacio-tiempo dedicada a podar cualquier desvío de la Sagrada Línea del Tiempo.",
-          "En lugar de ser borrado, el agente Mobius M. Mobius recluta a Loki para cazar a una variante aún más peligrosa de sí mismo: Sylvie."
-        ],
-        tag: "Temporada 1 · Sagrada Línea del Tiempo y Podas"
-      },
-      {
-        heading: "T1 · El secreto de los Guardianes, El Vacío y Aquel que permanece",
-        paragraphs: [
-          "Loki y Sylvie descubren que los empleados de la AVT son variantes con recuerdos borrados y que todo lo podado termina en El Vacío, un páramo al final del tiempo custodiado por la bestia temporal Alioth.",
-          "Al cruzar hacia la Ciudadela al Final del Tiempo encuentran a Aquel que permanece, quien aisló una única línea temporal para evitar una Guerra Multiversal. Sylvie lo asesina para devolver el libre albedrío, desatando la ramificación infinita del multiverso."
-        ],
-        tag: "Temporada 1 · El nacimiento del Multiverso"
-      },
-      {
-        heading: "T2 · Desfase temporal y la trampa del Telar del Tiempo",
-        paragraphs: [
-          "Loki regresa a una AVT en crisis sufriendo saltos involuntarios entre pasado, presente y futuro. Con ayuda de Ouroboros (O.B.), Mobius y Sylvie intenta evitar que el Telar del Tiempo explote por la sobrecarga de ramas infinitas.",
-          "Pronto descubren que el Telar no era una planta de energía, sino un seguro de emergencia diseñado para destruir todas las ramas excepto la Sagrada Línea del Tiempo si el multiverso se desbordaba."
-        ],
-        tag: "Temporada 2 · El Telar era un mecanismo de purga"
-      },
-      {
-        heading: "T2 · El Dios de las Historias (Yggdrasil)",
-        paragraphs: [
-          "Tras dominar sus saltos temporales, Loki rechaza la falsa elección de matar a Sylvie. Camina hacia la radiación temporal, destruye el Telar, toma con sus manos las ramas agonizantes y les infunde vida con su magia verde.",
-          "Al sentarse en el trono del Fin de los Tiempos, organiza todas las líneas temporales en un árbol cósmico viviente: Yggdrasil. Si Doctor Doom busca rehacer la realidad, tarde o temprano tendrá que enfrentar o desplazar a Loki."
-        ],
-        tag: "Temporada 2 · Conexión directa con el trono de Doomsday"
-      }
-    ]
-  },
-
   ucm: {
-    title: "Expediente 02 · Línea Esencial del UCM (Endgame → Doomsday)",
+    title: "Expediente 01 · Línea UCM Unificada (2019–2026 · Loki y Multiverso)",
     intro:
-      "Sin rellenos: los hitos exactos desde 2019 hasta diciembre de 2026 que explican el tablero con el que entramos a la Sala 4.",
+      "Cronología completa desde el chasquido de Endgame y la fuga de Loki en la AVT hasta los estrenos de 2025 y 2026 que dejan servido el tablero para Avengers: Doomsday.",
     blocks: [
       {
-        heading: "2019 · Avengers: Endgame — La decisión de Steve Rogers",
+        stage: "Etapa I · 2019–2021 · El quiebre del tiempo, la AVT y las primeras grietas",
+        heading: "2019 · Avengers: Endgame — El sacrificio de Tony y la decisión de Steve Rogers",
         paragraphs: [
-          "Tony Stark se sacrifica para vencer a Thanos y los Vengadores originales se dispersan. Al devolver las Gemas del Infinito, Steve Rogers decide quedarse en el pasado para vivir su vida con Peggy Carter y entrega el escudo a Sam Wilson.",
-          "Lo que parecía un final feliz perfecto resulta tener consecuencias multiversales: esa 'vida robada' en otra rama temporal es uno de los detonantes que Doctor Doom y los Cuatro Fantásticos vienen a cobrar en Doomsday."
+          "Tony Stark se sacrifica con las Gemas del Infinito para derrotar a Thanos y los Vengadores originales se dispersan. Al devolver las Gemas, Steve Rogers decide quedarse en el pasado para vivir junto a Peggy Carter y entrega el escudo a Sam Wilson.",
+          "Esa 'vida robada' en una línea temporal alterna resulta tener un alto costo multiversal: es uno de los detonantes que Doctor Doom y Los Cuatro Fantásticos vienen a cobrar en Doomsday."
         ],
         tag: "Hito fundacional · Tierra-616 y rama alterna"
       },
       {
-        heading: "2021–2022 · Primeras grietas del Multiverso",
+        heading: "2021 · Loki (Temporada 1) — La variante L1130, la AVT y Aquel que permanece",
         paragraphs: [
-          "En Shang-Chi descubrimos los Diez Anillos emitiendo una baliza desconocida. En Spider-Man: Sin Camino a Casa y Doctor Strange en el Multiverso de la Locura se introduce el concepto fatal de las Incursiones: cuando dos universos chocan y uno (o ambos) queda destruido.",
-          "En Pantera Negra: Wakanda por Siempre, Shuri asume el manto de Pantera Negra y establece una tregua tensa con Namor y el reino submarino de Talokan. En Thor: Amor y Trueno, Thor adopta a Love."
+          "Durante el viaje temporal a 2012 en Endgame, Loki escapa con el Teseracto y es capturado por la Autoridad de Variación Temporal (AVT). Reclutado por Mobius para cazar a su variante Sylvie, descubre que los agentes de la AVT son variantes con recuerdos borrados y que todo lo podado va a El Vacío, custodiado por Alioth.",
+          "En la Ciudadela al Final del Tiempo, Sylvie asesina a Aquel que permanece para liberar el libre albedrío, desatando la ramificación infinita del multiverso."
+        ],
+        tag: "Loki T1 · El nacimiento del Multiverso"
+      },
+      {
+        heading: "2021 · WandaVision, Shang-Chi, Eternals y Spider-Man: No Way Home",
+        paragraphs: [
+          "En Westview, Wanda Maximoff desata la Magia del Caos y toma posesión del Darkhold. En paralelo, Shang-Chi hereda los Diez Anillos —cuya baliza cósmica apunta a lo desconocido— y el nacimiento fallido del Celestial Tiamut deja una gigantesca isla de adamantium en el océano de Tierra-616.",
+          "A fin de año, el hechizo roto de Doctor Strange en No Way Home abre el multiverso y reúne a los Spider-Man de Tobey Maguire y Andrew Garfield con Peter Parker, dejando a este último solo y olvidado por el mundo."
+        ],
+        tag: "Primeras fracturas físicas y mágicas"
+      },
+
+      {
+        stage: "Etapa II · 2022–2024 · Incursiones, Yggdrasil y nexos mutantes",
+        heading: "2022 · Multiverse of Madness y Wakanda por Siempre",
+        paragraphs: [
+          "Doctor Strange y America Chavez cruzan realidades y conocen a los Illuminati de Tierra-838, quienes explican la regla mortal de las Incursiones: cuando dos universos chocan, uno o ambos son destruidos. Wanda derrumba el Monte Wundagore para destruir el Darkhold en todas las realidades.",
+          "En Wakanda, tras la muerte de T'Challa, Shuri asume el manto de Pantera Negra y sella una tregua tensa con Namor y el reino submarino de Talokan. Mientras tanto, Thor adopta a Love."
         ],
         tag: "Regla de oro: Las Incursiones destruyen universos"
       },
       {
-        heading: "2023–2024 · Mutantes, El Vacío y el nexo X-Men",
+        heading: "2023 · Loki (Temporada 2) — El Telar del Tiempo y el Dios de las Historias",
         paragraphs: [
-          "En The Marvels, Monica Rambeau queda atrapada en un universo paralelo donde es atendida por Bestia (Hank McCoy) y una variante de su madre, confirmando la existencia activa del universo clásico de los X-Men.",
-          "En Deadpool & Wolverine conocemos el concepto de 'Seres Ancla' (personajes cuya muerte provoca la decadencia de su universo) y vemos cómo la AVT moderna monitorea realidades vecinas."
+          "Sufriendo desfases temporales y con ayuda de Ouroboros (O.B.), Mobius y Sylvie, Loki descubre que el Telar del Tiempo no era una fuente de energía, sino un mecanismo de seguridad diseñado para destruir las ramas infinitas y dejar viva solo la Sagrada Línea.",
+          "Loki destruye el Telar, toma las ramas agonizantes con su magia verde y asciende al trono del Fin de los Tiempos organizando todo el multiverso en un árbol cósmico viviente: Yggdrasil."
         ],
-        tag: "Puente hacia Tierra-10005"
+        tag: "Loki T2 · El trono que sostiene el Multiverso"
       },
       {
-        heading: "2025 · Capitán América, Thunderbolts* y Los Cuatro Fantásticos",
+        heading: "2023–2024 · The Marvels, Deadpool & Wolverine y Agatha All Along",
         paragraphs: [
-          "Sam Wilson consolida su rol como Capitán América y decide reconstruir a los Vengadores. En paralelo, Yelena Belova, Bucky Barnes, John Walker, Guardián Rojo, Ghost y Bob Reynolds (Sentry) sobreviven a la crisis del Vacío y son presentados públicamente como los 'Nuevos Vengadores', desatando una disputa directa con Sam por el nombre.",
-          "Meses después, Los Cuatro Fantásticos: Primeros Pasos nos presenta la Tierra-828 (donde Reed, Sue, Johnny y Ben protegen a su hijo Franklin Richards tras frenar a Galactus y Silver Surfer) y revela finalmente la sombra de Victor von Doom."
+          "Al cerrar una grieta dimensional en The Marvels, Monica Rambeau queda atrapada en Tierra-10005 y despierta en la Mansión X atendida por Bestia (Hank McCoy). En Deadpool & Wolverine conocemos la regla de los Seres Ancla y cómo Wade y Logan estabilizan Tierra-10005 junto a X-23.",
+          "Por el lado mágico, Agatha All Along devuelve a la vida a Billy Maximoff (Wiccan) y Tommy Maximoff (Speed), preparando el terreno sobrenatural para el regreso de Wanda."
         ],
-        tag: "Antesala directa · 2025"
+        tag: "Puentes directos hacia X-Men y Secret Wars"
+      },
+
+      {
+        stage: "Etapa III · 2025–2026 · El tablero final de Doctor Doom",
+        heading: "2025 · Capitán América: Un Nuevo Mundo, Ironheart y Thunderbolts*",
+        paragraphs: [
+          "Sam Wilson contiene al presidente Thaddeus Ross (Red Hulk) en medio de la crisis por el adamantium de Tiamut, y recibe en La Balsa la advertencia matemática de Samuel Sterns (El Líder) sobre una colisión inminente entre mundos.",
+          "En Ironheart, Riri Williams demuestra el choque entre armaduras tecnológicas y artes oscuras (The Hood), anticipando la dualidad ciencia + magia de Doom. En Thunderbolts*, Yelena Belova, Bucky, Walker, Guardián Rojo, Ghost y Bob Reynolds (Sentry) contienen al Vacío y son bautizados por Valentina Allegra de Fontaine como 'Nuevos Vengadores'."
+        ],
+        tag: "Antesala política, tecnológica y mágica"
       },
       {
-        heading: "2026 · VisionQuest, Brand New Day y el tablero final",
+        heading: "2025–2026 · Los Cuatro Fantásticos (828), VisionQuest y Brand New Day",
         paragraphs: [
-          "Durante 2026 las piezas mágicas y cósmicas terminan de alinearse. VisionQuest deja caer una pista decisiva sobre el paradero de Wanda Maximoff (la Bruja Escarlata) y su conexión con las fuerzas oscuras que rodean a Doom, mientras en Spider-Man: Brand New Day Doom intercepta a Doctor Strange y Wong.",
-          "Con los héroes divididos en facciones y tres universos acercándose a una incursión en vivo, llega diciembre de 2026: Avengers: Doomsday."
+          "En Tierra-828, Reed Richards, Sue Storm, Johnny Storm, Ben Grimm y H.E.R.B.I.E. frenan a Galactus y Silver Surfer para proteger a su hijo Franklin Richards, pero dejan el escenario abierto para Victor von Doom.",
+          "En 2026, VisionQuest muestra el regreso de White Vision y conecta a Wanda Maximoff con la órbita de Doom, mientras en Spider-Man: Brand New Day Doom intercepta a Doctor Strange y Wong. Todo converge en diciembre de 2026: Avengers: Doomsday."
         ],
         tag: "Estado actual · Diciembre 2026"
       }
@@ -93,7 +82,7 @@ window.DATA_EXPEDIENTES = {
   },
 
   doom_lore: {
-    title: "Expediente 03 · Dossier Oficial: Victor von Doom y los 3 Universos",
+    title: "Expediente 02 · Dossier Oficial: Victor von Doom y los 3 Universos",
     intro:
       "Claves confirmadas por Marvel Studios, Kevin Feige y los hermanos Russo sobre la arquitectura de la película y el verdadero origen de Doctor Doom.",
     blocks: [
@@ -133,7 +122,7 @@ window.DATA_EXPEDIENTES = {
   },
 
   postcreditos: {
-    title: "Expediente 04 · Escenas Post-Créditos Clave",
+    title: "Expediente 03 · Escenas Post-Créditos Clave",
     intro:
       "Las escenas después de los créditos que conectan directamente con los primeros minutos de Avengers: Doomsday. Puedes ver cada clip aquí mismo o abrirlo en YouTube.",
     blocks: [
@@ -182,13 +171,15 @@ window.DATA_EXPEDIENTES = {
         paragraphs: [
           "Sam Wilson visita a Samuel Sterns (El Líder) en la prisión de máxima seguridad La Balsa. Usando modelos matemáticos de probabilidad, Sterns le advierte que su mundo no es el único y que pronto tendrán que defenderlo de otros universos."
         ],
-        tag: "Alerta temprana de incursiones en Tierra-616"
+        tag: "Alerta temprana de incursiones en Tierra-616",
+        videoUrl: "https://www.youtube.com/watch?v=Ch1ST-6PxF0",
+        videoTitle: "Capitán América: Un Nuevo Mundo — Escena Post-Créditos (La advertencia de El Líder)"
       }
     ]
   },
 
   trailers: {
-    title: "Expediente 05 · Radiografía de los Tráilers y Avances",
+    title: "Expediente 04 · Radiografía de los Tráilers y Avances",
     intro:
       "Qué nos mostraron los avances oficiales, spots por facción y el especial oficial sobre Doctor Doom.",
     blocks: [
@@ -255,9 +246,9 @@ window.DATA_EXPEDIENTES = {
   },
 
   patrones: {
-    title: "Expediente 06 · Patrones Ocultos y Claves para la Sala 4",
+    title: "Expediente 05 · Patrones Ocultos y Claves para la Sala 4",
     intro:
-      "Cinco hilos invisibles que unen todas las pistas y a los que conviene prestarles mucha atención cuando se apaguen las luces el sábado 19.",
+      "Seis hilos invisibles que unen todas las pistas y a los que conviene prestarles mucha atención cuando se apaguen las luces el sábado 19.",
     blocks: [
       {
         heading: "Patrón 1 · La obsesión por los hijos de los héroes",
@@ -268,7 +259,15 @@ window.DATA_EXPEDIENTES = {
         tag: "Teoría fuerte: El objetivo real de Doom"
       },
       {
-        heading: "Patrón 2 · Energía Cósmica vs. Magia de Latveria",
+        heading: "Patrón 2 · Ciencia + Magia Oscura: De Ironheart y Agatha al poder de Doom",
+        paragraphs: [
+          "Series recientes como Ironheart (donde Riri Williams enfrenta la hechicería de The Hood con ingeniería Stark) y Agatha All Along (con el regreso de Wiccan y Speed) prepararon conceptualmente al público para un villano que no separa la ciencia de lo oculto.",
+          "Victor von Doom domina tanto la robótica de los Doombots y Centinelas como las artes oscuras de Latveria y la Magia del Caos de Wanda."
+        ],
+        tag: "Puente temático · Tecnología y Hechicería"
+      },
+      {
+        heading: "Patrón 3 · Energía Cósmica vs. Magia de Latveria",
         paragraphs: [
           "Franklin Richards posee el Poder Cósmico, Thor despierta la Odinforce y Shang-Chi carga unos Diez Anillos cuyo origen sigue siendo un misterio. Por el lado de Doom tenemos ciencia avanzada, Centinelas y las Brujas Latverianas.",
           "La película construye una guerra por la fuente de energía capaz de sostener —o reescribir— un único mundo tras el colapso del multiverso: el futuro Battleworld de Secret Wars."
@@ -276,7 +275,7 @@ window.DATA_EXPEDIENTES = {
         tag: "Puente hacia Avengers: Secret Wars (2027)"
       },
       {
-        heading: "Patrón 3 · El impacto psicológico del rostro de Doom",
+        heading: "Patrón 4 · El impacto psicológico del rostro de Doom",
         paragraphs: [
           "Aunque Victor von Doom es el gobernante de Latveria en Tierra-828, su parecido físico con Tony Stark (Robert Downey Jr.) golpea directamente la moral de quienes lucharon junto a Iron Man.",
           "Presten atención a la reacción de Thor, Steve Rogers, Bucky y Ant-Man cuando Doom se quite la máscara."
@@ -284,7 +283,7 @@ window.DATA_EXPEDIENTES = {
         tag: "Factor sorpresa: El impacto de la máscara"
       },
       {
-        heading: "Patrón 4 · La estructura dividida tipo Infinity War",
+        heading: "Patrón 5 · La estructura dividida tipo Infinity War",
         paragraphs: [
           "Equipos enteros (como Wakanda, Talokan, Ant-Man y los agentes de la AVT) brillan por su ausencia en la gran batalla grupal del tráiler. Eso significa que la historia se divide en 3 o 4 misiones simultáneas en distintos universos.",
           "Gran parte de la magia estará en ver qué combinaciones inesperadas de personajes arman equipo."
@@ -292,7 +291,7 @@ window.DATA_EXPEDIENTES = {
         tag: "Ritmo narrativo: Hermanos Russo"
       },
       {
-        heading: "Patrón 5 · El destino del trono de Loki",
+        heading: "Patrón 6 · El destino del trono de Loki",
         paragraphs: [
           "Si el multiverso se está rompiendo en incursiones visibles sobre Nueva York, algo grave está ocurriendo en el Fin de los Tiempos. La gran pregunta silenciosa de la película es si Loki logra resistir... o si Doom logra arrebatarle el control de Yggdrasil."
         ],

@@ -1,6 +1,6 @@
 /* =========================================================
    EXPEDIENTE DOOMSDAY · AVT — MOTOR PRINCIPAL Y FIREBASE
-   5 Pestañas Fluidas + Cero Textos Montados + Trivia 35 Preguntas
+   Etapa 2 Completa: Confirmación salida, Trivia blindada + reinicio, 6 Easter Eggs y Caídos ampliados
    ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -72,7 +72,7 @@ const CHECKLIST_ITEMS = [
   { id: "ucm_line", title: "Revisar Línea Esencial del UCM (2019–2026)", note: "Endgame, incursiones, Tierra-828 y fases previas" },
   { id: "post_credits", title: "Ver Escenas Post-Créditos clave", note: "Thunderbolts*, 4 Fantásticos, The Marvels, VisionQuest y Capitán América" },
   { id: "trailers_check", title: "Analizar pistas de los tráilers y avances", note: "Steve Rogers, Odinforce de Thor y choque Vengadores vs. X-Men" },
-  { id: "teams_glossary", title: "Ubicar los 7 equipos y el glosario", note: "Tener claro quién es quién antes de entrar a Sala 4" },
+  { id: "teams_glossary", title: "Ubicar los equipos, Guardianes, IAs y glosario", note: "Tener claro quién es quién antes de entrar a Sala 4" },
   { id: "bus_metro_plan", title: "Coordinar salida Casablanca → Turbus → Metro", note: "Llegar con calma a Cinépolis Plaza Egaña antes de las 13:40 hrs" },
   { id: "anti_spoilers", title: "Escudo anti-spoilers activado", note: "Cero spoilers antes de sentarnos en D-7 y D-8" }
 ];
@@ -156,7 +156,7 @@ function showToast(msg) {
   el.className = "toast";
   el.textContent = msg;
   container.appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  setTimeout(() => el.remove(), 3400);
 }
 
 function openModal(html, { isVideo = false } = {}) {
@@ -306,6 +306,10 @@ function initNavigation() {
     });
   }
 
+  $("#vault-shortcut-btn")?.addEventListener("click", () => {
+    window.openMySecretsVault(false);
+  });
+
   $("#modal-close-btn")?.addEventListener("click", closeModal);
   $("#app-modal")?.addEventListener("click", (e) => {
     if (e.target.id === "app-modal") closeModal();
@@ -351,7 +355,7 @@ function initEasterEggs() {
     clearTimeout(state.emblemTimer);
     state.emblemTimer = setTimeout(() => {
       state.emblemClicks = 0;
-    }, 900);
+    }, 1100);
 
     if (state.emblemClicks >= 3) {
       state.emblemClicks = 0;
@@ -541,7 +545,7 @@ function renderCharacters() {
 
   grid.innerHTML = list
     .map((c) => {
-      const file = `${slugifyPortraitName(c.name)}.jpg`;
+      const file = c.imgFile || `${slugifyPortraitName(c.name)}.jpg`;
       const initials = getPortraitInitials(c.name);
       const universeBadge = c.universe ? `<span class="universe-pill">${c.universe}</span>` : "";
       return `
@@ -552,7 +556,7 @@ function renderCharacters() {
               <span class="portrait-fallback">${initials}</span>
             </div>
             <div class="caido-identity-info">
-              <div>
+              <div class="card-badges-row">
                 <span class="card-badge">${c.factionLabel}</span>
                 ${universeBadge}
               </div>
@@ -589,7 +593,7 @@ function renderTensionsAndMissing() {
   if (missingEl) {
     missingEl.innerHTML = eq.missing
       .map((m) => {
-        const file = `${slugifyPortraitName(m.name)}.jpg`;
+        const file = m.imgFile || `${slugifyPortraitName(m.name)}.jpg`;
         const initials = getPortraitInitials(m.name);
         return `
           <article class="info-card">
@@ -599,7 +603,9 @@ function renderTensionsAndMissing() {
                 <span class="portrait-fallback">${initials}</span>
               </div>
               <div class="caido-identity-info">
-                <span class="card-badge">${m.status}</span>
+                <div class="card-badges-row">
+                  <span class="card-badge">${m.status}</span>
+                </div>
                 <h4 style="margin: 0;">${m.name}</h4>
               </div>
             </div>
@@ -625,7 +631,7 @@ function renderGlossary(filterText = "") {
     .map(
       (g) => `
       <article class="info-card">
-        <div><span class="card-badge">${g.category}</span></div>
+        <div class="card-badges-row"><span class="card-badge">${g.category}</span></div>
         <h4>${g.term}</h4>
         <p>${g.def}</p>
       </article>
@@ -641,11 +647,19 @@ function initEquiposYGlosario() {
   renderGlossary();
 
   $("#glossary-search")?.addEventListener("input", (e) => {
-    renderGlossary(e.target.value);
+    const val = e.target.value || "";
+    renderGlossary(val);
+
+    // Disparador táctil/móvil para Protocolo 04 ("avt")
+    if (val.trim().toLowerCase() === "avt") {
+      e.target.value = "";
+      renderGlossary("");
+      openVaultDossier("p4");
+    }
   });
 }
 
-// ==================== TRIVIA AVT (35 PREGUNTAS SIN REPETICIÓN DE PUNTOS) ====================
+// ==================== TRIVIA AVT (BLINDADA + FUSIÓN + REINICIO A CERO) ====================
 function getSolvedTriviaList(agentKey) {
   const cloudList = state.shared?.solvedTrivia?.[agentKey] || [];
   let localList = [];
@@ -657,27 +671,141 @@ function getSolvedTriviaList(agentKey) {
   return Array.from(new Set([...cloudList, ...localList]));
 }
 
+function updateTriviaMasteredBadge() {
+  const totalPool = (window.DATA_EQUIPOS?.trivia || []).length;
+  const agentKey = getCurrentAgentKey();
+  const totalSolved = getSolvedTriviaList(agentKey).length;
+  const badgeEl = $("#trivia-mastered-count");
+  if (badgeEl) {
+    badgeEl.textContent = `${totalSolved} / ${totalPool}`;
+  }
+}
+
+async function mergeGuestTriviaToAgent(agentKey) {
+  if (agentKey !== "andres" && agentKey !== "marty") return;
+  let guestList = [];
+  try {
+    guestList = JSON.parse(localStorage.getItem("doomsday_solved_trivia_invitado") || "[]");
+  } catch {
+    guestList = [];
+  }
+
+  const currentAgentList = getSolvedTriviaList(agentKey);
+  const merged = Array.from(new Set([...currentAgentList, ...guestList]));
+
+  localStorage.setItem(`doomsday_solved_trivia_${agentKey}`, JSON.stringify(merged));
+  if (guestList.length > 0) {
+    localStorage.removeItem("doomsday_solved_trivia_invitado");
+  }
+
+  const currentScore = Math.max(state.shared.scores?.[agentKey] || 0, merged.length);
+  const needsSync =
+    merged.length > (state.shared.solvedTrivia?.[agentKey] || []).length ||
+    currentScore > (state.shared.scores?.[agentKey] || 0);
+
+  state.shared.solvedTrivia[agentKey] = merged;
+  state.shared.scores[agentKey] = currentScore;
+
+  if (needsSync) {
+    try {
+      await setDoc(
+        doc(db, "doomsday_app", "state"),
+        {
+          solvedTrivia: { [agentKey]: merged },
+          scores: { [agentKey]: currentScore }
+        },
+        { merge: true }
+      );
+      if (guestList.length > 0) {
+        showToast(`✅ Se sincronizaron ${guestList.length} aciertos previos a tu perfil`);
+      }
+    } catch {
+      showToast("⚠️ Respaldo local activo (sin conexión a la nube)");
+    }
+  }
+  updateScoreboardUI();
+  updateTriviaMasteredBadge();
+}
+
 async function markTriviaQuestionSolved(agentKey, qId) {
   const current = getSolvedTriviaList(agentKey);
   if (!current.includes(qId)) {
     current.push(qId);
     localStorage.setItem(`doomsday_solved_trivia_${agentKey}`, JSON.stringify(current));
+    updateTriviaMasteredBadge();
+
     if (agentKey === "andres" || agentKey === "marty") {
       state.shared.solvedTrivia[agentKey] = current;
+      const newTotalScore = Math.max((state.shared.scores?.[agentKey] || 0) + 1, current.length);
+      state.shared.scores[agentKey] = newTotalScore;
+      updateScoreboardUI();
+
       try {
         await setDoc(
           doc(db, "doomsday_app", "state"),
-          { solvedTrivia: { [agentKey]: current } },
+          {
+            solvedTrivia: { [agentKey]: current },
+            scores: { [agentKey]: newTotalScore }
+          },
           { merge: true }
         );
       } catch {
-        // Respaldo local ya guardado
+        showToast("⚠️ Guardado en este dispositivo; se subirá al reconectar.");
       }
     }
     return true;
   }
   return false;
 }
+
+window.confirmResetTrivia = function () {
+  const agentKey = getCurrentAgentKey();
+  const agentName = agentKey === "marty" ? "Marty" : agentKey === "andres" ? "Andrés" : "Invitado";
+
+  openModal(`
+    <div>
+      <span class="modal-easter-tag">REINICIO DE LÍNEA TEMPORAL · TRIVIA</span>
+      <h3 style="margin-bottom: 0.5rem;">¿Comenzar trivia de cero?</h3>
+      <p class="muted">
+        Se reiniciará el progreso de preguntas dominadas y el marcador de <strong>${agentName}</strong> volverá a <strong>0 pts</strong> para jugar todo el banco desde el principio.
+      </p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeAppModal()">Cancelar</button>
+        <button type="button" class="btn-danger" onclick="executeResetTrivia()">Sí, reiniciar a cero</button>
+      </div>
+    </div>
+  `);
+};
+
+window.executeResetTrivia = async function () {
+  closeModal();
+  const agentKey = getCurrentAgentKey();
+  localStorage.setItem(`doomsday_solved_trivia_${agentKey}`, JSON.stringify([]));
+
+  if (agentKey === "andres" || agentKey === "marty") {
+    state.shared.solvedTrivia[agentKey] = [];
+    state.shared.scores[agentKey] = 0;
+    updateScoreboardUI();
+    try {
+      await setDoc(
+        doc(db, "doomsday_app", "state"),
+        {
+          solvedTrivia: { [agentKey]: [] },
+          scores: { [agentKey]: 0 }
+        },
+        { merge: true }
+      );
+    } catch {
+      showToast("⚠️ Reiniciado localmente (pendiente sincronizar)");
+    }
+  }
+
+  updateTriviaMasteredBadge();
+  $("#trivia-question-view")?.classList.add("hidden");
+  $("#trivia-result-view")?.classList.add("hidden");
+  $("#trivia-start-view")?.classList.remove("hidden");
+  showToast("🔄 Trivia reiniciada desde cero (0 pts)");
+};
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -732,14 +860,14 @@ function renderTriviaQuestion() {
         else if (i === chosen && !isCorrect) b.classList.add("wrong");
       });
 
-      let statusHeader = "Anomalía temporal detectada.";
+      let statusHeader = "⚠️ Anomalía temporal detectada.";
       if (isCorrect) {
         const isNewPoint = await markTriviaQuestionSolved(agentKey, qItem.id);
         if (isNewPoint) {
           state.trivia.score += 1;
-          statusHeader = "¡Correcto! +1 punto nuevo sumado a tu expediente.";
+          statusHeader = "✅ ¡Correcto! +1 punto nuevo guardado en tu expediente.";
         } else {
-          statusHeader = "✓ ¡Correcto! (Pregunta ya dominada anteriormente · +0 pts).";
+          statusHeader = "✅ ¡Correcto! (Pregunta ya dominada anteriormente · +0 pts).";
         }
       }
 
@@ -757,7 +885,7 @@ function renderTriviaQuestion() {
   });
 }
 
-async function finishTriviaRound() {
+function finishTriviaRound() {
   $("#trivia-question-view").classList.add("hidden");
   $("#trivia-result-view").classList.remove("hidden");
 
@@ -774,14 +902,13 @@ async function finishTriviaRound() {
   }`;
 
   if (state.agent && pts > 0) {
-    const key = state.agent.key;
-    const newTotal = (state.shared.scores[key] || 0) + pts;
-    await setDoc(doc(db, "doomsday_app", "state"), { scores: { [key]: newTotal } }, { merge: true });
-    showToast(`+${pts} pts nuevos sumados al marcador de ${state.agent.name}`);
+    showToast(`+${pts} pts nuevos respaldados para ${state.agent.name}`);
   }
 }
 
 function initTrivia() {
+  updateTriviaMasteredBadge();
+
   const startRound = () => {
     state.trivia = {
       questions: pickSmartQuestions(5),
@@ -797,6 +924,8 @@ function initTrivia() {
 
   $("#start-trivia-btn")?.addEventListener("click", startRound);
   $("#restart-trivia-btn")?.addEventListener("click", startRound);
+  $("#reset-trivia-btn")?.addEventListener("click", window.confirmResetTrivia);
+  $("#reset-trivia-btn-end")?.addEventListener("click", window.confirmResetTrivia);
 
   $("#next-question-btn")?.addEventListener("click", () => {
     if (state.trivia.index + 1 < state.trivia.questions.length) {
@@ -974,7 +1103,7 @@ function renderCapsules() {
       }
       return `
         <div class="info-card">
-          <div><span class="card-badge">Puntaje: ${c.score || "—"}/10</span></div>
+          <div class="card-badges-row"><span class="card-badge">Puntaje: ${c.score || "—"}/10</span></div>
           <h4>${label}</h4>
           <p><strong>Escena favorita:</strong> ${c.scene || "—"}</p>
           <p><strong>Mayor giro:</strong> ${c.twist || "—"}</p>
@@ -1009,7 +1138,15 @@ function initCapsule() {
   });
 }
 
-// ==================== AUTH, PERFIL AMPLIADO Y FOTOS ====================
+// ==================== AUTH, CONFIRMACIÓN DE SALIDA, PERFIL Y FOTOS ====================
+window.closeAppModal = closeModal;
+
+window.executeSignOut = async function () {
+  closeModal();
+  await signOut(auth);
+  showToast("Sesión cerrada correctamente");
+};
+
 function applyAgentPhotoIfAvailable() {
   const avatarBtn = $("#variant-icon-btn");
   if (!avatarBtn || !state.agent) return;
@@ -1030,10 +1167,22 @@ function applyAgentPhotoIfAvailable() {
 }
 
 function updateScoreboardUI() {
-  $("#score-andres-val").textContent = `${state.shared.scores?.andres || 0} pts`;
-  $("#score-marty-val").textContent = `${state.shared.scores?.marty || 0} pts`;
+  const andresScore = Math.max(state.shared.scores?.andres || 0, getSolvedTriviaList("andres").length);
+  const martyScore = Math.max(state.shared.scores?.marty || 0, getSolvedTriviaList("marty").length);
+
+  $("#score-andres-val").textContent = `${andresScore} pts`;
+  $("#score-marty-val").textContent = `${martyScore} pts`;
   $("#score-andres-icon").textContent = state.shared.icons?.andres || "🛡️";
   $("#score-marty-icon").textContent = state.shared.icons?.marty || "✨";
+}
+
+function updateVaultHeaderBadge() {
+  const agentKey = getCurrentAgentKey();
+  const count = getAgentSecrets(agentKey).length;
+  const countEl = $("#vault-header-count");
+  if (countEl) {
+    countEl.textContent = `(${count}/6)`;
+  }
 }
 
 function updateAuthUI() {
@@ -1054,6 +1203,8 @@ function updateAuthUI() {
     authNotice?.classList.remove("hidden");
   }
 
+  updateVaultHeaderBadge();
+  updateTriviaMasteredBadge();
   renderChecklist();
   renderPredictions();
 }
@@ -1070,9 +1221,22 @@ function initAuthAndSync() {
   $("#login-btn")?.addEventListener("click", triggerLogin);
   $("#notice-login-btn")?.addEventListener("click", triggerLogin);
 
-  $("#logout-btn")?.addEventListener("click", async () => {
-    await signOut(auth);
-    showToast("Sesión cerrada");
+  // Confirmación antes de cerrar sesión
+  $("#logout-btn")?.addEventListener("click", () => {
+    const agentName = state.agent?.name || "Agente";
+    openModal(`
+      <div>
+        <span class="modal-easter-tag">CONTROL DE ACCESO · AVT</span>
+        <h3 style="margin-bottom: 0.5rem;">¿Cerrar sesión de ${agentName}?</h3>
+        <p class="muted">
+          Tu avance en la Trivia, el checklist y tus secretos ya están guardados. ¿Seguro que quieres salir de tu perfil?
+        </p>
+        <div class="confirm-modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeAppModal()">Quedarme en sesión</button>
+          <button type="button" class="btn-danger" onclick="executeSignOut()">Sí, cerrar sesión</button>
+        </div>
+      </div>
+    `);
   });
 
   // Al tocar la foto de perfil: muestra el retrato ampliado + acceso a la Bóveda
@@ -1080,7 +1244,7 @@ function initAuthAndSync() {
     if (!state.agent) return;
     const key = state.agent.key;
     const unlockedCount = getAgentSecrets(key).length;
-    const pts = state.shared.scores?.[key] || 0;
+    const pts = Math.max(state.shared.scores?.[key] || 0, getSolvedTriviaList(key).length);
 
     openModal(`
       <div class="portrait-lightbox">
@@ -1092,20 +1256,22 @@ function initAuthAndSync() {
           <span class="caidos-stat-pill">🎯 Trivia: <strong>${pts} pts</strong></span>
           <span class="caidos-stat-pill">🔍 Secretos: <strong>${unlockedCount} / 6</strong></span>
         </div>
-        <button type="button" class="btn-primary" onclick="openMySecretsVault()">
+        <button type="button" class="btn-primary" onclick="openMySecretsVault(false)">
           🔐 Abrir mi bóveda (${unlockedCount}/6)
         </button>
       </div>
     `);
   });
 
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     state.user = user || null;
     const email = (user?.email || "").toLowerCase();
     state.agent = AGENT_MAP[email] || null;
 
     if (user && !state.agent) {
       showToast("Este correo no está autorizado en el archivo de Andrés y Marty.");
+    } else if (state.agent) {
+      await mergeGuestTriviaToAgent(state.agent.key);
     }
     updateAuthUI();
   });
@@ -1147,7 +1313,7 @@ function initAuthAndSync() {
   });
 }
 
-// ==================== CAÍDOS, VILLANOS Y RETRATOS (CON RED HULK) ====================
+// ==================== CAÍDOS, VILLANOS Y RETRATOS (CON LA ANCESTRAL, YONDU Y ARNIM ZOLA) ====================
 const REGISTRO_CAIDOS = [
   // HÉROES Y ALIADOS CAÍDOS
   {
@@ -1217,6 +1383,28 @@ const REGISTRO_CAIDOS = [
     legado: "Shuri asumió el manto de Black Panther para proteger Wakanda de amenazas globales."
   },
   {
+    nombre: "La Ancestral (Hechicera Suprema)",
+    alias: "Maestra de las Artes Místicas · Kamar-Taj",
+    img: "assets/la-ancestral.jpg",
+    initials: "LA",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Doctor Strange (2016) / Avengers: Endgame (2019)",
+    causa: "Cayó en Nueva York defendiendo el Sanctum contra Kaecilius y Dormammu; en 2012 cedió la Gema del Tiempo a Bruce Banner.",
+    legado: "Fue quien explicó la regla fundamental del multiverso: retirar una piedra o alterar el flujo crea ramas oscuras e incursiones."
+  },
+  {
+    nombre: "Yondu Udonta",
+    alias: "Líder de los Devastadores · Guardianes de la Galaxia",
+    img: "assets/yondu.jpg",
+    initials: "YU",
+    categoria: "heroe",
+    categoriaLabel: "Héroe Caído",
+    evento: "Guardians of the Galaxy Vol. 2 (2017)",
+    causa: "Se sacrificó en el espacio exterior entregando su traje espacial a Peter Quill tras destruir a Ego.",
+    legado: "Padre adoptivo de Star-Lord; heredó su flecha Yaka a Kraglin y dejó unido al núcleo de los Guardianes."
+  },
+  {
     nombre: "Tía May Parker",
     alias: "Maybelle Parker · Tierra-616",
     img: "assets/tia-may.jpg",
@@ -1250,6 +1438,17 @@ const REGISTRO_CAIDOS = [
     evento: "Avengers: Age of Ultron (2015)",
     causa: "Su último cuerpo fue destruido por Vision tras la batalla de Sokovia.",
     legado: "Impulsó los Acuerdos de Sokovia y demostró el peligro de crear armaduras globales sin control."
+  },
+  {
+    nombre: "Arnim Zola (Algoritmo / IA)",
+    alias: "Conciencia Digital de Hydra · Tierra-616",
+    img: "assets/zola.jpg",
+    initials: "AZ",
+    categoria: "villano",
+    categoriaLabel: "Villano Derrotado",
+    evento: "Capitán América y el Soldado del Invierno (2014)",
+    causa: "Su banco de memoria en el búnker de Camp Lehigh fue destruido por un misil de Hydra mientras intentaba eliminar a Steve Rogers y Natasha Romanoff.",
+    legado: "Antecedente directo de las inteligencias artificiales hostiles y los sistemas de vigilancia masiva del UCM."
   },
   {
     nombre: "Red Hulk (Thaddeus Ross)",
@@ -1523,12 +1722,12 @@ function initCaidos() {
   renderCaidos();
 }
 
-// ==================== PROTOCOLOS CLASIFICADOS + PISTAS ====================
+// ==================== PROTOCOLOS CLASIFICADOS + PISTAS REPARADAS ====================
 const SECRET_DOSSIERS = {
   p1: {
     tag: "ARCHIVO OMEGA-01 · NIVEL ROJO",
     title: "La Máscara de Latveria",
-    hint: "Insiste 7 veces seguidas sobre el indicador del ambiente visual (arriba a la derecha, junto al rayo).",
+    hint: "Toca 7 veces seguidas la etiqueta del ambiente visual arriba a la derecha (donde dice 'Doom', 'AVT', 'Odinforce' o 'Multiverso').",
     subtitle: "Registro interceptado antes de la incursión",
     message: "«Quienes creyeron que el rostro de un salvador garantizaba piedad cometieron el primer error. En mi mundo, la armadura no se forjó para proteger a los débiles, sino para imponer orden absoluto sobre un multiverso roto.»",
     footer: "Transmisión originada en Tierra-828 · Sello: V. von Doom"
@@ -1536,7 +1735,7 @@ const SECRET_DOSSIERS = {
   p2: {
     tag: "MEMORIA NÚCLEO-02 · FRECUENCIA ETERNA",
     title: "«Te quiero 3000»",
-    hint: "En 'Personajes y Universo → Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor.",
+    hint: "En 'Personajes y Universo → Caídos y Villanos', escribe en el buscador el número exacto con el que Tony Stark medía su amor (3000).",
     subtitle: "Grabación holográfica · Archivo Stark / Variantes Andrés & Marty",
     message: "Hay líneas temporales que cambian, héroes que caen y villanos que regresan con otros rostros, pero hay vínculos entre padre e hija que ninguna poda de la AVT puede borrar jamás.",
     footer: "Registro protegido fuera del tiempo · Sala 4 · D-7 y D-8"
@@ -1544,7 +1743,7 @@ const SECRET_DOSSIERS = {
   p3: {
     tag: "PASE DORADO-03 · AUTORIZACIÓN MOBIUS",
     title: "Credencial Oficial de Campo: D-7 y D-8",
-    hint: "Haz doble clic sobre la firma final al pie de la página (donde dice 'Expediente Doomsday · AVT — Preparación oficial...').",
+    hint: "Baja hasta el final de la página y toca 5 veces seguidas la frase del pie de página ('Expediente Doomsday · AVT — Preparación oficial...').",
     subtitle: "Ruta Casablanca → Turbus → Metro Stgo → Cinépolis Plaza Egaña",
     message: "Agentes Andrés & Marty: sus coordenadas del sábado 19 de diciembre de 2026 a las 13:40 hrs han sido blindadas contra eventos Nexus. Prohibido olvidar las cabritas antes del salto temporal.",
     footer: "Firmado: Mobius M. Mobius · División de Operaciones Temporales"
@@ -1552,7 +1751,7 @@ const SECRET_DOSSIERS = {
   p4: {
     tag: "ALERTA NEXUS-04 · VARIANTE DETECTADA",
     title: "Anomalía Temporal en el Sector Casablanca",
-    hint: "Sin estar escribiendo en ningún cuadro de texto, teclea directamente las 3 siglas de nuestra agencia temporal.",
+    hint: "En 'Personajes y Universo → Tensiones y Glosario', escribe las 3 siglas de nuestra agencia ('avt') en el buscador del glosario (o tecléalas en el computador).",
     subtitle: "Índice de ramificación: 6.9 · Estabilidad crítica",
     message: "Atención, variantes: se ha detectado una señal de alta energía multiversal convergiendo en la Región Metropolitana para el 19 de diciembre. Mantengan sus dispositivos cargados y sus teorías listas.",
     footer: "Monitoreo en vivo · Miss Minutes AI"
@@ -1560,7 +1759,7 @@ const SECRET_DOSSIERS = {
   p5: {
     tag: "TRANSMISIÓN-05 · EL TRONO DEL FIN DEL TIEMPO",
     title: "Susurro desde el Árbol de las Historias",
-    hint: "En la pestaña 'Misión 19D', toca 5 veces el fondo vacío de la tarjeta de Cuenta Regresiva (sin tocar los botones).",
+    hint: "En la pestaña 'Misión 19D', toca 5 veces seguidas el recuadro de la Cuenta Regresiva (donde aparecen los días, horas, minutos y segundos).",
     subtitle: "Origen: Ciudadela al Final del Tiempo · Dios Loki",
     message: "«Sostengo cada rama con mis propias manos para que ustedes puedan elegir su historia. Disfruten la función juntos: incluso en el caos del multiverso, el mejor propósito siempre es compartido.»",
     footer: "Frecuencia Yggdrasil · Canal privado para Andrés & Marty"
@@ -1568,7 +1767,7 @@ const SECRET_DOSSIERS = {
   p6: {
     tag: "EMERGENCIA-06 · TALLER DE REPARACIÓN AVT",
     title: "¡Sobrecarga en el Telar Temporal!",
-    hint: "Presiona el botón del rayo (⚡) arriba a la derecha 8 veces seguidas para sobrecargar los ambientes.",
+    hint: "Presiona el botón del rayo (⚡) arriba a la derecha 8 veces seguidas para sobrecargar los cambios de ambiente.",
     subtitle: "Aviso urgente de Ouroboros (O.B.)",
     message: "«¡Ey, ey, ey! Si siguen cambiando de ambiente tan rápido van a fundir los multiplicadores de rendimiento otra vez. Respiren, elijan su favorito y guarden energía para enfrentar a Doom.»",
     footer: "Manual Técnico AVT · Sección 4B (No tocar sin guantes)"
@@ -1609,6 +1808,7 @@ async function saveAgentSecret(agentKey, secretId) {
       }
     }
   }
+  updateVaultHeaderBadge();
   return current;
 }
 
@@ -1629,7 +1829,7 @@ async function openVaultDossier(secretId) {
       <div class="vault-footer">${item.footer}</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-top:0.8rem;">
         <span class="vault-progress-pill">🔍 Perfil ${agentName}: ${unlocked.length} / 6 descubiertos</span>
-        <button type="button" class="btn-mini" onclick="openMySecretsVault()">Ver mi bóveda (${unlocked.length}/6)</button>
+        <button type="button" class="btn-mini" onclick="openMySecretsVault(false)">Ver mi bóveda (${unlocked.length}/6)</button>
       </div>
     </div>
   `);
@@ -1659,7 +1859,7 @@ window.openMySecretsVault = function (showHints = false) {
           <p>${
             showHints
               ? `<strong>💡 Pista AVT:</strong> ${d.hint}`
-              : `Aún no descubierto por ${agentName}. Activa las pistas abajo si necesitas ayuda.`
+              : `Aún no descubierto por ${agentName}. Toca el botón de pistas abajo si necesitas ayuda.`
           }</p>
         </div>
       `;
@@ -1668,7 +1868,7 @@ window.openMySecretsVault = function (showHints = false) {
 
   const hintsBtnHtml =
     unlocked.length < allKeys.length
-      ? `<button type="button" class="btn-secondary" style="margin-top: 0.85rem;" onclick="openMySecretsVault(${!showHints})">
+      ? `<button type="button" class="btn-secondary" style="margin-top: 0.85rem; width: 100%;" onclick="openMySecretsVault(${!showHints})">
           ${showHints ? "🙈 Ocultar pistas" : "💡 Ver pistas de los secretos faltantes"}
         </button>`
       : "";
@@ -1685,20 +1885,20 @@ window.openMySecretsVault = function (showHints = false) {
 };
 
 function initSecretProtocols() {
-  // PROTOCOLO 01
+  // PROTOCOLO 01: 7 toques en #env-badge
   let p1Count = 0;
   let p1Timer = null;
   $("#env-badge")?.addEventListener("click", () => {
     p1Count++;
     clearTimeout(p1Timer);
-    p1Timer = setTimeout(() => { p1Count = 0; }, 2200);
+    p1Timer = setTimeout(() => { p1Count = 0; }, 3500);
     if (p1Count >= 7) {
       p1Count = 0;
       openVaultDossier("p1");
     }
   });
 
-  // PROTOCOLO 02
+  // PROTOCOLO 02: Escribir "3000" en el buscador de Caídos y Villanos
   let p2Triggered = false;
   $("#caidos-search")?.addEventListener("input", (e) => {
     const val = (e.target.value || "").trim().toLowerCase();
@@ -1709,12 +1909,20 @@ function initSecretProtocols() {
     }
   });
 
-  // PROTOCOLO 03
-  $(".site-footer p")?.addEventListener("dblclick", () => {
-    openVaultDossier("p3");
+  // PROTOCOLO 03: 5 toques en el pie de página
+  let p3Count = 0;
+  let p3Timer = null;
+  $(".site-footer")?.addEventListener("click", () => {
+    p3Count++;
+    clearTimeout(p3Timer);
+    p3Timer = setTimeout(() => { p3Count = 0; }, 3000);
+    if (p3Count >= 5) {
+      p3Count = 0;
+      openVaultDossier("p3");
+    }
   });
 
-  // PROTOCOLO 04
+  // PROTOCOLO 04: Teclear "avt" en teclado físico (o en buscador del glosario)
   let keyBuffer = "";
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
@@ -1728,28 +1936,28 @@ function initSecretProtocols() {
     }
   });
 
-  // PROTOCOLO 05
+  // PROTOCOLO 05: 5 toques en la tarjeta de Cuenta Regresiva (.hero-card)
   let p5Count = 0;
   let p5Timer = null;
-  const firstCard = $("#tab-inicio > div:first-child");
-  firstCard?.addEventListener("click", (e) => {
+  const heroCard = $("#tab-inicio .hero-card");
+  heroCard?.addEventListener("click", (e) => {
     if (e.target.closest("button, a, input")) return;
     p5Count++;
     clearTimeout(p5Timer);
-    p5Timer = setTimeout(() => { p5Count = 0; }, 2000);
+    p5Timer = setTimeout(() => { p5Count = 0; }, 3000);
     if (p5Count >= 5) {
       p5Count = 0;
       openVaultDossier("p5");
     }
   });
 
-  // PROTOCOLO 06
+  // PROTOCOLO 06: 8 toques en el botón del rayo (#theme-toggle-btn)
   let p6Count = 0;
   let p6Timer = null;
   $("#theme-toggle-btn")?.addEventListener("click", () => {
     p6Count++;
     clearTimeout(p6Timer);
-    p6Timer = setTimeout(() => { p6Count = 0; }, 5000);
+    p6Timer = setTimeout(() => { p6Count = 0; }, 6500);
     if (p6Count >= 8) {
       p6Count = 0;
       openVaultDossier("p6");

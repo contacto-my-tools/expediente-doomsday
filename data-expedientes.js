@@ -1,6 +1,6 @@
 /* =========================================================
-   EXPEDIENTE DOOMSDAY · AVT — BASE DE EXPEDIENTES (CON VIDEOS)
-   Actualizado: Loki T1+T2 unificado + Dossier Oficial Doom y 3 Universos
+   EXPEDIENTE DOOMSDAY · AVT — BASE DE EXPEDIENTES (CON VIDEOS OFICIALES)
+   Etapa 3: Loki T1+T2 unificado + Dossier Oficial Doom y 3 Universos + Clips Oficiales
    ========================================================= */
 
 window.DATA_EXPEDIENTES = {
@@ -82,9 +82,9 @@ window.DATA_EXPEDIENTES = {
         tag: "Antesala directa · 2025"
       },
       {
-        heading: "2026 · VisionQuest y el tablero final",
+        heading: "2026 · VisionQuest, Brand New Day y el tablero final",
         paragraphs: [
-          "Durante 2026 las piezas mágicas y cósmicas terminan de alinearse. VisionQuest deja caer una pista decisiva sobre el paradero de Wanda Maximoff (la Bruja Escarlata) y su conexión con las fuerzas oscuras que rodean a Doom.",
+          "Durante 2026 las piezas mágicas y cósmicas terminan de alinearse. VisionQuest deja caer una pista decisiva sobre el paradero de Wanda Maximoff (la Bruja Escarlata) y su conexión con las fuerzas oscuras que rodean a Doom, mientras en Spider-Man: Brand New Day Doom intercepta a Doctor Strange y Wong.",
           "Con los héroes divididos en facciones y tres universos acercándose a una incursión en vivo, llega diciembre de 2026: Avengers: Doomsday."
         ],
         tag: "Estado actual · Diciembre 2026"
@@ -116,7 +116,7 @@ window.DATA_EXPEDIENTES = {
       {
         heading: "3. Magia oscura, ciencia y una pérdida personal",
         paragraphs: [
-          "Los hermanos Russo adelantaron que este Doom tiene un enfoque gótico que combina armadura tecnológica de vanguardia con hechicería oscura (bajo el lema 'El infierno me obedece'), acompañado por sus Doombots, Centinelas y hechiceras encapuchadas.",
+          "Los hermanos Russo adelantaron que este Doom tiene un enfoque gótico que combina armadura tecnológica de vanguardia con hechicería oscura (bajo el lema 'El infierno me obedece'), acompañado por sus Doombots, Centinelas y Brujas Latverianas.",
           "Además, está marcado por el trauma de haber perdido a su propio hijo, lo que explica su interés quirúrgico en Franklin Richards y en los hijos de los Vengadores."
         ],
         tag: "Perfil Psicológico · Latveria"

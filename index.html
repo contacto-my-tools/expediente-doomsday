@@ -30,6 +30,10 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="vault-shortcut-btn" class="btn-mini vault-header-btn" type="button" title="Abrir Bóveda de Secretos y Pistas">
+          🔍 Bóveda <span id="vault-header-count">(0/6)</span>
+        </button>
+
         <span id="env-badge" class="env-badge" title="Ambiente visual activo">Doom</span>
 
         <button id="theme-toggle-btn" class="btn-icon" type="button" title="Cambiar ambiente (Doom / AVT / Odinforce / Multiverso)" aria-label="Cambiar ambiente visual">
@@ -178,12 +182,12 @@
         <button class="quick-card" data-goto="personajes">
           <span class="qc-icon">🛡️</span>
           <h4>2. Personajes y Universo</h4>
-          <p>Los 7 equipos activos, grandes ausentes, héroes caídos, villanos derrotados y glosario.</p>
+          <p>Equipos activos, Guardianes, IAs de la saga, grandes ausentes, caídos, villanos y glosario.</p>
         </button>
         <button class="quick-card" data-goto="trivia">
           <span class="qc-icon">🎯</span>
           <h4>3. Prueba de Variante</h4>
-          <p>35 preguntas del multiverso sin repetición con marcador sincronizado Andrés vs. Marty.</p>
+          <p>40 preguntas del multiverso sin repetición con marcador sincronizado Andrés vs. Marty.</p>
         </button>
         <button class="quick-card" data-goto="sala4">
           <span class="qc-icon">🍿</span>
@@ -229,19 +233,19 @@
       <div class="section-header">
         <div>
           <h2>Personajes, Facciones y Archivo Histórico</h2>
-          <p>Todo el tablero multiversal reunido: equipos en combate, ausentes, caídos, villanos derrotados y glosario.</p>
+          <p>Todo el tablero multiversal reunido: equipos en combate, Guardianes, IAs, ausentes, caídos, villanos y glosario.</p>
         </div>
       </div>
 
       <!-- Sub-navegación interna unificada -->
       <div class="subtab-bar">
-        <button class="subtab active" data-sub="facciones">🛡️ Los 7 Equipos</button>
+        <button class="subtab active" data-sub="facciones">🛡️ Equipos, Guardianes e IAs</button>
         <button class="subtab" data-sub="ausentes">👻 Grandes Ausentes</button>
         <button class="subtab" data-sub="caidos">🕯️ Caídos y Villanos</button>
         <button class="subtab" data-sub="tensiones">⚔️ Tensiones y Glosario</button>
       </div>
 
-      <!-- Subvista 3A: Los 7 Equipos -->
+      <!-- Subvista 3A: Facciones, Guardianes e IAs -->
       <div id="sub-facciones" class="sub-panel active">
         <div id="faction-filters" class="pill-bar"></div>
         <div id="characters-grid" class="cards-grid"></div>
@@ -249,7 +253,7 @@
 
       <!-- Subvista 3B: Grandes Ausentes -->
       <div id="sub-ausentes" class="sub-panel">
-        <h3 class="sub-heading">👻 Incógnitas y reservas rumbo a Secret Wars</h3>
+        <h3 class="sub-heading">👻 Incógnitas, defensores y reservas rumbo a Secret Wars</h3>
         <div id="missing-list" class="cards-grid"></div>
       </div>
 
@@ -296,7 +300,10 @@
       <div class="section-header">
         <div>
           <h2>Prueba de Variante · AVT</h2>
-          <p>35 preguntas del multiverso sin repetición de puntos. Inicia sesión para guardar tu récord en el marcador compartido.</p>
+          <p>40 preguntas del multiverso sin repetición de puntos. Tu progreso se respalda automáticamente.</p>
+        </div>
+        <div id="trivia-global-badge" class="caidos-stat-pill">
+          🎯 Dominadas: <strong id="trivia-mastered-count">0 / 40</strong>
         </div>
       </div>
 
@@ -324,7 +331,10 @@
         <div id="trivia-start-view" class="trivia-center">
           <h3>¿Listos para calibrar la línea temporal?</h3>
           <p>Cada partida selecciona 5 preguntas priorizando las que aún no dominas entre <em>Loki</em>, el UCM, los tráilers y los equipos de <em>Doomsday</em>.</p>
-          <button id="start-trivia-btn" class="btn-primary">Iniciar Prueba de Variante</button>
+          <div class="trivia-actions-row">
+            <button id="start-trivia-btn" class="btn-primary">Iniciar Prueba de Variante</button>
+            <button id="reset-trivia-btn" class="btn-secondary" type="button">🔄 Comenzar trivia de cero</button>
+          </div>
         </div>
 
         <div id="trivia-question-view" class="hidden">
@@ -334,14 +344,17 @@
           </div>
           <h3 id="trivia-question-text" class="trivia-q"></h3>
           <div id="trivia-options" class="trivia-options"></div>
-          <div id="trivia-feedback" class="trivia-feedback hidden"></div>
+          <div id="trivia-feedback" class="trivia-feedback hidden" aria-live="polite"></div>
           <button id="next-question-btn" class="btn-primary hidden" style="margin-top: 1rem;">Siguiente pregunta →</button>
         </div>
 
         <div id="trivia-result-view" class="trivia-center hidden">
           <h3 id="trivia-result-title">¡Prueba completada!</h3>
           <p id="trivia-result-summary"></p>
-          <button id="restart-trivia-btn" class="btn-primary">Jugar otra ronda</button>
+          <div class="trivia-actions-row">
+            <button id="restart-trivia-btn" class="btn-primary">Jugar otra ronda</button>
+            <button id="reset-trivia-btn-end" class="btn-secondary" type="button">🔄 Comenzar trivia de cero</button>
+          </div>
         </div>
       </div>
     </section>
@@ -445,10 +458,10 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <p>Expediente Doomsday · AVT — Preparación oficial de Andrés &amp; Marty rumbo a Sala 4 (D-7 y D-8).</p>
+    <p id="footer-secret-trigger">Expediente Doomsday · AVT — Preparación oficial de Andrés &amp; Marty rumbo a Sala 4 (D-7 y D-8).</p>
   </footer>
 
-  <!-- Modal genérico (Easter Eggs, Fotos, Videos y Bóveda) -->
+  <!-- Modal genérico (Easter Eggs, Fotos, Videos, Confirmaciones y Bóveda) -->
   <div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button id="modal-close-btn" class="modal-close" aria-label="Cerrar">✕</button>
